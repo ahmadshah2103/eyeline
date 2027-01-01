@@ -1,4 +1,4 @@
-import type { Finding, PageArchetype, ProductDecision } from "../types.js";
+import type { AudienceKind, DensityTier, Finding, PageArchetype, ProductDecision, ProductLockKey, ProductProfile, RadiusFamily } from "../types.js";
 
 export type SemanticLevel = "H1" | "H2" | "H3" | "body" | "meta";
 
@@ -207,6 +207,69 @@ export interface VisualGrabbingInvariant {
   ellipsisCliffs: number;
 }
 
+export interface UncannyFeelInvariant {
+  falseBottom: boolean;
+  falseBottomBoundary: number | null;
+  peekCount: number;
+  prisonBarCount: number;
+  prisonBarSelector: string | null;
+  prisonBarDelta: number;
+  spacingInversionCount: number;
+  spacingSelector: string | null;
+  innerPad: number;
+  outerGap: number;
+  falseAffordanceCount: number;
+  falseAffordanceSelector: string | null;
+  invisibleAffordanceCount: number;
+  invisibleAffordanceSelector: string | null;
+  hoverJitterCount: number;
+  hoverJitterSelector: string | null;
+  hoverWidthDelta: number;
+  headlineOrphanCount: number;
+  headlineOrphanSelector: string | null;
+  nestedScrollTrapCount: number;
+  nestedScrollSelector: string | null;
+}
+
+export interface BrandPhysicsInvariant {
+  backgroundL: number;
+  darkTheme: boolean;
+  primarySelector: string | null;
+  primaryHue: number | null;
+  simulatedPrimaryHue: number | null;
+  successHue: number | null;
+  dangerHue: number | null;
+  warningHue: number | null;
+  channelCollision: boolean;
+  whiteTextContrast: number | null;
+  whiteTextFails: boolean;
+  dualPolarityFails: boolean;
+  popOutRatio: number;
+  primaryChroma: number;
+  secondaryChroma: number;
+  popOutFails: boolean;
+  elevationSamples: number;
+  elevationViolations: number;
+  elevationSelector: string | null;
+  halation: boolean;
+  halationContrast: number;
+  halationWords: number;
+}
+
+export interface ProductProfileInvariant {
+  profile: ProductProfile;
+  measuredAudience: AudienceKind;
+  measuredDensity: DensityTier;
+  measuredRadiusFamily: RadiusFamily;
+  measuredBrandHue: number;
+  measuredPrimaryCtaGoal: string;
+  medianRadius: number;
+  densityValue: number;
+  unlocked: ProductLockKey[];
+  drifts: Array<{ key: ProductLockKey; evidence: string; selector: string | null }>;
+  conflicts: Array<{ key: ProductLockKey; evidence: string }>;
+}
+
 export type { ProductDecision };
 
 export interface JudgmentThresholds {
@@ -263,10 +326,13 @@ export interface JudgmentReport {
   brandCraft: BrandCraftInvariant;
   visualGrabbing: VisualGrabbingInvariant;
   coupled: CoupledInvariant;
+  uncannyFeel: UncannyFeelInvariant;
+  brandPhysics: BrandPhysicsInvariant;
+  productProfile: ProductProfileInvariant;
   objective_findings: Finding[];
   product_decisions: ProductDecision[];
   judgmentMs: number;
 }
 
 export const JUDGMENT_THESIS =
-  "95% of UX judgment is objective and deterministic once salience, lattice, type, friction, topology, Gestalt grouping, spatial balance, OKLCH harmony, micro-typography, clutter, interaction safety, brand-craft fingerprints, corner-anchor scanability, and coupled interactions are conditioned on screen archetype and navigation depth. The remaining 5% is isolated as product_decisions for leads.";
+  "95% of UX judgment is objective and deterministic once salience, lattice, type, friction, topology, Gestalt grouping, spatial balance, OKLCH harmony, micro-typography, clutter, interaction safety, brand-craft fingerprints, corner-anchor scanability, coupled interactions, uncanny-feel geometry, and brand-design physics are conditioned on screen archetype and navigation depth. The remaining 5% is isolated as product_decisions for leads, including unlocked Product/Brand Vector choices.";

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Uncanny degraded</title>
+    <style>
+      * { box-sizing: border-box; }
+      html, body { margin: 0; }
+      body { font-family: Inter, ui-sans-serif, system-ui, sans-serif; background: #ffffff; color: #111; }
+      header { height: 64px; padding: 16px 24px; }
+      nav a { color: #111; text-decoration: none; margin-right: 16px; font-weight: 400; }
+      nav a:hover { font-weight: 700; }
+      .hero { height: 836px; padding: 48px 24px; }
+      h1 { width: 420px; font-size: 36px; line-height: 1.05; margin: 0; }
+      .badge { display: inline-flex; align-items: center; height: 32px; padding: 0 14px; border-radius: 16px; background: #16a34a; color: #fff; }
+      button.primary { height: 32px; padding: 0 14px; border: 0; border-radius: 16px; background: #16a34a; color: #fff; }
+      .card { width: 280px; padding: 32px; border: 2px solid #111; display: inline-block; vertical-align: top; }
+      .card + .card { margin-left: 12px; }
+      .meta { color: #b0b0b0; font-size: 12px; }
+      .row { width: 420px; height: 64px; margin-top: 24px; cursor: pointer; }
+      .feed { height: 180px; overflow: auto; margin-top: 24px; }
+      .below { height: 900px; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a href="#docs">Docs</a>
+        <a href="#api">API</a>
+      </nav>
+    </header>
+    <section class="hero">
+      <h1>Design quieter dashboards for night<br />UI</h1>
+      <span class="badge">Beta</span>
+      <button class="primary" type="button">Save</button>
+      <div class="card">
+        <p>Latency budget</p>
+        <p class="meta">Updated yesterday</p>
+      </div>
+      <div class="card">
+        <p>Error budget</p>
+        <p class="meta">Updated yesterday</p>
+      </div>
+      <article class="row">Open incident timeline</article>
+      <div class="feed">
+        <p>Row 1 long nested content for the inner scroller trap without a border.</p>
+        <p>Row 2 long nested content for the inner scroller trap without a border.</p>
+        <p>Row 3 long nested content for the inner scroller trap without a border.</p>
+        <p>Row 4 long nested content for the inner scroller trap without a border.</p>
+        <p>Row 5 long nested content for the inner scroller trap without a border.</p>
+        <p>Row 6 long nested content for the inner scroller trap without a border.</p>
+        <p>Row 7 long nested content for the inner scroller trap without a border.</p>
+        <p>Row 8 long nested content for the inner scroller trap without a border.</p>
+      </div>
+    </section>
+    <section class="below">
+      <p>More content below the fold so the page is taller than 1.25 viewports.</p>
+    </section>
+  </body>
+</html>

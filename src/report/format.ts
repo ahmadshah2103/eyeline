@@ -68,7 +68,8 @@ export function formatProductDecisions(decisions: ProductDecision[]): string {
   return decisions
     .map((decision) => {
       const options = decision.options.map((option) => `    - ${option.label} Tradeoff: ${option.tradeoff}`).join("\n");
-      return `${decision.id}  ${decision.title}\n  metric: ${decision.metric.name}=${decision.metric.value}${decision.metric.unit}\n  ${decision.evidence}\n  options:\n${options}`;
+      const lock = decision.lock_snippet ? `\n  lock: ${decision.lock_snippet}` : "";
+      return `${decision.id}  ${decision.title}\n  metric: ${decision.metric.name}=${decision.metric.value}${decision.metric.unit}\n  ${decision.evidence}${lock}\n  options:\n${options}`;
     })
     .join("\n\n");
 }

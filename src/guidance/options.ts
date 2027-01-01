@@ -211,6 +211,23 @@ function defaultImpact(principleId: string): string {
     case "judgment.coupled.misclick-hazard":
     case "judgment.coupled.hierarchy-collapse":
       return "two weak signals amplify each other into a coupled failure the isolated metrics understate.";
+    case "judgment.uncanny.false-bottom":
+    case "judgment.uncanny.prison-bar":
+    case "judgment.uncanny.spacing-inversion":
+    case "judgment.uncanny.false-affordance":
+    case "judgment.uncanny.invisible-affordance":
+    case "judgment.uncanny.hover-jitter":
+    case "judgment.uncanny.headline-orphan":
+    case "judgment.uncanny.nested-scroll":
+      return "the screen feels slightly wrong: the fold lies, borders shout, spacing groups the wrong things, or a control does not look clickable.";
+    case "judgment.physics.colorblind-channel":
+    case "judgment.physics.chroma-popout":
+    case "judgment.physics.elevation-monotonicity":
+    case "judgment.physics.halation":
+      return "brand color, elevation, or contrast physics fight pre-attentive vision, including for color-deficient and dark-mode readers.";
+    case "judgment.product.drift":
+    case "judgment.product.invariant-conflict":
+      return "a locked product choice drifted on this screen, or the lock itself violates a measurable invariant.";
     default:
       return "the current presentation makes the primary workflow harder than it needs to be.";
   }
@@ -929,12 +946,26 @@ export function resolutionOptionsFor(
     case "judgment.coupled.visual-soup":
     case "judgment.coupled.misclick-hazard":
     case "judgment.coupled.hierarchy-collapse":
+    case "judgment.uncanny.false-bottom":
+    case "judgment.uncanny.prison-bar":
+    case "judgment.uncanny.spacing-inversion":
+    case "judgment.uncanny.false-affordance":
+    case "judgment.uncanny.invisible-affordance":
+    case "judgment.uncanny.hover-jitter":
+    case "judgment.uncanny.headline-orphan":
+    case "judgment.uncanny.nested-scroll":
+    case "judgment.physics.colorblind-channel":
+    case "judgment.physics.chroma-popout":
+    case "judgment.physics.elevation-monotonicity":
+    case "judgment.physics.halation":
+    case "judgment.product.drift":
+    case "judgment.product.invariant-conflict":
       return [
         option(
-          "v11-restore-invariant",
+          "v12-restore-invariant",
           "Restore the cited mathematical invariant on the measured selector.",
           "layout",
-          "Tighten grouping, restore a single accent, bind headings, or separate destructive actions using the evidence numbers.",
+          "Fix the fold peek, quiet the border, restore common-region spacing, add a click cue, lock hover metrics, rebalance chroma, or realign the locked Product/Brand Vector.",
           "A local geometric fix can change density or brand expression; re-check the 95/5 split after the edit.",
         ),
       ];

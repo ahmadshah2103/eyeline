@@ -48,7 +48,7 @@ On teams without a dedicated designer, every engineer (and every coding agent) s
 3. **Layer 3 — Set-of-Mark annotation.** Real `getBoundingClientRect()` boxes become `[#id]` marks. Outputs `som.png` and a severity-coded `annotated.png` with a legend.
 4. **Layer 4 — `eyeline.config.yaml`.** Preset, personas, workflows, budgets, principles, optional golden examples. `ux.config.yaml` is accepted as a fallback.
 5. **Layer 5 — optional calibrated VLM + MCP + GitHub Action.** Two-step self-grounded verification. Findings that cannot cite an existing `[#id]` and a `principle_id` are dropped. No 1–10 Likert scores.
-6. **v11 high-dimensional mathematical judgment (`src/judgment/`).** Zero LLM calls. v10 invariants stay in place, and v11 adds Gestalt proximity, 2D salience balance, OKLCH harmony, micro-typography, box-edge clutter, interaction safety, brand-craft fingerprinting, visual grabbing / eye-ergonomics, and coupled failure modes. Outputs split into `objective_findings` (the deterministic 95%) and `product_decisions` (the stakeholder 5%).
+6. **v12 uncanny-feel, brand-physics, and locked product decisions (`src/judgment/`).** Zero LLM calls. v11 invariants stay in place, and v12 adds false-bottom / prison-bar / spacing / affordance / hover-jitter / orphan / nested-scroll checks, LMS colorblind channel separation, chromatic pop-out, dark-mode elevation monotonicity, halation, and an optional `eyeline.config.json` Product/Brand Vector. Outputs split into `objective_findings` (the deterministic 95%) and `product_decisions` (the stakeholder 5%).
 
 Layers 1–3 and the v11 judgment layer run standalone when no VLM key is set or `--deterministic-only` is passed.
 
@@ -117,6 +117,7 @@ This loop is covered by `tests/e2e/fixtures.test.ts`. Real-web calibration lives
 - **v9.** General-purpose hardening: shadow DOM piercing, wrapped-link and disabled-control occlusion immunity, sticky-focus coverage, CJK clipping, late hydration CLS, `.html` URL loading, and Goodhart-resistant compare.
 - **v10.** 95/5 mathematical judgment: salience entropy, lattice residual, type monotonicity, interaction friction, graph topology, and an explicit product-decision queue. Calibration: `benchmarks/judgment_v10/report.md`.
 - **v11.** High-dimensional coupled judgment: Gestalt separation, spatial balance, OKLCH harmony, micro-typography, clutter, interaction safety, AI-slop vs brand craft, visual grabbing / eye-ergonomics, and second-order failure modes. Calibration: `benchmarks/judgment_v11/report.md`.
+- **v12.** Uncanny-feel perceptual polish, brand-design physics, and a locked/unlocked Product/Brand Vector in optional `eyeline.config.json`. Calibration: `benchmarks/judgment_v12/report.md`.
 
 ## MCP (Cursor / Claude Code)
 
@@ -211,7 +212,7 @@ Set one of:
 
 ## Honesty about accuracy
 
-Deterministic layers are precise about geometry, contrast math, overflow, hue counts, occlusion hit-testing, attention-weight collisions, and the v11 mathematical invariants. They do not replace the remaining 5% of product judgment: two high-salience CTAs, power-user density vs calm whitespace, progressive disclosure vs upfront controls, intentional high-chroma brand palettes, and mobile thumb-zone placement are isolated as `product_decisions`. Gradient and photo backgrounds are flagged for a visual check rather than scored as if the CSS background color were the painted pixels. Every finding carries persona impact and tradeoffs, and `eyeline.config.yaml` is the team's source of truth.
+Deterministic layers are precise about geometry, contrast math, overflow, hue counts, occlusion hit-testing, attention-weight collisions, and the v12 mathematical invariants. They do not replace the remaining 5% of product judgment: two high-salience CTAs, power-user density vs calm whitespace, progressive disclosure vs upfront controls, intentional high-chroma brand palettes, and mobile thumb-zone placement are isolated as `product_decisions`. Gradient and photo backgrounds are flagged for a visual check rather than scored as if the CSS background color were the painted pixels. Every finding carries persona impact and tradeoffs, and `eyeline.config.yaml` is the team's source of truth.
 
 ## License
 
