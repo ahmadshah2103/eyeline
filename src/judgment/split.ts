@@ -2,12 +2,21 @@ import { attachGuidance } from "../guidance/options.js";
 import type { Finding, PageArchetype, PageMetrics, PageSnapshot, Persona, UxConfig, Workflow } from "../types.js";
 import type { ProductDecision } from "../types.js";
 import type {
+  BalanceInvariant,
+  BrandCraftInvariant,
+  ClutterInvariant,
+  ColorHarmonyInvariant,
+  CoupledInvariant,
   FrictionInvariant,
+  GestaltInvariant,
+  InteractionSafetyInvariant,
   JudgmentThresholds,
   LatticeInvariant,
+  MicroTypographyInvariant,
   SalienceInvariant,
   TopologyInvariant,
   TypographyInvariant,
+  VisualGrabbingInvariant,
 } from "./types.js";
 
 export function splitJudgment(input: {
@@ -25,6 +34,15 @@ export function splitJudgment(input: {
   typography: TypographyInvariant;
   friction: FrictionInvariant;
   topology: TopologyInvariant;
+  gestalt: GestaltInvariant;
+  balance: BalanceInvariant;
+  colorHarmony: ColorHarmonyInvariant;
+  microTypography: MicroTypographyInvariant;
+  clutter: ClutterInvariant;
+  interactionSafety: InteractionSafetyInvariant;
+  brandCraft: BrandCraftInvariant;
+  visualGrabbing: VisualGrabbingInvariant;
+  coupled: CoupledInvariant;
   existingFindings: Finding[];
 }): { objective_findings: Finding[]; product_decisions: ProductDecision[]; judgmentFindings: Finding[] } {
   const judgmentFindings: Finding[] = [];
@@ -258,6 +276,315 @@ export function splitJudgment(input: {
           id: "ia-flatten",
           label: "Flatten one level so primary actions sit closer to entry.",
           tradeoff: "Shorter paths can crowd the entry screen with more choices.",
+        },
+      ],
+      stakeholder: "product_lead",
+    });
+  }
+
+  if (
+    input.gestalt.sampleCount >= 3 &&
+    (input.gestalt.separationRatio < input.thresholds.gestaltRatio || input.gestalt.detachedLabels >= 2)
+  ) {
+    push(
+      input.gestalt.detachedLabels >= 2 ? "judgment.gestalt.detached-label" : "judgment.gestalt.separation",
+      "minor",
+      `Gestalt separation R=${input.gestalt.separationRatio} (d_inter ${input.gestalt.interMean} / d_intra ${input.gestalt.intraMean}), detached labels ${input.gestalt.detachedLabels}, bleeding groups ${input.gestalt.bleedingGroups}.`,
+      input.gestalt.groups[0]?.id ?? "body",
+    );
+  }
+
+  if (
+    input.archetype !== "form_flow" &&
+    input.balance.sampleCount >= 12 &&
+    ((input.balance.offset > input.thresholds.balanceOffset && input.balance.quadrantVariance > input.thresholds.quadrantVariance) ||
+      (input.balance.deadVoid && input.balance.offset > input.thresholds.balanceOffset))
+  ) {
+    push(
+      input.balance.deadVoid ? "judgment.balance.dead-void" : "judgment.balance.lopsided",
+      "minor",
+      `Salience COM (${input.balance.comX}, ${input.balance.comY}) vs expected (${input.balance.expectedX}, ${input.balance.expectedY}); offset ${input.balance.offset}, quadrant variance ${input.balance.quadrantVariance}.`,
+      "body",
+    );
+  }
+
+  if (input.colorHarmony.semanticCollision) {
+    push(
+      "judgment.color.semantic-collision",
+      "major",
+      `Destructive and primary/chrome accents share a reddish OKLCH hue near ${input.colorHarmony.collisionHue ?? "unknown"}.`,
+      "body",
+    );
+  }
+
+  if (input.colorHarmony.hueClusterCount > input.thresholds.hueClusters && input.archetype !== "dense_reference") {
+    push(
+      "judgment.color.accent-competition",
+      "minor",
+      `${input.colorHarmony.hueClusterCount} saturated OKLCH hue clusters (budget ${input.thresholds.hueClusters}), chroma spread ${input.colorHarmony.chromaSpread}.`,
+      "body",
+    );
+  }
+
+  if (input.microTypography.proseCount >= 2 && input.microTypography.measureViolations >= 2) {
+    push(
+      "judgment.type.measure",
+      "minor",
+      `Long-form measure ranges ${input.microTypography.minMeasureCh}–${input.microTypography.maxMeasureCh}ch across ${input.microTypography.proseCount} prose blocks.`,
+      "p",
+    );
+  }
+
+  if (input.microTypography.proseCount >= 2 && input.microTypography.lineHeightViolations >= 2) {
+    push(
+      "judgment.type.line-height",
+      "minor",
+      `Body line-height ratio mean ${input.microTypography.meanLineHeightRatio} with ${input.microTypography.lineHeightViolations} out-of-band paragraphs.`,
+      "p",
+    );
+  }
+
+  if (input.microTypography.headingBindViolations >= 2) {
+    push(
+      "judgment.type.heading-bind",
+      "minor",
+      `${input.microTypography.headingBindViolations} headings sit closer to the previous section than to their own content.`,
+      "h2",
+    );
+  }
+
+  if (input.clutter.borderedCount >= 8 && input.clutter.p90Density > input.thresholds.clutterDensity) {
+    push(
+      "judgment.clutter.density",
+      "minor",
+      `P90 box-edge clutter ${input.clutter.p90Density} per 100×100 tile (threshold ${input.thresholds.clutterDensity}).`,
+      "body",
+    );
+  }
+
+  if (input.clutter.borderedCount >= 6 && input.clutter.maxNesting > input.thresholds.clutterNesting) {
+    push(
+      "judgment.clutter.nesting",
+      "minor",
+      `Bordered container nesting depth ${input.clutter.maxNesting} exceeds ${input.thresholds.clutterNesting}.`,
+      "body",
+    );
+  }
+
+  if (input.interactionSafety.adjacentHazards > 0) {
+    push(
+      "judgment.safety.destructive-adjacent",
+      "major",
+      `Destructive control sits ${input.interactionSafety.minDestructiveGap}px from a same-prominence safe CTA (budget ${input.thresholds.destructiveGap}px).`,
+      input.interactionSafety.hazardSelector,
+    );
+  }
+
+  if (!input.interactionSafety.focusVisibleOk && !/^https?:/i.test(input.snapshot.url)) {
+    push(
+      "judgment.safety.focus-delta",
+      "major",
+      input.interactionSafety.focusEvidence,
+      "button",
+    );
+  }
+
+  const slopSignals =
+    Number(input.brandCraft.chromeGradientGlow >= 3) +
+    Number(input.brandCraft.pillInflation > input.thresholds.pillInflation) +
+    Number(input.brandCraft.radiusViolations >= 2) +
+    Number(input.brandCraft.monotoneCards >= 3);
+  if (input.brandCraft.slopScore > input.thresholds.slopScore && slopSignals >= 2) {
+    push(
+      "judgment.brand.slop",
+      "minor",
+      `Brand-craft slop score ${input.brandCraft.slopScore}: chrome gradient/glow ${input.brandCraft.chromeGradientGlow}, pill inflation ${input.brandCraft.pillInflation}, radius violations ${input.brandCraft.radiusViolations}, monotone cards ${input.brandCraft.monotoneCards}.`,
+      "body",
+    );
+  }
+
+  const scoredCards = input.visualGrabbing.anchoredCount + input.visualGrabbing.centeredCount;
+  if (
+    input.archetype !== "dense_reference" &&
+    scoredCards >= 3 &&
+    input.visualGrabbing.centeredCount >= 2 &&
+    input.visualGrabbing.cornerAnchorRatio < input.thresholds.cornerAnchorMin
+  ) {
+    push(
+      "judgment.grab.corner-anchor",
+      "minor",
+      `Corner-anchor ratio ${input.visualGrabbing.cornerAnchorRatio} across ${scoredCards} cards (${input.visualGrabbing.centeredCount} centered).`,
+      "article",
+    );
+  }
+
+  if (input.visualGrabbing.scanRailSamples >= 3 && input.visualGrabbing.scanRailVariance > input.thresholds.scanRailVariance) {
+    push(
+      "judgment.grab.scan-rail",
+      "minor",
+      `Reading-start scan-rail variance ${input.visualGrabbing.scanRailVariance} across ${input.visualGrabbing.scanRailSamples} cards.`,
+      "article",
+    );
+  }
+
+  if (
+    input.visualGrabbing.saccadeAnchors >= 5 &&
+    input.visualGrabbing.saccadeDistance > input.thresholds.saccadeDistance &&
+    input.visualGrabbing.saccadeReversals >= input.thresholds.saccadeReversals
+  ) {
+    push(
+      "judgment.grab.saccade",
+      "minor",
+      `Saccade path ${input.visualGrabbing.saccadeDistance}px with ${input.visualGrabbing.saccadeReversals} horizontal reversals across ${input.visualGrabbing.saccadeAnchors} anchors.`,
+      "body",
+    );
+  }
+
+  if (
+    input.archetype !== "article_docs" &&
+    input.archetype !== "dense_reference" &&
+    input.visualGrabbing.listRowCount >= 5 &&
+    (input.visualGrabbing.missingDiscriminators >= 5 || input.visualGrabbing.numericMisalign >= 5)
+  ) {
+    push(
+      "judgment.grab.parafoveal",
+      "minor",
+      `Dense list of ${input.visualGrabbing.listRowCount} rows: ${input.visualGrabbing.missingDiscriminators} lack a leading discriminator, ${input.visualGrabbing.numericMisalign} numeric cells are unaligned.`,
+      "table",
+    );
+  }
+
+  if (input.visualGrabbing.figureGroundMisses >= 2) {
+    push(
+      "judgment.grab.figure-ground",
+      "minor",
+      `${input.visualGrabbing.figureGroundMisses} containers dissolve into the parent surface (|ΔL| < ${input.thresholds.figureGroundDelta}) with no border or shadow.`,
+      "article",
+    );
+  }
+
+  if (input.visualGrabbing.iconAlignSamples >= 3 && input.visualGrabbing.iconAlignMisses >= 2) {
+    push(
+      "judgment.grab.icon-align",
+      "minor",
+      `${input.visualGrabbing.iconAlignMisses}/${input.visualGrabbing.iconAlignSamples} icon+text rows drift more than ${input.thresholds.iconAlignPx}px vertically.`,
+      "button",
+    );
+  }
+
+  if (input.visualGrabbing.ellipsisCliffs >= 2) {
+    push(
+      "judgment.grab.ellipsis",
+      "minor",
+      `${input.visualGrabbing.ellipsisCliffs} labels ellipsize more than 20% of their text while the parent still has unused horizontal space.`,
+      "body",
+    );
+  }
+
+  if (input.visualGrabbing.thumbZoneRisk) {
+    if (input.archetype === "form_flow" || input.archetype === "landing") {
+      push(
+        "judgment.grab.thumb-zone",
+        "minor",
+        `Primary CTA ${input.visualGrabbing.primaryCtaSelector ?? ""} sits in the top-far thumb corner with no bottom action bar.`,
+        input.visualGrabbing.primaryCtaSelector,
+      );
+    }
+    product_decisions.push({
+      id: "pd-thumb-zone",
+      kind: "thumb_zone",
+      title: "Top-far primary CTA vs reachable thumb action",
+      metric: { name: "thumb_zone_risk", value: 1, unit: "flag" },
+      evidence: `On a ${input.snapshot.viewport.width}px viewport the primary CTA sits in the top-far corner and no sticky bottom action is present.`,
+      options: [
+        {
+          id: "thumb-bottom-bar",
+          label: "Move the primary CTA into a sticky bottom action bar.",
+          tradeoff: "Thumb reach improves and the top chrome can stay quieter.",
+        },
+        {
+          id: "thumb-keep-header",
+          label: "Keep the header CTA for brand or desktop-parity reasons.",
+          tradeoff: "Desktop parity stays intact and one-handed mobile reach gets worse.",
+        },
+      ],
+      stakeholder: "product_lead",
+    });
+  }
+
+  if (input.coupled.decisionParalysis) {
+    push(
+      "judgment.coupled.decision-paralysis",
+      "minor",
+      `High Hick load ${input.friction.maxHickBits} bits couples with a weak dominance margin ${input.salience.dominanceMargin} (score ${input.coupled.paralysisScore}).`,
+      "body",
+    );
+  }
+  if (input.coupled.visualSoup) {
+    push(
+      "judgment.coupled.visual-soup",
+      "minor",
+      `Box-edge clutter couples with weak Gestalt separation (score ${input.coupled.soupScore}).`,
+      "body",
+    );
+  }
+  if (input.coupled.misclickHazard) {
+    push(
+      "judgment.coupled.misclick-hazard",
+      "major",
+      `Tight Fitts spacing couples with a destructive-adjacent safe CTA (score ${input.coupled.misclickScore}).`,
+      input.interactionSafety.hazardSelector,
+    );
+  }
+  if (input.coupled.hierarchyCollapse) {
+    push(
+      "judgment.coupled.hierarchy-collapse",
+      "major",
+      `Typographic inversions couple with flat salience entropy ${input.salience.entropyNorm} (score ${input.coupled.collapseScore}).`,
+      "h1",
+    );
+  }
+
+  if (input.colorHarmony.highChromaBrand) {
+    product_decisions.push({
+      id: "pd-brand-palette",
+      kind: "brand_palette",
+      title: "Intentional high-chroma brand palette vs restrained chrome",
+      metric: { name: "mean_oklch_chroma", value: input.colorHarmony.meanChroma, unit: "C" },
+      evidence: `${input.colorHarmony.hueClusterCount} hue cluster(s) with mean OKLCH chroma ${input.colorHarmony.meanChroma}. A loud brand palette can be intentional.`,
+      options: [
+        {
+          id: "palette-keep",
+          label: "Keep the high-chroma brand accent as the single saturated voice.",
+          tradeoff: "Brand recognition stays high and secondary chrome must stay quieter.",
+        },
+        {
+          id: "palette-restrain",
+          label: "Restrain chroma on chrome and keep saturation for the primary CTA only.",
+          tradeoff: "Scanning gets calmer and the brand mark is less immediate.",
+        },
+      ],
+      stakeholder: "product_lead",
+    });
+  }
+
+  if (input.archetype === "app_dashboard" && input.clutter.p90Density > input.thresholds.clutterDensity * 0.8 && input.metrics.density > 0.28) {
+    product_decisions.push({
+      id: "pd-density-power-user",
+      kind: "density_power_user",
+      title: "Power-user high-density layout vs calmer scanning",
+      metric: { name: "clutter_p90", value: input.clutter.p90Density, unit: "edges/tile" },
+      evidence: `Dashboard clutter p90 ${input.clutter.p90Density} with density ${input.metrics.density}. Expert density can be a product choice when grouping stays intact.`,
+      options: [
+        {
+          id: "density-keep-power",
+          label: "Keep compact expert density for daily triage.",
+          tradeoff: "Throughput stays high and first-run scanning gets harder.",
+        },
+        {
+          id: "density-open",
+          label: "Open spacing and hide secondary columns until requested.",
+          tradeoff: "Calmer scanning costs vertical space and extra disclosure.",
         },
       ],
       stakeholder: "product_lead",

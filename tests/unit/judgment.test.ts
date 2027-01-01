@@ -1,7 +1,16 @@
 import { describe, expect, it } from "vitest";
 import { presetConfig } from "../../src/config/presets.js";
+import { computeBalance } from "../../src/judgment/balance.js";
+import { computeBrandCraft } from "../../src/judgment/brandCraft.js";
+import { computeClutter } from "../../src/judgment/clutter.js";
+import { computeColorHarmony } from "../../src/judgment/colorHarmony.js";
+import { computeCoupled } from "../../src/judgment/coupled.js";
 import { computeFriction } from "../../src/judgment/friction.js";
+import { computeGestalt } from "../../src/judgment/gestalt.js";
+import { computeInteractionSafety } from "../../src/judgment/interactionSafety.js";
 import { computeLattice } from "../../src/judgment/lattice.js";
+import { computeMicroTypography } from "../../src/judgment/microTypography.js";
+import { computeVisualGrabbing } from "../../src/judgment/visualGrabbing.js";
 import {
   clusterCount,
   contrastFactor,
@@ -324,6 +333,23 @@ describe("95/5 split", () => {
         primaryActionDepth: null,
         currentDepth: 1,
       },
+      gestalt: computeGestalt(page),
+      balance: computeBalance(page, "app_dashboard"),
+      colorHarmony: computeColorHarmony(page),
+      microTypography: computeMicroTypography(page, "app_dashboard"),
+      clutter: computeClutter(page),
+      interactionSafety: computeInteractionSafety(page, thresholds.destructiveGap),
+      brandCraft: computeBrandCraft(page),
+      visualGrabbing: computeVisualGrabbing(page),
+      coupled: computeCoupled({
+        salience: computeSalience(page, "app_dashboard", thresholds),
+        typography: computeTypography(page),
+        friction: computeFriction(page),
+        gestalt: computeGestalt(page),
+        clutter: computeClutter(page),
+        interactionSafety: computeInteractionSafety(page, thresholds.destructiveGap),
+        thresholds,
+      }),
       existingFindings: [],
     });
     expect(split.objective_findings.some((finding) => finding.principle_id === "judgment.type.inversion")).toBe(true);

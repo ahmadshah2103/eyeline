@@ -83,6 +83,130 @@ export interface TopologyInvariant {
   currentDepth: number;
 }
 
+export interface GestaltGroup {
+  id: string;
+  kind: "form-pair" | "nav" | "card" | "cluster";
+  memberCount: number;
+  intra: number;
+  bbox: { x: number; y: number; width: number; height: number };
+}
+
+export interface GestaltInvariant {
+  groups: GestaltGroup[];
+  intraMean: number;
+  interMean: number;
+  separationRatio: number;
+  silhouette: number;
+  detachedLabels: number;
+  bleedingGroups: number;
+  sampleCount: number;
+}
+
+export interface BalanceInvariant {
+  comX: number;
+  comY: number;
+  expectedX: number;
+  expectedY: number;
+  offset: number;
+  quadrantWeights: [number, number, number, number];
+  quadrantVariance: number;
+  deadVoid: boolean;
+  dir: "ltr" | "rtl";
+  sampleCount: number;
+}
+
+export interface ColorHarmonyInvariant {
+  hueClusterCount: number;
+  chromaSpread: number;
+  meanChroma: number;
+  semanticCollision: boolean;
+  collisionHue: number | null;
+  destructiveCount: number;
+  competingAccents: number;
+  highChromaBrand: boolean;
+  sampleCount: number;
+}
+
+export interface MicroTypographyInvariant {
+  proseCount: number;
+  meanMeasureCh: number;
+  maxMeasureCh: number;
+  minMeasureCh: number;
+  measureViolations: number;
+  meanLineHeightRatio: number;
+  lineHeightViolations: number;
+  headingBindViolations: number;
+  headingSampleCount: number;
+}
+
+export interface ClutterInvariant {
+  tileCount: number;
+  meanDensity: number;
+  p90Density: number;
+  maxNesting: number;
+  borderedCount: number;
+  dividerCount: number;
+  badgeCount: number;
+}
+
+export interface InteractionSafetyInvariant {
+  destructiveCount: number;
+  adjacentHazards: number;
+  minDestructiveGap: number | null;
+  hazardSelector: string | null;
+  focusVisibleOk: boolean;
+  focusEvidence: string;
+}
+
+export interface CoupledInvariant {
+  decisionParalysis: boolean;
+  visualSoup: boolean;
+  misclickHazard: boolean;
+  hierarchyCollapse: boolean;
+  paralysisScore: number;
+  soupScore: number;
+  misclickScore: number;
+  collapseScore: number;
+}
+
+export interface BrandCraftInvariant {
+  gradientCount: number;
+  glowCount: number;
+  chromeGradientGlow: number;
+  pillCount: number;
+  headingActionCount: number;
+  pillInflation: number;
+  radiusViolations: number;
+  radiusSampleCount: number;
+  meanRadiusResidual: number;
+  monotoneCards: number;
+  cardSampleCount: number;
+  slopScore: number;
+}
+
+export interface VisualGrabbingInvariant {
+  cardCount: number;
+  anchoredCount: number;
+  centeredCount: number;
+  exemptCount: number;
+  cornerAnchorRatio: number;
+  scanRailVariance: number;
+  scanRailSamples: number;
+  huntingCards: number;
+  saccadeDistance: number;
+  saccadeReversals: number;
+  saccadeAnchors: number;
+  listRowCount: number;
+  missingDiscriminators: number;
+  numericMisalign: number;
+  figureGroundMisses: number;
+  iconAlignMisses: number;
+  iconAlignSamples: number;
+  thumbZoneRisk: boolean;
+  primaryCtaSelector: string | null;
+  ellipsisCliffs: number;
+}
+
 export type { ProductDecision };
 
 export interface JudgmentThresholds {
@@ -98,6 +222,26 @@ export interface JudgmentThresholds {
   formFields: number;
   graphDiameter: number;
   primaryDepth: number;
+  gestaltRatio: number;
+  balanceOffset: number;
+  quadrantVariance: number;
+  hueClusters: number;
+  lineMeasureMax: number;
+  lineMeasureMin: number;
+  lineHeightMin: number;
+  lineHeightMax: number;
+  clutterDensity: number;
+  clutterNesting: number;
+  destructiveGap: number;
+  slopScore: number;
+  pillInflation: number;
+  radiusResidual: number;
+  cornerAnchorMin: number;
+  scanRailVariance: number;
+  saccadeDistance: number;
+  saccadeReversals: number;
+  figureGroundDelta: number;
+  iconAlignPx: number;
 }
 
 export interface JudgmentReport {
@@ -110,10 +254,19 @@ export interface JudgmentReport {
   typography: TypographyInvariant;
   friction: FrictionInvariant;
   topology: TopologyInvariant;
+  gestalt: GestaltInvariant;
+  balance: BalanceInvariant;
+  colorHarmony: ColorHarmonyInvariant;
+  microTypography: MicroTypographyInvariant;
+  clutter: ClutterInvariant;
+  interactionSafety: InteractionSafetyInvariant;
+  brandCraft: BrandCraftInvariant;
+  visualGrabbing: VisualGrabbingInvariant;
+  coupled: CoupledInvariant;
   objective_findings: Finding[];
   product_decisions: ProductDecision[];
   judgmentMs: number;
 }
 
 export const JUDGMENT_THESIS =
-  "95% of UX judgment is objective and deterministic once salience, lattice, type, friction, and topology are conditioned on screen archetype and navigation depth. The remaining 5% is isolated as product_decisions for leads.";
+  "95% of UX judgment is objective and deterministic once salience, lattice, type, friction, topology, Gestalt grouping, spatial balance, OKLCH harmony, micro-typography, clutter, interaction safety, brand-craft fingerprints, corner-anchor scanability, and coupled interactions are conditioned on screen archetype and navigation depth. The remaining 5% is isolated as product_decisions for leads.";
