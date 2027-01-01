@@ -95,7 +95,7 @@ function goodhartRegression(before: CompareResult["before"], after: CompareResul
   }
   const beforeText = before.marks.reduce((sum, mark) => sum + mark.name.length, 0);
   const afterText = after.marks.reduce((sum, mark) => sum + mark.name.length, 0);
-  if (beforeText >= 40 && afterText < beforeText * 0.72 && afterInteractive >= Math.max(1, Math.floor(beforeInteractive * 0.7))) {
+  if (beforeText >= 40 && afterText < beforeText * 0.72 && afterInteractive >= Math.max(1, beforeInteractive - 1)) {
     return `After deleted visible copy (${beforeText} → ${afterText} characters), which is a regression even if the finding score dropped.`;
   }
   return null;

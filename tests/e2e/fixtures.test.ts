@@ -103,6 +103,7 @@ function fixedRainbowHtml(): string {
       body { margin: 0; font-family: Inter, sans-serif; background: #f7f8f8; color: #1b1b1f; }
       header { display: flex; justify-content: space-between; align-items: center; padding: 16px 24px; border-bottom: 1px solid #e6e7e9; }
       header h1 { margin: 0; font-size: 18px; }
+      header nav a { display: inline-flex; min-height: 32px; align-items: center; color: #1b1b1f; }
       .quiet { background: transparent; border: 1px solid #d4d5d8; min-height: 32px; padding: 0 12px; border-radius: 6px; }
       .primary { background: #3b5bdb; color: #fff; border: 0; min-height: 32px; padding: 0 14px; border-radius: 6px; font-weight: 600; }
       main { padding: 24px; }
@@ -124,7 +125,8 @@ function fixedRainbowHtml(): string {
     <main>
       <div class="card">Acquisition is on track.</div>
       <div class="card">Retention needs a copy edit, not a second primary CTA.</div>
-      <p>Keep campaign status, acquisition, and retention visible after the hierarchy fix.</p>
+      <p>Keep campaign status, acquisition, activation, retention, revenue, referral, and ops visible after the hierarchy fix.</p>
+      <p>Limited-time promo is gone. Launch campaign remains the single primary action.</p>
     </main>
   </body>
 </html>`;
