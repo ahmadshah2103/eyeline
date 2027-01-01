@@ -1,0 +1,1452 @@
+{
+  "target": "http://127.0.0.1:4173/",
+  "viewport": {
+    "name": "mobile",
+    "width": 390,
+    "height": 844
+  },
+  "color_scheme": "light",
+  "reflow": false,
+  "rtl": false,
+  "reduced_motion": false,
+  "preset": "linear-minimal",
+  "deterministic_only": true,
+  "vlm_used": false,
+  "annotated_image_path": "/tmp/abc_eval/eyeline_out/arm_a/mobile-light/annotated.png",
+  "judgment_note": "95% of UX judgment is objective and deterministic once salience, lattice, type, friction, topology, Gestalt grouping, spatial balance, OKLCH harmony, micro-typography, clutter, interaction safety, brand craft, eye-grabbing ergonomics, coupled failure modes, uncanny-feel geometry, and brand-design physics are conditioned on archetype and navigation depth. The remaining 5% is isolated as product_decisions for leads, including unlocked Product/Brand Vector choices. Team constitution stays in eyeline.config.yaml; optional locks live in eyeline.config.json.",
+  "context_brief": {
+    "viewport": {
+      "name": "mobile",
+      "width": 390,
+      "height": 844
+    },
+    "archetype": "form_flow",
+    "layout": {
+      "structure": "header / main",
+      "regions": [
+        {
+          "id": "header-1",
+          "role": "header",
+          "priority": "chrome",
+          "bbox": {
+            "x": 0,
+            "y": 0,
+            "width": 390,
+            "height": 72
+          },
+          "selector": "#root > div > header",
+          "attention_share": 0.016,
+          "element_count": 13,
+          "label": "Header"
+        },
+        {
+          "id": "main-2",
+          "role": "main",
+          "priority": "primary",
+          "bbox": {
+            "x": 0,
+            "y": 72,
+            "width": 390,
+            "height": 1377
+          },
+          "selector": "#main",
+          "attention_share": 0.984,
+          "element_count": 98,
+          "label": "Main"
+        }
+      ],
+      "primary_region": "main-2",
+      "secondary_regions": []
+    },
+    "attention_distribution": {
+      "high": [
+        {
+          "mark_id": 19,
+          "selector": "#root > div > nav > button:nth-of-type(1)",
+          "name": "Incidents",
+          "weight": 0.4981
+        }
+      ],
+      "medium_count": 15,
+      "low_count": 9,
+      "chrome_share": 0.016,
+      "content_share": 0.984
+    },
+    "persona": {
+      "id": "operator",
+      "role": "Product engineer shipping UI with a coding agent",
+      "expertise": "intermediate",
+      "state": "daily_triage",
+      "primary_goal": "Complete the primary workflow on this screen without hunting through chrome."
+    },
+    "workflow": {
+      "id": "primary",
+      "primary_cta": "Continue",
+      "max_competing_high_attention": 1,
+      "route": "/",
+      "persona_id": "operator"
+    },
+    "user_goal": "Product engineer shipping UI with a coding agent in daily_triage is trying to Complete the primary workflow on this screen without hunting through chrome. Primary action: Continue.",
+    "screen_intent": "Incidents: Main should help the user complete \"Continue\".",
+    "constitution": {
+      "preset": "linear-minimal",
+      "budgets": {
+        "max_distinct_saturated_hues": 2,
+        "max_header_actions": 6,
+        "min_contrast": 4.5,
+        "max_density": 0.82,
+        "min_touch_target": 24,
+        "max_high_attention_elements": 1,
+        "min_font_size": 12,
+        "max_color_entropy": 4.6,
+        "density_tier": "compact"
+      },
+      "principle_ids": [
+        "a11y.contrast.needs-visual-check",
+        "layout.occlusion",
+        "layout.mobile-spacing",
+        "a11y.contrast.aa",
+        "a11y.target-size",
+        "layout.horizontal-overflow",
+        "layout.text-clip",
+        "layout.overlap-interactive",
+        "color.saturated-hue-budget",
+        "color.entropy",
+        "chrome.header-overload",
+        "attention.single-high",
+        "attention.competing-cta",
+        "attention.weak-primary-cta",
+        "attention.noisy-chrome",
+        "type.min-size",
+        "density.budget",
+        "a11y.focus-visible",
+        "a11y.keyboard-access",
+        "a11y.focus-trap",
+        "a11y.form-label",
+        "a11y.form-error",
+        "a11y.button-state",
+        "a11y.modal-backdrop",
+        "a11y.modal-escape",
+        "a11y.modal-focus",
+        "a11y.modal-semantics",
+        "layout.clipped-control",
+        "layout.hidden-panel",
+        "scheme.no-dark-adapt",
+        "scheme.light-surface",
+        "scheme.dark-logo",
+        "scheme.contrast-regression",
+        "layout.reflow-overflow",
+        "layout.reflow-overlap",
+        "layout.reflow-clip",
+        "layout.reflow-cta",
+        "rtl.align-left",
+        "rtl.overflow-left",
+        "rtl.physical-spacing",
+        "rtl.unmirrored-icon",
+        "rtl.bidi-clip",
+        "rtl.bidi-mix",
+        "motion.reduced-animation",
+        "motion.autoplay-video",
+        "layout.cls",
+        "nav.scent-mismatch",
+        "nav.missing-return",
+        "nav.sibling-hierarchy",
+        "nav.weak-detail-header",
+        "nav.broken-transition",
+        "nav.lost-return",
+        "nav.focus-lost",
+        "judgment.salience.flat-hierarchy",
+        "judgment.lattice.off-grid",
+        "judgment.lattice.rail-fragmentation",
+        "judgment.type.inversion",
+        "judgment.type.sprawl",
+        "judgment.friction.hick",
+        "judgment.friction.fitts",
+        "judgment.friction.chrome-ratio",
+        "judgment.friction.form-fields",
+        "judgment.topology.dead-end",
+        "judgment.topology.diameter",
+        "judgment.topology.deep-primary",
+        "judgment.gestalt.separation",
+        "judgment.gestalt.detached-label",
+        "judgment.balance.lopsided",
+        "judgment.balance.dead-void",
+        "judgment.color.semantic-collision",
+        "judgment.color.accent-competition",
+        "judgment.type.measure",
+        "judgment.type.line-height",
+        "judgment.type.heading-bind",
+        "judgment.clutter.density",
+        "judgment.clutter.nesting",
+        "judgment.safety.destructive-adjacent",
+        "judgment.safety.focus-delta",
+        "judgment.brand.slop",
+        "judgment.grab.corner-anchor",
+        "judgment.grab.scan-rail",
+        "judgment.grab.saccade",
+        "judgment.grab.parafoveal",
+        "judgment.grab.figure-ground",
+        "judgment.grab.icon-align",
+        "judgment.grab.thumb-zone",
+        "judgment.grab.ellipsis",
+        "judgment.coupled.decision-paralysis",
+        "judgment.coupled.visual-soup",
+        "judgment.coupled.misclick-hazard",
+        "judgment.coupled.hierarchy-collapse",
+        "judgment.uncanny.false-bottom",
+        "judgment.uncanny.prison-bar",
+        "judgment.uncanny.spacing-inversion",
+        "judgment.uncanny.false-affordance",
+        "judgment.uncanny.invisible-affordance",
+        "judgment.uncanny.hover-jitter",
+        "judgment.uncanny.headline-orphan",
+        "judgment.uncanny.nested-scroll",
+        "judgment.physics.colorblind-channel",
+        "judgment.physics.chroma-popout",
+        "judgment.physics.elevation-monotonicity",
+        "judgment.physics.halation",
+        "judgment.product.drift",
+        "judgment.product.invariant-conflict"
+      ]
+    },
+    "metrics_snapshot": {
+      "distinct_saturated_hues": 3,
+      "header_action_count": 1,
+      "whitespace_ratio": 0.539,
+      "density": 0.262,
+      "horizontal_overflow_px": 0,
+      "color_entropy": 4.249
+    },
+    "judgment_note": "95% of UX judgment is objective and deterministic once salience, lattice, type, friction, topology, Gestalt grouping, spatial balance, OKLCH harmony, micro-typography, clutter, interaction safety, brand craft, eye-grabbing ergonomics, coupled failure modes, uncanny-feel geometry, and brand-design physics are conditioned on archetype and navigation depth. The remaining 5% is isolated as product_decisions for leads, including unlocked Product/Brand Vector choices. Team constitution stays in eyeline.config.yaml; optional locks live in eyeline.config.json."
+  },
+  "findings": [
+    {
+      "id": "d1",
+      "mark_id": null,
+      "selector": "body",
+      "bbox": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 844
+      },
+      "principle_id": "color.saturated-hue-budget",
+      "severity": "major",
+      "persona_impact": "Product engineer shipping UI with a coding agent (intermediate, state: daily_triage) while trying to reach \"Continue\": too many saturated hues compete for attention and flatten priority.",
+      "user_impact": "Product engineer shipping UI with a coding agent (intermediate, state: daily_triage) while trying to reach \"Continue\": too many saturated hues compete for attention and flatten priority.",
+      "evidence": "Detected 3 distinct UI saturated hues (budget 2). Buckets: 0, 1, 5.",
+      "concrete_fix": "Move chrome, cards, and secondary buttons onto neutral surfaces; keep one accent.",
+      "resolution_options": [
+        {
+          "id": "hue-neutral-chrome",
+          "summary": "Move chrome, cards, and secondary buttons onto neutral surfaces; keep one accent.",
+          "selector": "body",
+          "mark_id": null,
+          "change": {
+            "kind": "token",
+            "suggestion": "Replace extra saturated fills with neutral tokens and reserve one restrained accent token for the primary CTA."
+          },
+          "tradeoff": "The UI becomes quieter; status colors must then rely on iconography or labels, not hue alone."
+        },
+        {
+          "id": "hue-status-only",
+          "summary": "Keep semantic status hues only where they encode state, not decoration.",
+          "selector": "body",
+          "mark_id": null,
+          "change": {
+            "kind": "hierarchy",
+            "suggestion": "Limit saturated color to the primary CTA plus at most one status role."
+          },
+          "tradeoff": "Teams that used color as decoration will need another way to group content."
+        }
+      ],
+      "source": "deterministic"
+    },
+    {
+      "id": "d2",
+      "mark_id": 2,
+      "selector": "#main > section > div:nth-of-type(1) > div > p",
+      "bbox": {
+        "x": 16,
+        "y": 90,
+        "width": 358,
+        "height": 15
+      },
+      "principle_id": "type.min-size",
+      "severity": "minor",
+      "persona_impact": "Product engineer shipping UI with a coding agent (intermediate, state: daily_triage) while trying to reach \"Continue\": undersized type reduces readability, especially in dense triage work.",
+      "user_impact": "Product engineer shipping UI with a coding agent (intermediate, state: daily_triage) while trying to reach \"Continue\": undersized type reduces readability, especially in dense triage work.",
+      "evidence": "Font size 11.52px is below 12px mobile body-text minimum.",
+      "concrete_fix": "Raise text on #main > section > div:nth-of-type(1) > div > p to at least 12px.",
+      "resolution_options": [
+        {
+          "id": "type-raise",
+          "summary": "Raise text on #main > section > div:nth-of-type(1) > div > p to at least 12px.",
+          "selector": "#main > section > div:nth-of-type(1) > div > p",
+          "mark_id": 2,
+          "change": {
+            "kind": "css",
+            "suggestion": "font-size: 12px or the next type-scale step."
+          },
+          "tradeoff": "Larger type can wrap compact tables."
+        }
+      ],
+      "source": "deterministic"
+    },
+    {
+      "id": "d3",
+      "mark_id": 5,
+      "selector": "#main > section > div:nth-of-type(2) > div > button:nth-of-type(1)",
+      "bbox": {
+        "x": 21,
+        "y": 223,
+        "width": 79.5,
+        "height": 38
+      },
+      "principle_id": "a11y.target-size",
+      "severity": "major",
+      "persona_impact": "Product engineer shipping UI with a coding agent (intermediate, state: daily_triage) while trying to reach \"Continue\": undersized controls increase mis-taps and make the primary action harder to hit.",
+      "user_impact": "Product engineer shipping UI with a coding agent (intermediate, state: daily_triage) while trying to reach \"Continue\": undersized controls increase mis-taps and make the primary action harder to hit.",
+      "evidence": "Hit target 80×38px is below 44px mobile touch minimum.",
+      "concrete_fix": "Increase the hit box of #main > section > div:nth-of-type(2) > div > button:nth-of-type(1) to at least 24×24px.",
+      "resolution_options": [
+        {
+          "id": "target-min-box",
+          "summary": "Increase the hit box of #main > section > div:nth-of-type(2) > div > button:nth-of-type(1) to at least 24×24px.",
+          "selector": "#main > section > div:nth-of-type(2) > div > button:nth-of-type(1)",
+          "mark_id": 5,
+          "change": {
+            "kind": "css",
+            "suggestion": "min-width/min-height: 24px; padding to match the density tier."
+          },
+          "tradeoff": "Larger targets consume header/toolbar space and may wrap compact toolbars."
+        },
+        {
+          "id": "target-padding",
+          "summary": "Keep the icon size and expand padding around #main > section > div:nth-of-type(2) > div > button:nth-of-type(1).",
+          "selector": "#main > section > div:nth-of-type(2) > div > button:nth-of-type(1)",
+          "mark_id": 5,
+          "change": {
+            "kind": "layout",
+            "suggestion": "Add invisible padding or a larger button chrome while leaving the glyph at 16px."
+          },
+          "tradeoff": "Visual density stays similar, but alignment with neighboring icons needs a recheck."
+        }
+      ],
+      "source": "deterministic"
+    },
+    {
+      "id": "d4",
+      "mark_id": 6,
+      "selector": "#main > section > div:nth-of-type(2) > div > button:nth-of-type(2)",
+      "bbox": {
+        "x": 110.5,
+        "y": 223,
+        "width": 79.5,
+        "height": 38
+      },
+      "principle_id": "a11y.target-size",
+      "severity": "major",
+      "persona_impact": "Product engineer shipping UI with a coding agent (intermediate, state: daily_triage) while trying to reach \"Continue\": undersized controls increase mis-taps and make the primary action harder to hit.",
+      "user_impact": "Product engineer shipping UI with a coding agent (intermediate, state: daily_triage) while trying to reach \"Continue\": undersized controls increase mis-taps and make the primary action harder to hit.",
+      "evidence": "Hit target 80×38px is below 44px mobile touch minimum.",
+      "concrete_fix": "Increase the hit box of #main > section > div:nth-of-type(2) > div > button:nth-of-type(2) to at least 24×24px.",
+      "resolution_options": [
+        {
+          "id": "target-min-box",
+          "summary": "Increase the hit box of #main > section > div:nth-of-type(2) > div > button:nth-of-type(2) to at least 24×24px.",
+          "selector": "#main > section > div:nth-of-type(2) > div > button:nth-of-type(2)",
+          "mark_id": 6,
+          "change": {
+            "kind": "css",
+            "suggestion": "min-width/min-height: 24px; padding to match the density tier."
+          },
+          "tradeoff": "Larger targets consume header/toolbar space and may wrap compact toolbars."
+        },
+        {
+          "id": "target-padding",
+          "summary": "Keep the icon size and expand padding around #main > section > div:nth-of-type(2) > div > button:nth-of-type(2).",
+          "selector": "#main > section > div:nth-of-type(2) > div > button:nth-of-type(2)",
+          "mark_id": 6,
+          "change": {
+            "kind": "layout",
+            "suggestion": "Add invisible padding or a larger button chrome while leaving the glyph at 16px."
+          },
+          "tradeoff": "Visual density stays similar, but alignment with neighboring icons needs a recheck."
+        }
+      ],
+      "source": "deterministic"
+    },
+    {
+      "id": "d5",
+      "mark_id": 7,
+      "selector": "#main > section > div:nth-of-type(2) > div > button:nth-of-type(3)",
+      "bbox": {
+        "x": 200,
+        "y": 223,
+        "width": 79.5,
+        "height": 38
+      },
+      "principle_id": "a11y.target-size",
+      "severity": "major",
+      "persona_impact": "Product engineer shipping UI with a coding agent (intermediate, state: daily_triage) while trying to reach \"Continue\": undersized controls increase mis-taps and make the primary action harder to hit.",
+      "user_impact": "Product engineer shipping UI with a coding agent (intermediate, state: daily_triage) while trying to reach \"Continue\": undersized controls increase mis-taps and make the primary action harder to hit.",
+      "evidence": "Hit target 80×38px is below 44px mobile touch minimum.",
+      "concrete_fix": "Increase the hit box of #main > section > div:nth-of-type(2) > div > button:nth-of-type(3) to at least 24×24px.",
+      "resolution_options": [
+        {
+          "id": "target-min-box",
+          "summary": "Increase the hit box of #main > section > div:nth-of-type(2) > div > button:nth-of-type(3) to at least 24×24px.",
+          "selector": "#main > section > div:nth-of-type(2) > div > button:nth-of-type(3)",
+          "mark_id": 7,
+          "change": {
+            "kind": "css",
+            "suggestion": "min-width/min-height: 24px; padding to match the density tier."
+          },
+          "tradeoff": "Larger targets consume header/toolbar space and may wrap compact toolbars."
+        },
+        {
+          "id": "target-padding",
+          "summary": "Keep the icon size and expand padding around #main > section > div:nth-of-type(2) > div > button:nth-of-type(3).",
+          "selector": "#main > section > div:nth-of-type(2) > div > button:nth-of-type(3)",
+          "mark_id": 7,
+          "change": {
+            "kind": "layout",
+            "suggestion": "Add invisible padding or a larger button chrome while leaving the glyph at 16px."
+          },
+          "tradeoff": "Visual density stays similar, but alignment with neighboring icons needs a recheck."
+        }
+      ],
+      "source": "deterministic"
+    },
+    {
+      "id": "d6",
+      "mark_id": 8,
+      "selector": "#main > section > div:nth-of-type(2) > div > button:nth-of-type(4)",
+      "bbox": {
+        "x": 289.5,
+        "y": 223,
+        "width": 79.5,
+        "height": 38
+      },
+      "principle_id": "a11y.target-size",
+      "severity": "major",
+      "persona_impact": "Product engineer shipping UI with a coding agent (intermediate, state: daily_triage) while trying to reach \"Continue\": undersized controls increase mis-taps and make the primary action harder to hit.",
+      "user_impact": "Product engineer shipping UI with a coding agent (intermediate, state: daily_triage) while trying to reach \"Continue\": undersized controls increase mis-taps and make the primary action harder to hit.",
+      "evidence": "Hit target 80×38px is below 44px mobile touch minimum.",
+      "concrete_fix": "Increase the hit box of #main > section > div:nth-of-type(2) > div > button:nth-of-type(4) to at least 24×24px.",
+      "resolution_options": [
+        {
+          "id": "target-min-box",
+          "summary": "Increase the hit box of #main > section > div:nth-of-type(2) > div > button:nth-of-type(4) to at least 24×24px.",
+          "selector": "#main > section > div:nth-of-type(2) > div > button:nth-of-type(4)",
+          "mark_id": 8,
+          "change": {
+            "kind": "css",
+            "suggestion": "min-width/min-height: 24px; padding to match the density tier."
+          },
+          "tradeoff": "Larger targets consume header/toolbar space and may wrap compact toolbars."
+        },
+        {
+          "id": "target-padding",
+          "summary": "Keep the icon size and expand padding around #main > section > div:nth-of-type(2) > div > button:nth-of-type(4).",
+          "selector": "#main > section > div:nth-of-type(2) > div > button:nth-of-type(4)",
+          "mark_id": 8,
+          "change": {
+            "kind": "layout",
+            "suggestion": "Add invisible padding or a larger button chrome while leaving the glyph at 16px."
+          },
+          "tradeoff": "Visual density stays similar, but alignment with neighboring icons needs a recheck."
+        }
+      ],
+      "source": "deterministic"
+    },
+    {
+      "id": "d7",
+      "mark_id": 15,
+      "selector": "#main > section > ul > li:nth-of-type(2) > button > div:nth-of-type(1) > span:nth-of-type(2)",
+      "bbox": {
+        "x": 111,
+        "y": 626,
+        "width": 49.1,
+        "height": 23
+      },
+      "principle_id": "a11y.contrast.aa",
+      "severity": "major",
+      "persona_impact": "Product engineer shipping UI with a coding agent (intermediate, state: daily_triage) while trying to reach \"Continue\": low-contrast text is hard to read and slows task completion.",
+      "user_impact": "Product engineer shipping UI with a coding agent (intermediate, state: daily_triage) while trying to reach \"Continue\": low-contrast text is hard to read and slows task completion.",
+      "evidence": "\"SEV-2\" contrast 3.35:1 is below 4.5:1.",
+      "concrete_fix": "Raise foreground contrast on #main > section > ul > li:nth-of-type(2) > button > div:nth-of-type(1) > span:nth-of-type(2) to at least 4.5:1.",
+      "resolution_options": [
+        {
+          "id": "contrast-raise-fg",
+          "summary": "Raise foreground contrast on #main > section > ul > li:nth-of-type(2) > button > div:nth-of-type(1) > span:nth-of-type(2) to at least 4.5:1.",
+          "selector": "#main > section > ul > li:nth-of-type(2) > button > div:nth-of-type(1) > span:nth-of-type(2)",
+          "mark_id": 15,
+          "change": {
+            "kind": "token",
+            "suggestion": "Set color to a text token that meets 4.5:1 on the effective background, e.g. near-black on light surfaces."
+          },
+          "tradeoff": "Darker text can feel heavier; keep secondary copy one step quieter only if it still clears the contrast floor."
+        },
+        {
+          "id": "contrast-raise-bg",
+          "summary": "Lighten or darken the surface behind #main > section > ul > li:nth-of-type(2) > button > div:nth-of-type(1) > span:nth-of-type(2) instead of changing the label color.",
+          "selector": "#main > section > ul > li:nth-of-type(2) > button > div:nth-of-type(1) > span:nth-of-type(2)",
+          "mark_id": 15,
+          "change": {
+            "kind": "css",
+            "suggestion": "Adjust background-color / surface token so the existing text color clears AA."
+          },
+          "tradeoff": "Changing the surface can ripple into neighboring cards and selected states."
+        }
+      ],
+      "source": "deterministic"
+    },
+    {
+      "id": "d8",
+      "mark_id": 16,
+      "selector": "#main > section > ul > li:nth-of-type(2) > button > div:nth-of-type(1) > span:nth-of-type(3)",
+      "bbox": {
+        "x": 170.1,
+        "y": 626,
+        "width": 106.8,
+        "height": 23
+      },
+      "principle_id": "a11y.contrast.aa",
+      "severity": "major",
+      "persona_impact": "Product engineer shipping UI with a coding agent (intermediate, state: daily_triage) while trying to reach \"Continue\": low-contrast text is hard to read and slows task completion.",
+      "user_impact": "Product engineer shipping UI with a coding agent (intermediate, state: daily_triage) while trying to reach \"Continue\": low-contrast text is hard to read and slows task completion.",
+      "evidence": "\"Acknowledged\" contrast 3.35:1 is below 4.5:1.",
+      "concrete_fix": "Raise foreground contrast on #main > section > ul > li:nth-of-type(2) > button > div:nth-of-type(1) > span:nth-of-type(3) to at least 4.5:1.",
+      "resolution_options": [
+        {
+          "id": "contrast-raise-fg",
+          "summary": "Raise foreground contrast on #main > section > ul > li:nth-of-type(2) > button > div:nth-of-type(1) > span:nth-of-type(3) to at least 4.5:1.",
+          "selector": "#main > section > ul > li:nth-of-type(2) > button > div:nth-of-type(1) > span:nth-of-type(3)",
+          "mark_id": 16,
+          "change": {
+            "kind": "token",
+            "suggestion": "Set color to a text token that meets 4.5:1 on the effective background, e.g. near-black on light surfaces."
+          },
+          "tradeoff": "Darker text can feel heavier; keep secondary copy one step quieter only if it still clears the contrast floor."
+        },
+        {
+          "id": "contrast-raise-bg",
+          "summary": "Lighten or darken the surface behind #main > section > ul > li:nth-of-type(2) > button > div:nth-of-type(1) > span:nth-of-type(3) instead of changing the label color.",
+          "selector": "#main > section > ul > li:nth-of-type(2) > button > div:nth-of-type(1) > span:nth-of-type(3)",
+          "mark_id": 16,
+          "change": {
+            "kind": "css",
+            "suggestion": "Adjust background-color / surface token so the existing text color clears AA."
+          },
+          "tradeoff": "Changing the surface can ripple into neighboring cards and selected states."
+        }
+      ],
+      "source": "deterministic"
+    },
+    {
+      "id": "d9",
+      "mark_id": 23,
+      "selector": "#main > section > ul > li:nth-of-type(3) > button > div:nth-of-type(1) > span:nth-of-type(2)",
+      "bbox": {
+        "x": 111,
+        "y": 816,
+        "width": 49.1,
+        "height": 23
+      },
+      "principle_id": "a11y.contrast.aa",
+      "severity": "major",
+      "persona_impact": "Product engineer shipping UI with a coding agent (intermediate, state: daily_triage) while trying to reach \"Continue\": low-contrast text is hard to read and slows task completion.",
+      "user_impact": "Product engineer shipping UI with a coding agent (intermediate, state: daily_triage) while trying to reach \"Continue\": low-contrast text is hard to read and slows task completion.",
+      "evidence": "\"SEV-2\" contrast 3.35:1 is below 4.5:1.",
+      "concrete_fix": "Raise foreground contrast on #main > section > ul > li:nth-of-type(3) > button > div:nth-of-type(1) > span:nth-of-type(2) to at least 4.5:1.",
+      "resolution_options": [
+        {
+          "id": "contrast-raise-fg",
+          "summary": "Raise foreground contrast on #main > section > ul > li:nth-of-type(3) > button > div:nth-of-type(1) > span:nth-of-type(2) to at least 4.5:1.",
+          "selector": "#main > section > ul > li:nth-of-type(3) > button > div:nth-of-type(1) > span:nth-of-type(2)",
+          "mark_id": 23,
+          "change": {
+            "kind": "token",
+            "suggestion": "Set color to a text token that meets 4.5:1 on the effective background, e.g. near-black on light surfaces."
+          },
+          "tradeoff": "Darker text can feel heavier; keep secondary copy one step quieter only if it still clears the contrast floor."
+        },
+        {
+          "id": "contrast-raise-bg",
+          "summary": "Lighten or darken the surface behind #main > section > ul > li:nth-of-type(3) > button > div:nth-of-type(1) > span:nth-of-type(2) instead of changing the label color.",
+          "selector": "#main > section > ul > li:nth-of-type(3) > button > div:nth-of-type(1) > span:nth-of-type(2)",
+          "mark_id": 23,
+          "change": {
+            "kind": "css",
+            "suggestion": "Adjust background-color / surface token so the existing text color clears AA."
+          },
+          "tradeoff": "Changing the surface can ripple into neighboring cards and selected states."
+        }
+      ],
+      "source": "deterministic"
+    },
+    {
+      "id": "d10",
+      "mark_id": 24,
+      "selector": "#main > section > ul > li:nth-of-type(3) > button > div:nth-of-type(1) > span:nth-of-type(3)",
+      "bbox": {
+        "x": 170.1,
+        "y": 816,
+        "width": 106.8,
+        "height": 23
+      },
+      "principle_id": "a11y.contrast.aa",
+      "severity": "major",
+      "persona_impact": "Product engineer shipping UI with a coding agent (intermediate, state: daily_triage) while trying to reach \"Continue\": low-contrast text is hard to read and slows task completion.",
+      "user_impact": "Product engineer shipping UI with a coding agent (intermediate, state: daily_triage) while trying to reach \"Continue\": low-contrast text is hard to read and slows task completion.",
+      "evidence": "\"Acknowledged\" contrast 3.35:1 is below 4.5:1.",
+      "concrete_fix": "Raise foreground contrast on #main > section > ul > li:nth-of-type(3) > button > div:nth-of-type(1) > span:nth-of-type(3) to at least 4.5:1.",
+      "resolution_options": [
+        {
+          "id": "contrast-raise-fg",
+          "summary": "Raise foreground contrast on #main > section > ul > li:nth-of-type(3) > button > div:nth-of-type(1) > span:nth-of-type(3) to at least 4.5:1.",
+          "selector": "#main > section > ul > li:nth-of-type(3) > button > div:nth-of-type(1) > span:nth-of-type(3)",
+          "mark_id": 24,
+          "change": {
+            "kind": "token",
+            "suggestion": "Set color to a text token that meets 4.5:1 on the effective background, e.g. near-black on light surfaces."
+          },
+          "tradeoff": "Darker text can feel heavier; keep secondary copy one step quieter only if it still clears the contrast floor."
+        },
+        {
+          "id": "contrast-raise-bg",
+          "summary": "Lighten or darken the surface behind #main > section > ul > li:nth-of-type(3) > button > div:nth-of-type(1) > span:nth-of-type(3) instead of changing the label color.",
+          "selector": "#main > section > ul > li:nth-of-type(3) > button > div:nth-of-type(1) > span:nth-of-type(3)",
+          "mark_id": 24,
+          "change": {
+            "kind": "css",
+            "suggestion": "Adjust background-color / surface token so the existing text color clears AA."
+          },
+          "tradeoff": "Changing the surface can ripple into neighboring cards and selected states."
+        }
+      ],
+      "source": "deterministic"
+    },
+    {
+      "id": "j1",
+      "mark_id": null,
+      "selector": "body",
+      "bbox": null,
+      "principle_id": "judgment.lattice.off-grid",
+      "severity": "major",
+      "persona_impact": "Product engineer shipping UI with a coding agent (intermediate, state: daily_triage) while trying to reach \"Continue\": off-grid spacing reads as jitter and makes the layout feel unconsidered.",
+      "user_impact": "Product engineer shipping UI with a coding agent (intermediate, state: daily_triage) while trying to reach \"Continue\": off-grid spacing reads as jitter and makes the layout feel unconsidered.",
+      "evidence": "L1 lattice residual 0.9111px on a 4px grid (normalized 0.4556, threshold 0.36).",
+      "concrete_fix": "Snap spacing and alignment to the inferred 4/8 px lattice.",
+      "resolution_options": [
+        {
+          "id": "lattice-snap-8",
+          "summary": "Snap spacing and alignment to the inferred 4/8 px lattice.",
+          "selector": "body",
+          "mark_id": null,
+          "change": {
+            "kind": "layout",
+            "suggestion": "Round padding, gap, and offsets to the nearest grid step."
+          },
+          "tradeoff": "Snapping can slightly change optical alignment of icons."
+        }
+      ],
+      "source": "deterministic"
+    },
+    {
+      "id": "j2",
+      "mark_id": null,
+      "selector": "main",
+      "bbox": null,
+      "principle_id": "judgment.lattice.rail-fragmentation",
+      "severity": "minor",
+      "persona_impact": "Product engineer shipping UI with a coding agent (intermediate, state: daily_triage) while trying to reach \"Continue\": too many left edges break the alignment rails the eye uses to scan sibling blocks.",
+      "user_impact": "Product engineer shipping UI with a coding agent (intermediate, state: daily_triage) while trying to reach \"Continue\": too many left edges break the alignment rails the eye uses to scan sibling blocks.",
+      "evidence": "11 distinct left-alignment rails vs 3 expected for form_flow (fragmentation 0.7273).",
+      "concrete_fix": "Align sibling blocks to a shared left rail.",
+      "resolution_options": [
+        {
+          "id": "lattice-share-rails",
+          "summary": "Align sibling blocks to a shared left rail.",
+          "selector": "main",
+          "mark_id": null,
+          "change": {
+            "kind": "layout",
+            "suggestion": "Use one content inset for headings, fields, and cards in the same column."
+          },
+          "tradeoff": "A shared rail can make nested cards look less indented."
+        }
+      ],
+      "source": "deterministic"
+    },
+    {
+      "id": "j3",
+      "mark_id": null,
+      "selector": "body",
+      "bbox": null,
+      "principle_id": "judgment.friction.hick",
+      "severity": "major",
+      "persona_impact": "Product engineer shipping UI with a coding agent (intermediate, state: daily_triage) while trying to reach \"Continue\": too many visible choices at once slow the decision the persona came to make.",
+      "user_impact": "Product engineer shipping UI with a coding agent (intermediate, state: daily_triage) while trying to reach \"Continue\": too many visible choices at once slow the decision the persona came to make.",
+      "evidence": "Hick-Hyman choice load 3.585 bits exceeds 3 for form_flow. Groups: header=1, main=11.",
+      "concrete_fix": "Reduce visible choices in the overloaded action group.",
+      "resolution_options": [
+        {
+          "id": "hick-reduce-choices",
+          "summary": "Reduce visible choices in the overloaded action group.",
+          "selector": "body",
+          "mark_id": null,
+          "change": {
+            "kind": "hierarchy",
+            "suggestion": "Keep the primary path visible and disclose secondary actions."
+          },
+          "tradeoff": "Disclosure adds a step for infrequent actions."
+        }
+      ],
+      "source": "deterministic"
+    },
+    {
+      "id": "j4",
+      "mark_id": null,
+      "selector": "body",
+      "bbox": null,
+      "principle_id": "judgment.clutter.density",
+      "severity": "minor",
+      "persona_impact": "Product engineer shipping UI with a coding agent (intermediate, state: daily_triage) while trying to reach \"Continue\": box edges multiply until the content sits inside visual noise.",
+      "user_impact": "Product engineer shipping UI with a coding agent (intermediate, state: daily_triage) while trying to reach \"Continue\": box edges multiply until the content sits inside visual noise.",
+      "evidence": "P90 box-edge clutter 10.4192 per 100×100 tile (threshold 4.4).",
+      "concrete_fix": "Restore the cited mathematical invariant on the measured selector.",
+      "resolution_options": [
+        {
+          "id": "v12-restore-invariant",
+          "summary": "Restore the cited mathematical invariant on the measured selector.",
+          "selector": "body",
+          "mark_id": null,
+          "change": {
+            "kind": "layout",
+            "suggestion": "Fix the fold peek, quiet the border, restore common-region spacing, add a click cue, lock hover metrics, rebalance chroma, or realign the locked Product/Brand Vector."
+          },
+          "tradeoff": "A local geometric fix can change density or brand expression; re-check the 95/5 split after the edit."
+        }
+      ],
+      "source": "deterministic"
+    },
+    {
+      "id": "j5",
+      "mark_id": null,
+      "selector": "body",
+      "bbox": null,
+      "principle_id": "judgment.coupled.decision-paralysis",
+      "severity": "minor",
+      "persona_impact": "Product engineer shipping UI with a coding agent (intermediate, state: daily_triage) while trying to reach \"Continue\": two weak signals amplify each other into a coupled failure the isolated metrics understate.",
+      "user_impact": "Product engineer shipping UI with a coding agent (intermediate, state: daily_triage) while trying to reach \"Continue\": two weak signals amplify each other into a coupled failure the isolated metrics understate.",
+      "evidence": "High Hick load 3.585 bits couples with a weak dominance margin 1.569 (score 0.7616).",
+      "concrete_fix": "Restore the cited mathematical invariant on the measured selector.",
+      "resolution_options": [
+        {
+          "id": "v12-restore-invariant",
+          "summary": "Restore the cited mathematical invariant on the measured selector.",
+          "selector": "body",
+          "mark_id": null,
+          "change": {
+            "kind": "layout",
+            "suggestion": "Fix the fold peek, quiet the border, restore common-region spacing, add a click cue, lock hover metrics, rebalance chroma, or realign the locked Product/Brand Vector."
+          },
+          "tradeoff": "A local geometric fix can change density or brand expression; re-check the 95/5 split after the edit."
+        }
+      ],
+      "source": "deterministic"
+    },
+    {
+      "id": "j6",
+      "mark_id": 18,
+      "selector": "#main > section > ul > li:nth-of-type(2) > button > div:nth-of-type(2)",
+      "bbox": {
+        "x": 35,
+        "y": 713,
+        "width": 322,
+        "height": 57
+      },
+      "principle_id": "judgment.uncanny.invisible-affordance",
+      "severity": "minor",
+      "persona_impact": "Product engineer shipping UI with a coding agent (intermediate, state: daily_triage) while trying to reach \"Continue\": the screen feels slightly wrong: the fold lies, borders shout, spacing groups the wrong things, or a control does not look clickable.",
+      "user_impact": "Product engineer shipping UI with a coding agent (intermediate, state: daily_triage) while trying to reach \"Continue\": the screen feels slightly wrong: the fold lies, borders shout, spacing groups the wrong things, or a control does not look clickable.",
+      "evidence": "2 clickable card/row/text target(s) have no underline, chevron, border, or hover delta.",
+      "concrete_fix": "Restore the cited mathematical invariant on the measured selector.",
+      "resolution_options": [
+        {
+          "id": "v12-restore-invariant",
+          "summary": "Restore the cited mathematical invariant on the measured selector.",
+          "selector": "#main > section > ul > li:nth-of-type(2) > button > div:nth-of-type(2)",
+          "mark_id": 18,
+          "change": {
+            "kind": "layout",
+            "suggestion": "Fix the fold peek, quiet the border, restore common-region spacing, add a click cue, lock hover metrics, rebalance chroma, or realign the locked Product/Brand Vector."
+          },
+          "tradeoff": "A local geometric fix can change density or brand expression; re-check the 95/5 split after the edit."
+        }
+      ],
+      "source": "deterministic"
+    }
+  ],
+  "objective_findings": [
+    {
+      "id": "d1",
+      "mark_id": null,
+      "selector": "body",
+      "principle_id": "color.saturated-hue-budget",
+      "severity": "major",
+      "evidence": "Detected 3 distinct UI saturated hues (budget 2). Buckets: 0, 1, 5.",
+      "concrete_fix": "Move chrome, cards, and secondary buttons onto neutral surfaces; keep one accent."
+    },
+    {
+      "id": "d2",
+      "mark_id": 2,
+      "selector": "#main > section > div:nth-of-type(1) > div > p",
+      "principle_id": "type.min-size",
+      "severity": "minor",
+      "evidence": "Font size 11.52px is below 12px mobile body-text minimum.",
+      "concrete_fix": "Raise text on #main > section > div:nth-of-type(1) > div > p to at least 12px."
+    },
+    {
+      "id": "d3",
+      "mark_id": 5,
+      "selector": "#main > section > div:nth-of-type(2) > div > button:nth-of-type(1)",
+      "principle_id": "a11y.target-size",
+      "severity": "major",
+      "evidence": "Hit target 80×38px is below 44px mobile touch minimum.",
+      "concrete_fix": "Increase the hit box of #main > section > div:nth-of-type(2) > div > button:nth-of-type(1) to at least 24×24px."
+    },
+    {
+      "id": "d4",
+      "mark_id": 6,
+      "selector": "#main > section > div:nth-of-type(2) > div > button:nth-of-type(2)",
+      "principle_id": "a11y.target-size",
+      "severity": "major",
+      "evidence": "Hit target 80×38px is below 44px mobile touch minimum.",
+      "concrete_fix": "Increase the hit box of #main > section > div:nth-of-type(2) > div > button:nth-of-type(2) to at least 24×24px."
+    },
+    {
+      "id": "d5",
+      "mark_id": 7,
+      "selector": "#main > section > div:nth-of-type(2) > div > button:nth-of-type(3)",
+      "principle_id": "a11y.target-size",
+      "severity": "major",
+      "evidence": "Hit target 80×38px is below 44px mobile touch minimum.",
+      "concrete_fix": "Increase the hit box of #main > section > div:nth-of-type(2) > div > button:nth-of-type(3) to at least 24×24px."
+    },
+    {
+      "id": "d6",
+      "mark_id": 8,
+      "selector": "#main > section > div:nth-of-type(2) > div > button:nth-of-type(4)",
+      "principle_id": "a11y.target-size",
+      "severity": "major",
+      "evidence": "Hit target 80×38px is below 44px mobile touch minimum.",
+      "concrete_fix": "Increase the hit box of #main > section > div:nth-of-type(2) > div > button:nth-of-type(4) to at least 24×24px."
+    },
+    {
+      "id": "d7",
+      "mark_id": 15,
+      "selector": "#main > section > ul > li:nth-of-type(2) > button > div:nth-of-type(1) > span:nth-of-type(2)",
+      "principle_id": "a11y.contrast.aa",
+      "severity": "major",
+      "evidence": "\"SEV-2\" contrast 3.35:1 is below 4.5:1.",
+      "concrete_fix": "Raise foreground contrast on #main > section > ul > li:nth-of-type(2) > button > div:nth-of-type(1) > span:nth-of-type(2) to at least 4.5:1."
+    },
+    {
+      "id": "d8",
+      "mark_id": 16,
+      "selector": "#main > section > ul > li:nth-of-type(2) > button > div:nth-of-type(1) > span:nth-of-type(3)",
+      "principle_id": "a11y.contrast.aa",
+      "severity": "major",
+      "evidence": "\"Acknowledged\" contrast 3.35:1 is below 4.5:1.",
+      "concrete_fix": "Raise foreground contrast on #main > section > ul > li:nth-of-type(2) > button > div:nth-of-type(1) > span:nth-of-type(3) to at least 4.5:1."
+    },
+    {
+      "id": "d9",
+      "mark_id": 23,
+      "selector": "#main > section > ul > li:nth-of-type(3) > button > div:nth-of-type(1) > span:nth-of-type(2)",
+      "principle_id": "a11y.contrast.aa",
+      "severity": "major",
+      "evidence": "\"SEV-2\" contrast 3.35:1 is below 4.5:1.",
+      "concrete_fix": "Raise foreground contrast on #main > section > ul > li:nth-of-type(3) > button > div:nth-of-type(1) > span:nth-of-type(2) to at least 4.5:1."
+    },
+    {
+      "id": "d10",
+      "mark_id": 24,
+      "selector": "#main > section > ul > li:nth-of-type(3) > button > div:nth-of-type(1) > span:nth-of-type(3)",
+      "principle_id": "a11y.contrast.aa",
+      "severity": "major",
+      "evidence": "\"Acknowledged\" contrast 3.35:1 is below 4.5:1.",
+      "concrete_fix": "Raise foreground contrast on #main > section > ul > li:nth-of-type(3) > button > div:nth-of-type(1) > span:nth-of-type(3) to at least 4.5:1."
+    },
+    {
+      "id": "j1",
+      "mark_id": null,
+      "selector": "body",
+      "principle_id": "judgment.lattice.off-grid",
+      "severity": "major",
+      "evidence": "L1 lattice residual 0.9111px on a 4px grid (normalized 0.4556, threshold 0.36).",
+      "concrete_fix": "Snap spacing and alignment to the inferred 4/8 px lattice."
+    },
+    {
+      "id": "j2",
+      "mark_id": null,
+      "selector": "main",
+      "principle_id": "judgment.lattice.rail-fragmentation",
+      "severity": "minor",
+      "evidence": "11 distinct left-alignment rails vs 3 expected for form_flow (fragmentation 0.7273).",
+      "concrete_fix": "Align sibling blocks to a shared left rail."
+    },
+    {
+      "id": "j3",
+      "mark_id": null,
+      "selector": "body",
+      "principle_id": "judgment.friction.hick",
+      "severity": "major",
+      "evidence": "Hick-Hyman choice load 3.585 bits exceeds 3 for form_flow. Groups: header=1, main=11.",
+      "concrete_fix": "Reduce visible choices in the overloaded action group."
+    },
+    {
+      "id": "j4",
+      "mark_id": null,
+      "selector": "body",
+      "principle_id": "judgment.clutter.density",
+      "severity": "minor",
+      "evidence": "P90 box-edge clutter 10.4192 per 100×100 tile (threshold 4.4).",
+      "concrete_fix": "Restore the cited mathematical invariant on the measured selector."
+    },
+    {
+      "id": "j5",
+      "mark_id": null,
+      "selector": "body",
+      "principle_id": "judgment.coupled.decision-paralysis",
+      "severity": "minor",
+      "evidence": "High Hick load 3.585 bits couples with a weak dominance margin 1.569 (score 0.7616).",
+      "concrete_fix": "Restore the cited mathematical invariant on the measured selector."
+    },
+    {
+      "id": "j6",
+      "mark_id": 18,
+      "selector": "#main > section > ul > li:nth-of-type(2) > button > div:nth-of-type(2)",
+      "principle_id": "judgment.uncanny.invisible-affordance",
+      "severity": "minor",
+      "evidence": "2 clickable card/row/text target(s) have no underline, chevron, border, or hover delta.",
+      "concrete_fix": "Restore the cited mathematical invariant on the measured selector."
+    }
+  ],
+  "product_decisions": [
+    {
+      "id": "pd-audience",
+      "kind": "audience",
+      "title": "Audience expertise vs interface density of explanation",
+      "metric": {
+        "name": "median_type_px",
+        "value": 0.262,
+        "unit": "density"
+      },
+      "evidence": "Measured audience leans mixed. Density 0.262. Lock it once the team agrees who this screen is for.",
+      "options": [
+        {
+          "id": "audience-novice",
+          "label": "Design for novice operators with calmer type and more labels.",
+          "tradeoff": "First-run clarity rises and expert throughput falls."
+        },
+        {
+          "id": "audience-expert",
+          "label": "Design for expert daily operators with compact chrome.",
+          "tradeoff": "Throughput rises and first-run scanning gets harder."
+        }
+      ],
+      "stakeholder": "product_lead",
+      "lock_snippet": "{\"audience\": \"mixed\", \"locked\": [\"audience\"]}",
+      "locked": false
+    },
+    {
+      "id": "pd-density",
+      "kind": "density",
+      "title": "Compact vs spacious density",
+      "metric": {
+        "name": "density",
+        "value": 0.262,
+        "unit": "ratio"
+      },
+      "evidence": "Measured density tier comfortable at 0.262.",
+      "options": [
+        {
+          "id": "density-compact",
+          "label": "Lock compact density for power-user triage.",
+          "tradeoff": "More rows fit; scanning cost rises."
+        },
+        {
+          "id": "density-spacious",
+          "label": "Lock spacious density for calm reading.",
+          "tradeoff": "Scanning eases; more scrolling appears."
+        }
+      ],
+      "stakeholder": "product_lead",
+      "lock_snippet": "{\"density\": \"comfortable\", \"locked\": [\"density\"]}",
+      "locked": false
+    },
+    {
+      "id": "pd-radius-family",
+      "kind": "radius_family",
+      "title": "Radius family: sharp, soft, round, or pill",
+      "metric": {
+        "name": "median_radius",
+        "value": 12,
+        "unit": "px"
+      },
+      "evidence": "Measured radius family soft at median 12px.",
+      "options": [
+        {
+          "id": "radius-sharp",
+          "label": "Lock a sharp 4–6px Geist-style family.",
+          "tradeoff": "Developer-tool precision rises; consumer softness falls."
+        },
+        {
+          "id": "radius-round",
+          "label": "Lock a rounder consumer family.",
+          "tradeoff": "Approachability rises; dense tables feel looser."
+        }
+      ],
+      "stakeholder": "product_lead",
+      "lock_snippet": "{\"radiusFamily\": \"soft\", \"locked\": [\"radiusFamily\"]}",
+      "locked": false
+    },
+    {
+      "id": "pd-brand-hue",
+      "kind": "brand_hue",
+      "title": "Brand hue vs semantic status channels",
+      "metric": {
+        "name": "brand_hue",
+        "value": 89.8756,
+        "unit": "deg"
+      },
+      "evidence": "Measured primary brand hue 89.8756°. Keep it off success-green and danger-red channels, and keep white-text contrast ≥ 4.5:1.",
+      "options": [
+        {
+          "id": "hue-keep",
+          "label": "Lock the measured brand hue as the single interactive voice.",
+          "tradeoff": "Brand recognition stays high; semantic colors must stay distinct."
+        },
+        {
+          "id": "hue-shift",
+          "label": "Shift the brand hue away from status channels.",
+          "tradeoff": "Status meaning stays clear; the brand mark may change."
+        }
+      ],
+      "stakeholder": "product_lead",
+      "lock_snippet": "{\"brandHue\": 89.8756, \"locked\": [\"brandHue\"]}",
+      "locked": false
+    },
+    {
+      "id": "pd-primary-cta-goal",
+      "kind": "primary_cta_goal",
+      "title": "Which action owns the primary CTA goal?",
+      "metric": {
+        "name": "dominance_margin",
+        "value": 1.569,
+        "unit": "p1/p2"
+      },
+      "evidence": "Measured primary CTA goal \"Switch to dark mode\".",
+      "options": [
+        {
+          "id": "cta-lock-measured",
+          "label": "Lock \"Switch to dark mode\" as the primary CTA goal.",
+          "tradeoff": "Salience stays stable across PRs; alternate goals must stay quieter."
+        },
+        {
+          "id": "cta-relock",
+          "label": "Choose a different primary goal and restyle salience to match.",
+          "tradeoff": "The business goal can change; every competing control must be demoted."
+        }
+      ],
+      "stakeholder": "product_lead",
+      "lock_snippet": "{\"primaryCtaGoal\": \"Switch to dark mode\", \"locked\": [\"primaryCtaGoal\"]}",
+      "locked": false
+    }
+  ],
+  "judgment": {
+    "thesis": "95% of UX judgment is objective and deterministic once salience, lattice, type, friction, topology, Gestalt grouping, spatial balance, OKLCH harmony, micro-typography, clutter, interaction safety, brand-craft fingerprints, corner-anchor scanability, coupled interactions, uncanny-feel geometry, and brand-design physics are conditioned on screen archetype and navigation depth. The remaining 5% is isolated as product_decisions for leads, including unlocked Product/Brand Vector choices.",
+    "archetype": "form_flow",
+    "nav_depth": 0,
+    "salience": {
+      "entropy_norm": 0.9777,
+      "dominance_margin": 1.569,
+      "competing_tie": false,
+      "tied_actions": []
+    },
+    "lattice": {
+      "grid_px": 4,
+      "residual_l1": 0.9111,
+      "residual_norm": 0.4556,
+      "rail_count": 11,
+      "fragmentation": 0.7273
+    },
+    "typography": {
+      "inversions": 0,
+      "style_entropy_norm": 0.9212,
+      "inversion_pairs": []
+    },
+    "friction": {
+      "max_hick_bits": 3.585,
+      "fitts_index": 2.458,
+      "chrome_to_content": 0.0252,
+      "form_field_count": 4
+    },
+    "topology": {
+      "graphPresent": false,
+      "nodeCount": 0,
+      "edgeCount": 0,
+      "sinkCount": 0,
+      "deadEndCount": 0,
+      "diameter": 0,
+      "primaryActionDepth": null,
+      "currentDepth": 0
+    },
+    "judgment_ms": 15
+  },
+  "metrics": {
+    "url": "http://127.0.0.1:4173/",
+    "title": "Relay — Incident & On-Call Console",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "documentSize": {
+      "width": 390,
+      "height": 1449
+    },
+    "horizontalOverflowPx": 0,
+    "whitespaceRatio": 0.539,
+    "density": 0.262,
+    "visibleNodeCount": 48,
+    "interactiveCount": 15,
+    "headerActionCount": 1,
+    "distinctSaturatedHues": 3,
+    "saturatedHueBuckets": [
+      0,
+      1,
+      5
+    ],
+    "colorEntropy": 4.249,
+    "uniqueColorCount": 610,
+    "axeViolationCount": 1,
+    "extractMs": 86,
+    "domNodeCount": 124,
+    "shadowRootCount": 0
+  },
+  "archetype": "form_flow",
+  "marks": [
+    {
+      "mark_id": 1,
+      "selector": "#root > div > header > div:nth-of-type(2) > button",
+      "name": "Switch to dark mode",
+      "attention_tier": "low",
+      "bbox": {
+        "x": 300.2,
+        "y": 13.5,
+        "width": 65.8,
+        "height": 44
+      }
+    },
+    {
+      "mark_id": 2,
+      "selector": "#main > section > div:nth-of-type(1) > div > p",
+      "name": "Operations",
+      "attention_tier": "low",
+      "bbox": {
+        "x": 16,
+        "y": 90,
+        "width": 358,
+        "height": 15
+      }
+    },
+    {
+      "mark_id": 3,
+      "selector": "#main > section > div:nth-of-type(1) > div > h1",
+      "name": "Incidents",
+      "attention_tier": "medium",
+      "bbox": {
+        "x": 16,
+        "y": 111,
+        "width": 358,
+        "height": 35
+      }
+    },
+    {
+      "mark_id": 4,
+      "selector": "#main > section > div:nth-of-type(2) > label > input",
+      "name": "input",
+      "attention_tier": "low",
+      "bbox": {
+        "x": 16,
+        "y": 160,
+        "width": 358,
+        "height": 46
+      }
+    },
+    {
+      "mark_id": 5,
+      "selector": "#main > section > div:nth-of-type(2) > div > button:nth-of-type(1)",
+      "name": "Active",
+      "attention_tier": "medium",
+      "bbox": {
+        "x": 21,
+        "y": 223,
+        "width": 79.5,
+        "height": 38
+      }
+    },
+    {
+      "mark_id": 6,
+      "selector": "#main > section > div:nth-of-type(2) > div > button:nth-of-type(2)",
+      "name": "Recent",
+      "attention_tier": "medium",
+      "bbox": {
+        "x": 110.5,
+        "y": 223,
+        "width": 79.5,
+        "height": 38
+      }
+    },
+    {
+      "mark_id": 7,
+      "selector": "#main > section > div:nth-of-type(2) > div > button:nth-of-type(3)",
+      "name": "Archived",
+      "attention_tier": "medium",
+      "bbox": {
+        "x": 200,
+        "y": 223,
+        "width": 79.5,
+        "height": 38
+      }
+    },
+    {
+      "mark_id": 8,
+      "selector": "#main > section > div:nth-of-type(2) > div > button:nth-of-type(4)",
+      "name": "All",
+      "attention_tier": "medium",
+      "bbox": {
+        "x": 289.5,
+        "y": 223,
+        "width": 79.5,
+        "height": 38
+      }
+    },
+    {
+      "mark_id": 9,
+      "selector": "#main > section > div:nth-of-type(3) > label:nth-of-type(1) > select",
+      "name": "All severitiesSEV-1SEV-2SEV-3SEV-4",
+      "attention_tier": "medium",
+      "bbox": {
+        "x": 16,
+        "y": 303,
+        "width": 173,
+        "height": 45
+      }
+    },
+    {
+      "mark_id": 10,
+      "selector": "#main > section > div:nth-of-type(3) > label:nth-of-type(2) > select",
+      "name": "All statusesTriggeredAcknowledgedMitigatedResolved",
+      "attention_tier": "medium",
+      "bbox": {
+        "x": 201,
+        "y": 303,
+        "width": 173,
+        "height": 45
+      }
+    },
+    {
+      "mark_id": 11,
+      "selector": "#main > section > div:nth-of-type(3) > label:nth-of-type(3) > select",
+      "name": "All servicespayments-apisearch-indexerauth-gateway",
+      "attention_tier": "medium",
+      "bbox": {
+        "x": 16,
+        "y": 385,
+        "width": 358,
+        "height": 45
+      }
+    },
+    {
+      "mark_id": 12,
+      "selector": "#main > section > ul > li:nth-of-type(1) > button",
+      "name": "INC-1048SEV-1TriggeredCheckout authorization timeouts on payments-apipayments-ap",
+      "attention_tier": "medium",
+      "bbox": {
+        "x": 16,
+        "y": 448,
+        "width": 358,
+        "height": 149
+      }
+    },
+    {
+      "mark_id": 13,
+      "selector": "#main > section > ul > li:nth-of-type(1) > button > h2",
+      "name": "Checkout authorization timeouts on payments-api",
+      "attention_tier": "medium",
+      "bbox": {
+        "x": 35,
+        "y": 496,
+        "width": 322,
+        "height": 46
+      }
+    },
+    {
+      "mark_id": 14,
+      "selector": "#main > section > ul > li:nth-of-type(2) > button",
+      "name": "INC-1047SEV-2AcknowledgedSearch indexer lag exceeding 25 minutessearch-indexerLO",
+      "attention_tier": "medium",
+      "bbox": {
+        "x": 16,
+        "y": 609,
+        "width": 358,
+        "height": 178
+      }
+    },
+    {
+      "mark_id": 15,
+      "selector": "#main > section > ul > li:nth-of-type(2) > button > div:nth-of-type(1) > span:nth-of-type(2)",
+      "name": "SEV-2",
+      "attention_tier": "low",
+      "bbox": {
+        "x": 111,
+        "y": 626,
+        "width": 49.1,
+        "height": 23
+      }
+    },
+    {
+      "mark_id": 16,
+      "selector": "#main > section > ul > li:nth-of-type(2) > button > div:nth-of-type(1) > span:nth-of-type(3)",
+      "name": "Acknowledged",
+      "attention_tier": "low",
+      "bbox": {
+        "x": 170.1,
+        "y": 626,
+        "width": 106.8,
+        "height": 23
+      }
+    },
+    {
+      "mark_id": 17,
+      "selector": "#main > section > ul > li:nth-of-type(2) > button > h2",
+      "name": "Search indexer lag exceeding 25 minutes",
+      "attention_tier": "medium",
+      "bbox": {
+        "x": 35,
+        "y": 657,
+        "width": 322,
+        "height": 46
+      }
+    },
+    {
+      "mark_id": 18,
+      "selector": "#main > section > ul > li:nth-of-type(2) > button > div:nth-of-type(2)",
+      "name": "search-indexerLOLuis OrtegaOpen 3h 24m",
+      "attention_tier": "low",
+      "bbox": {
+        "x": 35,
+        "y": 713,
+        "width": 322,
+        "height": 57
+      }
+    },
+    {
+      "mark_id": 19,
+      "selector": "#root > div > nav > button:nth-of-type(1)",
+      "name": "Incidents",
+      "attention_tier": "high",
+      "bbox": {
+        "x": 8,
+        "y": 785,
+        "width": 119.3,
+        "height": 51
+      }
+    },
+    {
+      "mark_id": 20,
+      "selector": "#root > div > nav > button:nth-of-type(2)",
+      "name": "On-call",
+      "attention_tier": "medium",
+      "bbox": {
+        "x": 135.3,
+        "y": 785,
+        "width": 119.3,
+        "height": 51
+      }
+    },
+    {
+      "mark_id": 21,
+      "selector": "#root > div > nav > button:nth-of-type(3)",
+      "name": "New",
+      "attention_tier": "medium",
+      "bbox": {
+        "x": 262.7,
+        "y": 785,
+        "width": 119.3,
+        "height": 51
+      }
+    },
+    {
+      "mark_id": 22,
+      "selector": "#main > section > ul > li:nth-of-type(3) > button",
+      "name": "INC-1045SEV-2AcknowledgedAll-handsWebhook retry storm against merchant endpoints",
+      "attention_tier": "medium",
+      "bbox": {
+        "x": 16,
+        "y": 799,
+        "width": 358,
+        "height": 182
+      }
+    },
+    {
+      "mark_id": 23,
+      "selector": "#main > section > ul > li:nth-of-type(3) > button > div:nth-of-type(1) > span:nth-of-type(2)",
+      "name": "SEV-2",
+      "attention_tier": "low",
+      "bbox": {
+        "x": 111,
+        "y": 816,
+        "width": 49.1,
+        "height": 23
+      }
+    },
+    {
+      "mark_id": 24,
+      "selector": "#main > section > ul > li:nth-of-type(3) > button > div:nth-of-type(1) > span:nth-of-type(3)",
+      "name": "Acknowledged",
+      "attention_tier": "low",
+      "bbox": {
+        "x": 170.1,
+        "y": 816,
+        "width": 106.8,
+        "height": 23
+      }
+    }
+  ],
+  "timings": {
+    "launchMs": 205,
+    "loadMs": 372,
+    "extractMs": 86,
+    "layer1Ms": 18,
+    "layer2Ms": 1,
+    "annotateMs": 63,
+    "vlmMs": 0,
+    "interactiveMs": 0,
+    "judgmentMs": 15,
+    "totalMs": 2421
+  },
+  "artifacts": {
+    "outDir": "/tmp/abc_eval/eyeline_out/arm_a/mobile-light",
+    "screenshotPath": "/tmp/abc_eval/eyeline_out/arm_a/mobile-light/screenshot.png",
+    "somPath": "/tmp/abc_eval/eyeline_out/arm_a/mobile-light/som.png",
+    "annotatedPath": "/tmp/abc_eval/eyeline_out/arm_a/mobile-light/annotated.png",
+    "reportPath": "/tmp/abc_eval/eyeline_out/arm_a/mobile-light/report.json"
+  }
+}

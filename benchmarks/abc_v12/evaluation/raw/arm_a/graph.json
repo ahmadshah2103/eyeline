@@ -1,0 +1,855 @@
+{
+  "target": "http://127.0.0.1:4173/",
+  "graphPath": "/tmp/abc_eval/eyeline_out/arm_a/eyeline-graph.json",
+  "graph": {
+    "version": 1,
+    "entry": "http://127.0.0.1:4173/#tab:active|nav:incidents|h1:incidents",
+    "updatedAt": "2027-01-01T21:41:31.093Z",
+    "nodes": {
+      "http://127.0.0.1:4173/#tab:active|nav:incidents|h1:incidents": {
+        "id": "http://127.0.0.1:4173/#tab:active|nav:incidents|h1:incidents",
+        "url": "http://127.0.0.1:4173/",
+        "trigger": null,
+        "depth": 0,
+        "title": "Relay — Incident & On-Call Console",
+        "h1": "Incidents",
+        "dialogTitle": null,
+        "selectedTab": "Active",
+        "activeNav": "Incidents",
+        "landmarks": [
+          {
+            "role": "header",
+            "label": "RelayIncident & on-call5 activeDarkMCMaya ChenOn"
+          },
+          {
+            "role": "nav",
+            "label": "Primary"
+          },
+          {
+            "role": "main",
+            "label": "OperationsIncidentsTrack severity, ownership, an"
+          }
+        ],
+        "primaryActions": [
+          {
+            "label": "Skip to content",
+            "selector": "html > body > div > div > a",
+            "role": "link"
+          },
+          {
+            "label": "Switch to dark mode",
+            "selector": "body > div > div > header > div:nth-of-type(2) > button",
+            "role": "button"
+          },
+          {
+            "label": "Incidents",
+            "selector": "body > div > div > div:nth-of-type(1) > nav > button:nth-of-type(1)",
+            "role": "button"
+          },
+          {
+            "label": "On-call",
+            "selector": "body > div > div > div:nth-of-type(1) > nav > button:nth-of-type(2)",
+            "role": "button"
+          },
+          {
+            "label": "New incident",
+            "selector": "body > div > div > div:nth-of-type(1) > nav > button:nth-of-type(3)",
+            "role": "button"
+          },
+          {
+            "label": "Active",
+            "selector": "div:nth-of-type(1) > main > section > div:nth-of-type(2) > div > button:nth-of-type(1)",
+            "role": "tab"
+          },
+          {
+            "label": "Recent",
+            "selector": "div:nth-of-type(1) > main > section > div:nth-of-type(2) > div > button:nth-of-type(2)",
+            "role": "tab"
+          },
+          {
+            "label": "Archived",
+            "selector": "div:nth-of-type(1) > main > section > div:nth-of-type(2) > div > button:nth-of-type(3)",
+            "role": "tab"
+          }
+        ],
+        "hierarchy": {
+          "h1Size": 28.8,
+          "h1Weight": 700,
+          "primaryCtaLabel": "Incidents",
+          "primaryCtaProminence": 26,
+          "navChromeWeight": 26,
+          "navChromeSize": 16
+        },
+        "returnPaths": {
+          "breadcrumb": false,
+          "backControl": false,
+          "activeNav": true
+        },
+        "visitedAt": "2027-01-01T21:40:48.898Z"
+      },
+      "http://127.0.0.1:4173/#tab:recent|nav:incidents|h1:incidents": {
+        "id": "http://127.0.0.1:4173/#tab:recent|nav:incidents|h1:incidents",
+        "url": "http://127.0.0.1:4173/",
+        "trigger": "Recent",
+        "depth": 1,
+        "title": "Relay — Incident & On-Call Console",
+        "h1": "Incidents",
+        "dialogTitle": null,
+        "selectedTab": "Recent",
+        "activeNav": "Incidents",
+        "landmarks": [
+          {
+            "role": "header",
+            "label": "RelayIncident & on-call5 activeDarkMCMaya ChenOn"
+          },
+          {
+            "role": "nav",
+            "label": "Primary"
+          },
+          {
+            "role": "main",
+            "label": "OperationsIncidentsTrack severity, ownership, an"
+          }
+        ],
+        "primaryActions": [
+          {
+            "label": "Skip to content",
+            "selector": "html > body > div > div > a",
+            "role": "link"
+          },
+          {
+            "label": "Switch to dark mode",
+            "selector": "body > div > div > header > div:nth-of-type(2) > button",
+            "role": "button"
+          },
+          {
+            "label": "Incidents",
+            "selector": "body > div > div > div:nth-of-type(1) > nav > button:nth-of-type(1)",
+            "role": "button"
+          },
+          {
+            "label": "On-call",
+            "selector": "body > div > div > div:nth-of-type(1) > nav > button:nth-of-type(2)",
+            "role": "button"
+          },
+          {
+            "label": "New incident",
+            "selector": "body > div > div > div:nth-of-type(1) > nav > button:nth-of-type(3)",
+            "role": "button"
+          },
+          {
+            "label": "Active",
+            "selector": "div:nth-of-type(1) > main > section > div:nth-of-type(2) > div > button:nth-of-type(1)",
+            "role": "tab"
+          },
+          {
+            "label": "Recent",
+            "selector": "div:nth-of-type(1) > main > section > div:nth-of-type(2) > div > button:nth-of-type(2)",
+            "role": "tab"
+          },
+          {
+            "label": "Archived",
+            "selector": "div:nth-of-type(1) > main > section > div:nth-of-type(2) > div > button:nth-of-type(3)",
+            "role": "tab"
+          }
+        ],
+        "hierarchy": {
+          "h1Size": 28.8,
+          "h1Weight": 700,
+          "primaryCtaLabel": "Incidents",
+          "primaryCtaProminence": 26,
+          "navChromeWeight": 26,
+          "navChromeSize": 16
+        },
+        "returnPaths": {
+          "breadcrumb": false,
+          "backControl": false,
+          "activeNav": true
+        },
+        "visitedAt": "2027-01-01T21:40:50.266Z"
+      },
+      "http://127.0.0.1:4173/#tab:archived|nav:incidents|h1:incidents": {
+        "id": "http://127.0.0.1:4173/#tab:archived|nav:incidents|h1:incidents",
+        "url": "http://127.0.0.1:4173/",
+        "trigger": "Archived",
+        "depth": 1,
+        "title": "Relay — Incident & On-Call Console",
+        "h1": "Incidents",
+        "dialogTitle": null,
+        "selectedTab": "Archived",
+        "activeNav": "Incidents",
+        "landmarks": [
+          {
+            "role": "header",
+            "label": "RelayIncident & on-call5 activeDarkMCMaya ChenOn"
+          },
+          {
+            "role": "nav",
+            "label": "Primary"
+          },
+          {
+            "role": "main",
+            "label": "OperationsIncidentsTrack severity, ownership, an"
+          }
+        ],
+        "primaryActions": [
+          {
+            "label": "Skip to content",
+            "selector": "html > body > div > div > a",
+            "role": "link"
+          },
+          {
+            "label": "Switch to dark mode",
+            "selector": "body > div > div > header > div:nth-of-type(2) > button",
+            "role": "button"
+          },
+          {
+            "label": "Incidents",
+            "selector": "body > div > div > div:nth-of-type(1) > nav > button:nth-of-type(1)",
+            "role": "button"
+          },
+          {
+            "label": "On-call",
+            "selector": "body > div > div > div:nth-of-type(1) > nav > button:nth-of-type(2)",
+            "role": "button"
+          },
+          {
+            "label": "New incident",
+            "selector": "body > div > div > div:nth-of-type(1) > nav > button:nth-of-type(3)",
+            "role": "button"
+          },
+          {
+            "label": "Active",
+            "selector": "div:nth-of-type(1) > main > section > div:nth-of-type(2) > div > button:nth-of-type(1)",
+            "role": "tab"
+          },
+          {
+            "label": "Recent",
+            "selector": "div:nth-of-type(1) > main > section > div:nth-of-type(2) > div > button:nth-of-type(2)",
+            "role": "tab"
+          },
+          {
+            "label": "Archived",
+            "selector": "div:nth-of-type(1) > main > section > div:nth-of-type(2) > div > button:nth-of-type(3)",
+            "role": "tab"
+          }
+        ],
+        "hierarchy": {
+          "h1Size": 28.8,
+          "h1Weight": 700,
+          "primaryCtaLabel": "Incidents",
+          "primaryCtaProminence": 26,
+          "navChromeWeight": 26,
+          "navChromeSize": 16
+        },
+        "returnPaths": {
+          "breadcrumb": false,
+          "backControl": false,
+          "activeNav": true
+        },
+        "visitedAt": "2027-01-01T21:40:50.795Z"
+      },
+      "http://127.0.0.1:4173/#tab:all|nav:incidents|h1:incidents": {
+        "id": "http://127.0.0.1:4173/#tab:all|nav:incidents|h1:incidents",
+        "url": "http://127.0.0.1:4173/",
+        "trigger": "All",
+        "depth": 1,
+        "title": "Relay — Incident & On-Call Console",
+        "h1": "Incidents",
+        "dialogTitle": null,
+        "selectedTab": "All",
+        "activeNav": "Incidents",
+        "landmarks": [
+          {
+            "role": "header",
+            "label": "RelayIncident & on-call5 activeDarkMCMaya ChenOn"
+          },
+          {
+            "role": "nav",
+            "label": "Primary"
+          },
+          {
+            "role": "main",
+            "label": "OperationsIncidentsTrack severity, ownership, an"
+          }
+        ],
+        "primaryActions": [
+          {
+            "label": "Skip to content",
+            "selector": "html > body > div > div > a",
+            "role": "link"
+          },
+          {
+            "label": "Switch to dark mode",
+            "selector": "body > div > div > header > div:nth-of-type(2) > button",
+            "role": "button"
+          },
+          {
+            "label": "Incidents",
+            "selector": "body > div > div > div:nth-of-type(1) > nav > button:nth-of-type(1)",
+            "role": "button"
+          },
+          {
+            "label": "On-call",
+            "selector": "body > div > div > div:nth-of-type(1) > nav > button:nth-of-type(2)",
+            "role": "button"
+          },
+          {
+            "label": "New incident",
+            "selector": "body > div > div > div:nth-of-type(1) > nav > button:nth-of-type(3)",
+            "role": "button"
+          },
+          {
+            "label": "Active",
+            "selector": "div:nth-of-type(1) > main > section > div:nth-of-type(2) > div > button:nth-of-type(1)",
+            "role": "tab"
+          },
+          {
+            "label": "Recent",
+            "selector": "div:nth-of-type(1) > main > section > div:nth-of-type(2) > div > button:nth-of-type(2)",
+            "role": "tab"
+          },
+          {
+            "label": "Archived",
+            "selector": "div:nth-of-type(1) > main > section > div:nth-of-type(2) > div > button:nth-of-type(3)",
+            "role": "tab"
+          }
+        ],
+        "hierarchy": {
+          "h1Size": 28.8,
+          "h1Weight": 700,
+          "primaryCtaLabel": "Incidents",
+          "primaryCtaProminence": 26,
+          "navChromeWeight": 26,
+          "navChromeSize": 16
+        },
+        "returnPaths": {
+          "breadcrumb": false,
+          "backControl": false,
+          "activeNav": true
+        },
+        "visitedAt": "2027-01-01T21:40:51.314Z"
+      },
+      "http://127.0.0.1:4173/#nav:on-call|h1:on-call": {
+        "id": "http://127.0.0.1:4173/#nav:on-call|h1:on-call",
+        "url": "http://127.0.0.1:4173/",
+        "trigger": "On-call",
+        "depth": 1,
+        "title": "Relay — Incident & On-Call Console",
+        "h1": "On-call",
+        "dialogTitle": null,
+        "selectedTab": null,
+        "activeNav": "On-call",
+        "landmarks": [
+          {
+            "role": "header",
+            "label": "RelayIncident & on-call5 activeLightMCMaya ChenO"
+          },
+          {
+            "role": "nav",
+            "label": "Primary"
+          },
+          {
+            "role": "main",
+            "label": "CoverageOn-callSee who holds the pager for each "
+          }
+        ],
+        "primaryActions": [
+          {
+            "label": "Skip to content",
+            "selector": "html > body > div > div > a",
+            "role": "link"
+          },
+          {
+            "label": "Switch to light mode",
+            "selector": "body > div > div > header > div:nth-of-type(2) > button",
+            "role": "button"
+          },
+          {
+            "label": "Incidents",
+            "selector": "body > div > div > div:nth-of-type(1) > nav > button:nth-of-type(1)",
+            "role": "button"
+          },
+          {
+            "label": "On-call",
+            "selector": "body > div > div > div:nth-of-type(1) > nav > button:nth-of-type(2)",
+            "role": "button"
+          },
+          {
+            "label": "New incident",
+            "selector": "body > div > div > div:nth-of-type(1) > nav > button:nth-of-type(3)",
+            "role": "button"
+          },
+          {
+            "label": "Save override",
+            "selector": "div:nth-of-type(1) > main > section > div:nth-of-type(3) > form > button",
+            "role": "button"
+          }
+        ],
+        "hierarchy": {
+          "h1Size": 28.8,
+          "h1Weight": 700,
+          "primaryCtaLabel": "Save override",
+          "primaryCtaProminence": 28,
+          "navChromeWeight": 26,
+          "navChromeSize": 16
+        },
+        "returnPaths": {
+          "breadcrumb": false,
+          "backControl": false,
+          "activeNav": true
+        },
+        "visitedAt": "2027-01-01T21:40:52.886Z"
+      },
+      "http://127.0.0.1:4173/#nav:new-incident|h1:new-incident": {
+        "id": "http://127.0.0.1:4173/#nav:new-incident|h1:new-incident",
+        "url": "http://127.0.0.1:4173/",
+        "trigger": "New incident",
+        "depth": 1,
+        "title": "Relay — Incident & On-Call Console",
+        "h1": "New incident",
+        "dialogTitle": null,
+        "selectedTab": null,
+        "activeNav": "New incident",
+        "landmarks": [
+          {
+            "role": "header",
+            "label": "RelayIncident & on-call5 activeLightMCMaya ChenO"
+          },
+          {
+            "role": "nav",
+            "label": "Primary"
+          },
+          {
+            "role": "main",
+            "label": "DeclareNew incidentOpen a manual incident when m"
+          }
+        ],
+        "primaryActions": [
+          {
+            "label": "Skip to content",
+            "selector": "html > body > div > div > a",
+            "role": "link"
+          },
+          {
+            "label": "Switch to light mode",
+            "selector": "body > div > div > header > div:nth-of-type(2) > button",
+            "role": "button"
+          },
+          {
+            "label": "Incidents",
+            "selector": "body > div > div > div:nth-of-type(1) > nav > button:nth-of-type(1)",
+            "role": "button"
+          },
+          {
+            "label": "On-call",
+            "selector": "body > div > div > div:nth-of-type(1) > nav > button:nth-of-type(2)",
+            "role": "button"
+          },
+          {
+            "label": "New incident",
+            "selector": "body > div > div > div:nth-of-type(1) > nav > button:nth-of-type(3)",
+            "role": "button"
+          },
+          {
+            "label": "Create incident",
+            "selector": "div > div:nth-of-type(1) > main > section > form > button",
+            "role": "button"
+          }
+        ],
+        "hierarchy": {
+          "h1Size": 28.8,
+          "h1Weight": 700,
+          "primaryCtaLabel": "Create incident",
+          "primaryCtaProminence": 28,
+          "navChromeWeight": 26,
+          "navChromeSize": 16
+        },
+        "returnPaths": {
+          "breadcrumb": false,
+          "backControl": false,
+          "activeNav": true
+        },
+        "visitedAt": "2027-01-01T21:40:53.413Z"
+      }
+    },
+    "edges": [
+      {
+        "id": "http://127.0.0.1:4173/#tab:active|nav:incidents|h1:incidents->div:nth-of-type(1) > main > section > div:nth-of-type(2) > div > button:nth-of-type(2)",
+        "from": "http://127.0.0.1:4173/#tab:active|nav:incidents|h1:incidents",
+        "to": "http://127.0.0.1:4173/#tab:recent|nav:incidents|h1:incidents",
+        "trigger": {
+          "label": "Recent",
+          "selector": "div:nth-of-type(1) > main > section > div:nth-of-type(2) > div > button:nth-of-type(2)",
+          "role": "tab"
+        },
+        "latencyMs": 252,
+        "focusPreserved": true,
+        "returnPath": true,
+        "broken": false,
+        "error": null
+      },
+      {
+        "id": "http://127.0.0.1:4173/#tab:active|nav:incidents|h1:incidents->div:nth-of-type(1) > main > section > div:nth-of-type(2) > div > button:nth-of-type(3)",
+        "from": "http://127.0.0.1:4173/#tab:active|nav:incidents|h1:incidents",
+        "to": "http://127.0.0.1:4173/#tab:archived|nav:incidents|h1:incidents",
+        "trigger": {
+          "label": "Archived",
+          "selector": "div:nth-of-type(1) > main > section > div:nth-of-type(2) > div > button:nth-of-type(3)",
+          "role": "tab"
+        },
+        "latencyMs": 251,
+        "focusPreserved": true,
+        "returnPath": true,
+        "broken": false,
+        "error": null
+      },
+      {
+        "id": "http://127.0.0.1:4173/#tab:active|nav:incidents|h1:incidents->div:nth-of-type(1) > main > section > div:nth-of-type(2) > div > button:nth-of-type(4)",
+        "from": "http://127.0.0.1:4173/#tab:active|nav:incidents|h1:incidents",
+        "to": "http://127.0.0.1:4173/#tab:all|nav:incidents|h1:incidents",
+        "trigger": {
+          "label": "All",
+          "selector": "div:nth-of-type(1) > main > section > div:nth-of-type(2) > div > button:nth-of-type(4)",
+          "role": "tab"
+        },
+        "latencyMs": 240,
+        "focusPreserved": true,
+        "returnPath": true,
+        "broken": false,
+        "error": null
+      },
+      {
+        "id": "http://127.0.0.1:4173/#tab:active|nav:incidents|h1:incidents->body > div > div > div:nth-of-type(1) > nav > button:nth-of-type(2)",
+        "from": "http://127.0.0.1:4173/#tab:active|nav:incidents|h1:incidents",
+        "to": "http://127.0.0.1:4173/#nav:on-call|h1:on-call",
+        "trigger": {
+          "label": "On-call",
+          "selector": "body > div > div > div:nth-of-type(1) > nav > button:nth-of-type(2)",
+          "role": "button"
+        },
+        "latencyMs": 258,
+        "focusPreserved": true,
+        "returnPath": true,
+        "broken": false,
+        "error": null
+      },
+      {
+        "id": "http://127.0.0.1:4173/#tab:active|nav:incidents|h1:incidents->body > div > div > div:nth-of-type(1) > nav > button:nth-of-type(3)",
+        "from": "http://127.0.0.1:4173/#tab:active|nav:incidents|h1:incidents",
+        "to": "http://127.0.0.1:4173/#nav:new-incident|h1:new-incident",
+        "trigger": {
+          "label": "New incident",
+          "selector": "body > div > div > div:nth-of-type(1) > nav > button:nth-of-type(3)",
+          "role": "button"
+        },
+        "latencyMs": 253,
+        "focusPreserved": true,
+        "returnPath": true,
+        "broken": false,
+        "error": null
+      },
+      {
+        "id": "http://127.0.0.1:4173/#tab:recent|nav:incidents|h1:incidents->div:nth-of-type(1) > main > section > div:nth-of-type(2) > div > button:nth-of-type(1)",
+        "from": "http://127.0.0.1:4173/#tab:recent|nav:incidents|h1:incidents",
+        "to": "http://127.0.0.1:4173/#tab:active|nav:incidents|h1:incidents",
+        "trigger": {
+          "label": "Active",
+          "selector": "div:nth-of-type(1) > main > section > div:nth-of-type(2) > div > button:nth-of-type(1)",
+          "role": "tab"
+        },
+        "latencyMs": 248,
+        "focusPreserved": true,
+        "returnPath": true,
+        "broken": false,
+        "error": null
+      },
+      {
+        "id": "http://127.0.0.1:4173/#tab:recent|nav:incidents|h1:incidents->div:nth-of-type(1) > main > section > div:nth-of-type(2) > div > button:nth-of-type(3)",
+        "from": "http://127.0.0.1:4173/#tab:recent|nav:incidents|h1:incidents",
+        "to": "http://127.0.0.1:4173/#tab:archived|nav:incidents|h1:incidents",
+        "trigger": {
+          "label": "Archived",
+          "selector": "div:nth-of-type(1) > main > section > div:nth-of-type(2) > div > button:nth-of-type(3)",
+          "role": "tab"
+        },
+        "latencyMs": 249,
+        "focusPreserved": true,
+        "returnPath": true,
+        "broken": false,
+        "error": null
+      },
+      {
+        "id": "http://127.0.0.1:4173/#tab:recent|nav:incidents|h1:incidents->div:nth-of-type(1) > main > section > div:nth-of-type(2) > div > button:nth-of-type(4)",
+        "from": "http://127.0.0.1:4173/#tab:recent|nav:incidents|h1:incidents",
+        "to": "http://127.0.0.1:4173/#tab:all|nav:incidents|h1:incidents",
+        "trigger": {
+          "label": "All",
+          "selector": "div:nth-of-type(1) > main > section > div:nth-of-type(2) > div > button:nth-of-type(4)",
+          "role": "tab"
+        },
+        "latencyMs": 250,
+        "focusPreserved": true,
+        "returnPath": true,
+        "broken": false,
+        "error": null
+      },
+      {
+        "id": "http://127.0.0.1:4173/#tab:recent|nav:incidents|h1:incidents->body > div > div > div:nth-of-type(1) > nav > button:nth-of-type(2)",
+        "from": "http://127.0.0.1:4173/#tab:recent|nav:incidents|h1:incidents",
+        "to": "http://127.0.0.1:4173/#nav:on-call|h1:on-call",
+        "trigger": {
+          "label": "On-call",
+          "selector": "body > div > div > div:nth-of-type(1) > nav > button:nth-of-type(2)",
+          "role": "button"
+        },
+        "latencyMs": 253,
+        "focusPreserved": true,
+        "returnPath": true,
+        "broken": false,
+        "error": null
+      },
+      {
+        "id": "http://127.0.0.1:4173/#tab:recent|nav:incidents|h1:incidents->body > div > div > div:nth-of-type(1) > nav > button:nth-of-type(3)",
+        "from": "http://127.0.0.1:4173/#tab:recent|nav:incidents|h1:incidents",
+        "to": "http://127.0.0.1:4173/#nav:new-incident|h1:new-incident",
+        "trigger": {
+          "label": "New incident",
+          "selector": "body > div > div > div:nth-of-type(1) > nav > button:nth-of-type(3)",
+          "role": "button"
+        },
+        "latencyMs": 249,
+        "focusPreserved": true,
+        "returnPath": true,
+        "broken": false,
+        "error": null
+      },
+      {
+        "id": "http://127.0.0.1:4173/#tab:archived|nav:incidents|h1:incidents->div:nth-of-type(1) > main > section > div:nth-of-type(2) > div > button:nth-of-type(1)",
+        "from": "http://127.0.0.1:4173/#tab:archived|nav:incidents|h1:incidents",
+        "to": "http://127.0.0.1:4173/#tab:active|nav:incidents|h1:incidents",
+        "trigger": {
+          "label": "Active",
+          "selector": "div:nth-of-type(1) > main > section > div:nth-of-type(2) > div > button:nth-of-type(1)",
+          "role": "tab"
+        },
+        "latencyMs": 247,
+        "focusPreserved": true,
+        "returnPath": true,
+        "broken": false,
+        "error": null
+      },
+      {
+        "id": "http://127.0.0.1:4173/#tab:archived|nav:incidents|h1:incidents->div:nth-of-type(1) > main > section > div:nth-of-type(2) > div > button:nth-of-type(2)",
+        "from": "http://127.0.0.1:4173/#tab:archived|nav:incidents|h1:incidents",
+        "to": "http://127.0.0.1:4173/#tab:recent|nav:incidents|h1:incidents",
+        "trigger": {
+          "label": "Recent",
+          "selector": "div:nth-of-type(1) > main > section > div:nth-of-type(2) > div > button:nth-of-type(2)",
+          "role": "tab"
+        },
+        "latencyMs": 251,
+        "focusPreserved": true,
+        "returnPath": true,
+        "broken": false,
+        "error": null
+      },
+      {
+        "id": "http://127.0.0.1:4173/#tab:archived|nav:incidents|h1:incidents->div:nth-of-type(1) > main > section > div:nth-of-type(2) > div > button:nth-of-type(4)",
+        "from": "http://127.0.0.1:4173/#tab:archived|nav:incidents|h1:incidents",
+        "to": "http://127.0.0.1:4173/#tab:all|nav:incidents|h1:incidents",
+        "trigger": {
+          "label": "All",
+          "selector": "div:nth-of-type(1) > main > section > div:nth-of-type(2) > div > button:nth-of-type(4)",
+          "role": "tab"
+        },
+        "latencyMs": 250,
+        "focusPreserved": true,
+        "returnPath": true,
+        "broken": false,
+        "error": null
+      },
+      {
+        "id": "http://127.0.0.1:4173/#tab:archived|nav:incidents|h1:incidents->body > div > div > div:nth-of-type(1) > nav > button:nth-of-type(2)",
+        "from": "http://127.0.0.1:4173/#tab:archived|nav:incidents|h1:incidents",
+        "to": "http://127.0.0.1:4173/#nav:on-call|h1:on-call",
+        "trigger": {
+          "label": "On-call",
+          "selector": "body > div > div > div:nth-of-type(1) > nav > button:nth-of-type(2)",
+          "role": "button"
+        },
+        "latencyMs": 251,
+        "focusPreserved": true,
+        "returnPath": true,
+        "broken": false,
+        "error": null
+      },
+      {
+        "id": "http://127.0.0.1:4173/#tab:archived|nav:incidents|h1:incidents->body > div > div > div:nth-of-type(1) > nav > button:nth-of-type(3)",
+        "from": "http://127.0.0.1:4173/#tab:archived|nav:incidents|h1:incidents",
+        "to": "http://127.0.0.1:4173/#nav:new-incident|h1:new-incident",
+        "trigger": {
+          "label": "New incident",
+          "selector": "body > div > div > div:nth-of-type(1) > nav > button:nth-of-type(3)",
+          "role": "button"
+        },
+        "latencyMs": 251,
+        "focusPreserved": true,
+        "returnPath": true,
+        "broken": false,
+        "error": null
+      },
+      {
+        "id": "http://127.0.0.1:4173/#tab:all|nav:incidents|h1:incidents->div:nth-of-type(1) > main > section > div:nth-of-type(2) > div > button:nth-of-type(1)",
+        "from": "http://127.0.0.1:4173/#tab:all|nav:incidents|h1:incidents",
+        "to": "http://127.0.0.1:4173/#tab:active|nav:incidents|h1:incidents",
+        "trigger": {
+          "label": "Active",
+          "selector": "div:nth-of-type(1) > main > section > div:nth-of-type(2) > div > button:nth-of-type(1)",
+          "role": "tab"
+        },
+        "latencyMs": 247,
+        "focusPreserved": true,
+        "returnPath": true,
+        "broken": false,
+        "error": null
+      },
+      {
+        "id": "http://127.0.0.1:4173/#tab:all|nav:incidents|h1:incidents->div:nth-of-type(1) > main > section > div:nth-of-type(2) > div > button:nth-of-type(2)",
+        "from": "http://127.0.0.1:4173/#tab:all|nav:incidents|h1:incidents",
+        "to": "http://127.0.0.1:4173/#tab:recent|nav:incidents|h1:incidents",
+        "trigger": {
+          "label": "Recent",
+          "selector": "div:nth-of-type(1) > main > section > div:nth-of-type(2) > div > button:nth-of-type(2)",
+          "role": "tab"
+        },
+        "latencyMs": 247,
+        "focusPreserved": true,
+        "returnPath": true,
+        "broken": false,
+        "error": null
+      },
+      {
+        "id": "http://127.0.0.1:4173/#tab:all|nav:incidents|h1:incidents->div:nth-of-type(1) > main > section > div:nth-of-type(2) > div > button:nth-of-type(3)",
+        "from": "http://127.0.0.1:4173/#tab:all|nav:incidents|h1:incidents",
+        "to": "http://127.0.0.1:4173/#tab:archived|nav:incidents|h1:incidents",
+        "trigger": {
+          "label": "Archived",
+          "selector": "div:nth-of-type(1) > main > section > div:nth-of-type(2) > div > button:nth-of-type(3)",
+          "role": "tab"
+        },
+        "latencyMs": 248,
+        "focusPreserved": true,
+        "returnPath": true,
+        "broken": false,
+        "error": null
+      },
+      {
+        "id": "http://127.0.0.1:4173/#tab:all|nav:incidents|h1:incidents->body > div > div > div:nth-of-type(1) > nav > button:nth-of-type(2)",
+        "from": "http://127.0.0.1:4173/#tab:all|nav:incidents|h1:incidents",
+        "to": "http://127.0.0.1:4173/#nav:on-call|h1:on-call",
+        "trigger": {
+          "label": "On-call",
+          "selector": "body > div > div > div:nth-of-type(1) > nav > button:nth-of-type(2)",
+          "role": "button"
+        },
+        "latencyMs": 250,
+        "focusPreserved": true,
+        "returnPath": true,
+        "broken": false,
+        "error": null
+      },
+      {
+        "id": "http://127.0.0.1:4173/#tab:all|nav:incidents|h1:incidents->body > div > div > div:nth-of-type(1) > nav > button:nth-of-type(3)",
+        "from": "http://127.0.0.1:4173/#tab:all|nav:incidents|h1:incidents",
+        "to": "http://127.0.0.1:4173/#nav:new-incident|h1:new-incident",
+        "trigger": {
+          "label": "New incident",
+          "selector": "body > div > div > div:nth-of-type(1) > nav > button:nth-of-type(3)",
+          "role": "button"
+        },
+        "latencyMs": 247,
+        "focusPreserved": true,
+        "returnPath": true,
+        "broken": false,
+        "error": null
+      },
+      {
+        "id": "http://127.0.0.1:4173/#nav:on-call|h1:on-call->body > div > div > div:nth-of-type(1) > nav > button:nth-of-type(1)",
+        "from": "http://127.0.0.1:4173/#nav:on-call|h1:on-call",
+        "to": "http://127.0.0.1:4173/#tab:active|nav:incidents|h1:incidents",
+        "trigger": {
+          "label": "Incidents",
+          "selector": "body > div > div > div:nth-of-type(1) > nav > button:nth-of-type(1)",
+          "role": "button"
+        },
+        "latencyMs": 247,
+        "focusPreserved": true,
+        "returnPath": true,
+        "broken": false,
+        "error": null
+      },
+      {
+        "id": "http://127.0.0.1:4173/#nav:on-call|h1:on-call->body > div > div > div:nth-of-type(1) > nav > button:nth-of-type(3)",
+        "from": "http://127.0.0.1:4173/#nav:on-call|h1:on-call",
+        "to": "http://127.0.0.1:4173/#nav:new-incident|h1:new-incident",
+        "trigger": {
+          "label": "New incident",
+          "selector": "body > div > div > div:nth-of-type(1) > nav > button:nth-of-type(3)",
+          "role": "button"
+        },
+        "latencyMs": 246,
+        "focusPreserved": true,
+        "returnPath": true,
+        "broken": false,
+        "error": null
+      },
+      {
+        "id": "http://127.0.0.1:4173/#nav:new-incident|h1:new-incident->body > div > div > div:nth-of-type(1) > nav > button:nth-of-type(1)",
+        "from": "http://127.0.0.1:4173/#nav:new-incident|h1:new-incident",
+        "to": "http://127.0.0.1:4173/#tab:active|nav:incidents|h1:incidents",
+        "trigger": {
+          "label": "Incidents",
+          "selector": "body > div > div > div:nth-of-type(1) > nav > button:nth-of-type(1)",
+          "role": "button"
+        },
+        "latencyMs": 250,
+        "focusPreserved": true,
+        "returnPath": true,
+        "broken": false,
+        "error": null
+      },
+      {
+        "id": "http://127.0.0.1:4173/#nav:new-incident|h1:new-incident->body > div > div > div:nth-of-type(1) > nav > button:nth-of-type(2)",
+        "from": "http://127.0.0.1:4173/#nav:new-incident|h1:new-incident",
+        "to": "http://127.0.0.1:4173/#nav:on-call|h1:on-call",
+        "trigger": {
+          "label": "On-call",
+          "selector": "body > div > div > div:nth-of-type(1) > nav > button:nth-of-type(2)",
+          "role": "button"
+        },
+        "latencyMs": 249,
+        "focusPreserved": true,
+        "returnPath": true,
+        "broken": false,
+        "error": null
+      }
+    ]
+  },
+  "findings": [],
+  "merged": false,
+  "nodeCount": 6,
+  "edgeCount": 24,
+  "topology": {
+    "graphPresent": true,
+    "nodeCount": 6,
+    "edgeCount": 24,
+    "sinkCount": 0,
+    "deadEndCount": 0,
+    "diameter": 2,
+    "primaryActionDepth": 0,
+    "currentDepth": 0
+  },
+  "objective_findings": [],
+  "product_decisions": []
+}

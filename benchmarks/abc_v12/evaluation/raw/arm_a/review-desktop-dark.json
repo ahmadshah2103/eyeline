@@ -1,0 +1,1207 @@
+{
+  "target": "http://127.0.0.1:4173/",
+  "viewport": {
+    "name": "desktop",
+    "width": 1440,
+    "height": 900
+  },
+  "color_scheme": "light",
+  "reflow": false,
+  "rtl": false,
+  "reduced_motion": false,
+  "preset": "linear-minimal",
+  "deterministic_only": true,
+  "vlm_used": false,
+  "annotated_image_path": "/tmp/abc_eval/eyeline_out/arm_a/desktop-dark/annotated.png",
+  "judgment_note": "95% of UX judgment is objective and deterministic once salience, lattice, type, friction, topology, Gestalt grouping, spatial balance, OKLCH harmony, micro-typography, clutter, interaction safety, brand craft, eye-grabbing ergonomics, coupled failure modes, uncanny-feel geometry, and brand-design physics are conditioned on archetype and navigation depth. The remaining 5% is isolated as product_decisions for leads, including unlocked Product/Brand Vector choices. Team constitution stays in eyeline.config.yaml; optional locks live in eyeline.config.json.",
+  "context_brief": {
+    "viewport": {
+      "name": "desktop",
+      "width": 1440,
+      "height": 900
+    },
+    "archetype": "form_flow",
+    "layout": {
+      "structure": "header / nav / main",
+      "regions": [
+        {
+          "id": "header-1",
+          "role": "header",
+          "priority": "chrome",
+          "bbox": {
+            "x": 0,
+            "y": 0,
+            "width": 1440,
+            "height": 72
+          },
+          "selector": "#root > div > header",
+          "attention_share": 0.012,
+          "element_count": 13,
+          "label": "Header"
+        },
+        {
+          "id": "nav-2",
+          "role": "nav",
+          "priority": "chrome",
+          "bbox": {
+            "x": 0,
+            "y": 72,
+            "width": 220,
+            "height": 964
+          },
+          "selector": "#root > div > div:nth-of-type(1) > nav",
+          "attention_share": 0.078,
+          "element_count": 3,
+          "label": "Navigation"
+        },
+        {
+          "id": "main-3",
+          "role": "main",
+          "priority": "primary",
+          "bbox": {
+            "x": 220,
+            "y": 72,
+            "width": 1220,
+            "height": 964
+          },
+          "selector": "#main",
+          "attention_share": 0.909,
+          "element_count": 98,
+          "label": "Main"
+        }
+      ],
+      "primary_region": "main-3",
+      "secondary_regions": []
+    },
+    "attention_distribution": {
+      "high": [
+        {
+          "mark_id": 15,
+          "selector": "#main > section > ul > li:nth-of-type(1) > button",
+          "name": "INC-1048SEV-1TriggeredCheckout authorization timeouts on payments-apipayments-ap",
+          "weight": 0.8797
+        },
+        {
+          "mark_id": 17,
+          "selector": "#main > section > ul > li:nth-of-type(2) > button",
+          "name": "INC-1047SEV-2AcknowledgedSearch indexer lag exceeding 25 minutessearch-indexerLO",
+          "weight": 0.8703
+        },
+        {
+          "mark_id": 19,
+          "selector": "#main > section > ul > li:nth-of-type(3) > button",
+          "name": "INC-1045SEV-2AcknowledgedAll-handsWebhook retry storm against merchant endpoints",
+          "weight": 0.8056
+        },
+        {
+          "mark_id": 21,
+          "selector": "#main > section > ul > li:nth-of-type(4) > button",
+          "name": "INC-1046SEV-3MitigatedElevated 401s from auth-gateway after key rotationauth-gat",
+          "weight": 0.7371
+        },
+        {
+          "mark_id": 23,
+          "selector": "#main > section > ul > li:nth-of-type(5) > button",
+          "name": "INC-1044SEV-4TriggeredInternal search dashboard showing stale shard healthsearch",
+          "weight": 0.6679
+        }
+      ],
+      "medium_count": 3,
+      "low_count": 28,
+      "chrome_share": 0.091,
+      "content_share": 0.909
+    },
+    "persona": {
+      "id": "operator",
+      "role": "Product engineer shipping UI with a coding agent",
+      "expertise": "intermediate",
+      "state": "daily_triage",
+      "primary_goal": "Complete the primary workflow on this screen without hunting through chrome."
+    },
+    "workflow": {
+      "id": "primary",
+      "primary_cta": "Continue",
+      "max_competing_high_attention": 1,
+      "route": "/",
+      "persona_id": "operator"
+    },
+    "user_goal": "Product engineer shipping UI with a coding agent in daily_triage is trying to Complete the primary workflow on this screen without hunting through chrome. Primary action: Continue.",
+    "screen_intent": "Incidents: Main should help the user complete \"Continue\".",
+    "constitution": {
+      "preset": "linear-minimal",
+      "budgets": {
+        "max_distinct_saturated_hues": 2,
+        "max_header_actions": 6,
+        "min_contrast": 4.5,
+        "max_density": 0.82,
+        "min_touch_target": 24,
+        "max_high_attention_elements": 1,
+        "min_font_size": 12,
+        "max_color_entropy": 4.6,
+        "density_tier": "compact"
+      },
+      "principle_ids": [
+        "a11y.contrast.needs-visual-check",
+        "layout.occlusion",
+        "layout.mobile-spacing",
+        "a11y.contrast.aa",
+        "a11y.target-size",
+        "layout.horizontal-overflow",
+        "layout.text-clip",
+        "layout.overlap-interactive",
+        "color.saturated-hue-budget",
+        "color.entropy",
+        "chrome.header-overload",
+        "attention.single-high",
+        "attention.competing-cta",
+        "attention.weak-primary-cta",
+        "attention.noisy-chrome",
+        "type.min-size",
+        "density.budget",
+        "a11y.focus-visible",
+        "a11y.keyboard-access",
+        "a11y.focus-trap",
+        "a11y.form-label",
+        "a11y.form-error",
+        "a11y.button-state",
+        "a11y.modal-backdrop",
+        "a11y.modal-escape",
+        "a11y.modal-focus",
+        "a11y.modal-semantics",
+        "layout.clipped-control",
+        "layout.hidden-panel",
+        "scheme.no-dark-adapt",
+        "scheme.light-surface",
+        "scheme.dark-logo",
+        "scheme.contrast-regression",
+        "layout.reflow-overflow",
+        "layout.reflow-overlap",
+        "layout.reflow-clip",
+        "layout.reflow-cta",
+        "rtl.align-left",
+        "rtl.overflow-left",
+        "rtl.physical-spacing",
+        "rtl.unmirrored-icon",
+        "rtl.bidi-clip",
+        "rtl.bidi-mix",
+        "motion.reduced-animation",
+        "motion.autoplay-video",
+        "layout.cls",
+        "nav.scent-mismatch",
+        "nav.missing-return",
+        "nav.sibling-hierarchy",
+        "nav.weak-detail-header",
+        "nav.broken-transition",
+        "nav.lost-return",
+        "nav.focus-lost",
+        "judgment.salience.flat-hierarchy",
+        "judgment.lattice.off-grid",
+        "judgment.lattice.rail-fragmentation",
+        "judgment.type.inversion",
+        "judgment.type.sprawl",
+        "judgment.friction.hick",
+        "judgment.friction.fitts",
+        "judgment.friction.chrome-ratio",
+        "judgment.friction.form-fields",
+        "judgment.topology.dead-end",
+        "judgment.topology.diameter",
+        "judgment.topology.deep-primary",
+        "judgment.gestalt.separation",
+        "judgment.gestalt.detached-label",
+        "judgment.balance.lopsided",
+        "judgment.balance.dead-void",
+        "judgment.color.semantic-collision",
+        "judgment.color.accent-competition",
+        "judgment.type.measure",
+        "judgment.type.line-height",
+        "judgment.type.heading-bind",
+        "judgment.clutter.density",
+        "judgment.clutter.nesting",
+        "judgment.safety.destructive-adjacent",
+        "judgment.safety.focus-delta",
+        "judgment.brand.slop",
+        "judgment.grab.corner-anchor",
+        "judgment.grab.scan-rail",
+        "judgment.grab.saccade",
+        "judgment.grab.parafoveal",
+        "judgment.grab.figure-ground",
+        "judgment.grab.icon-align",
+        "judgment.grab.thumb-zone",
+        "judgment.grab.ellipsis",
+        "judgment.coupled.decision-paralysis",
+        "judgment.coupled.visual-soup",
+        "judgment.coupled.misclick-hazard",
+        "judgment.coupled.hierarchy-collapse",
+        "judgment.uncanny.false-bottom",
+        "judgment.uncanny.prison-bar",
+        "judgment.uncanny.spacing-inversion",
+        "judgment.uncanny.false-affordance",
+        "judgment.uncanny.invisible-affordance",
+        "judgment.uncanny.hover-jitter",
+        "judgment.uncanny.headline-orphan",
+        "judgment.uncanny.nested-scroll",
+        "judgment.physics.colorblind-channel",
+        "judgment.physics.chroma-popout",
+        "judgment.physics.elevation-monotonicity",
+        "judgment.physics.halation",
+        "judgment.product.drift",
+        "judgment.product.invariant-conflict"
+      ]
+    },
+    "metrics_snapshot": {
+      "distinct_saturated_hues": 2,
+      "header_action_count": 1,
+      "whitespace_ratio": 0.617,
+      "density": 0.096,
+      "horizontal_overflow_px": 0,
+      "color_entropy": 3.431
+    },
+    "judgment_note": "95% of UX judgment is objective and deterministic once salience, lattice, type, friction, topology, Gestalt grouping, spatial balance, OKLCH harmony, micro-typography, clutter, interaction safety, brand craft, eye-grabbing ergonomics, coupled failure modes, uncanny-feel geometry, and brand-design physics are conditioned on archetype and navigation depth. The remaining 5% is isolated as product_decisions for leads, including unlocked Product/Brand Vector choices. Team constitution stays in eyeline.config.yaml; optional locks live in eyeline.config.json."
+  },
+  "findings": [
+    {
+      "id": "d1",
+      "mark_id": 3,
+      "selector": "#main > section > div:nth-of-type(1) > div > p",
+      "bbox": {
+        "x": 248,
+        "y": 100,
+        "width": 126.9,
+        "height": 15
+      },
+      "principle_id": "type.min-size",
+      "severity": "minor",
+      "persona_impact": "Product engineer shipping UI with a coding agent (intermediate, state: daily_triage) while trying to reach \"Continue\": undersized type reduces readability, especially in dense triage work.",
+      "user_impact": "Product engineer shipping UI with a coding agent (intermediate, state: daily_triage) while trying to reach \"Continue\": undersized type reduces readability, especially in dense triage work.",
+      "evidence": "Font size 11.52px is below 12px minimum.",
+      "concrete_fix": "Raise text on #main > section > div:nth-of-type(1) > div > p to at least 12px.",
+      "resolution_options": [
+        {
+          "id": "type-raise",
+          "summary": "Raise text on #main > section > div:nth-of-type(1) > div > p to at least 12px.",
+          "selector": "#main > section > div:nth-of-type(1) > div > p",
+          "mark_id": 3,
+          "change": {
+            "kind": "css",
+            "suggestion": "font-size: 12px or the next type-scale step."
+          },
+          "tradeoff": "Larger type can wrap compact tables."
+        }
+      ],
+      "source": "deterministic"
+    },
+    {
+      "id": "a1",
+      "mark_id": 15,
+      "selector": "#main > section > ul > li:nth-of-type(1) > button",
+      "bbox": {
+        "x": 248,
+        "y": 330,
+        "width": 1120,
+        "height": 126
+      },
+      "principle_id": "attention.single-high",
+      "severity": "major",
+      "persona_impact": "Product engineer shipping UI with a coding agent (intermediate, state: daily_triage) while trying to reach \"Continue\": multiple high-attention elements split focus away from the primary task.",
+      "user_impact": "Product engineer shipping UI with a coding agent (intermediate, state: daily_triage) while trying to reach \"Continue\": multiple high-attention elements split focus away from the primary task.",
+      "evidence": "5 high-attention groups detected (budget 1). Top: INC-1048SEV-1TriggeredCheckout authorization timeouts on payments-apipayments-ap; INC-1047SEV-2AcknowledgedSearch indexer lag exceeding 25 minutessearch-indexerLO; INC-1045SEV-2AcknowledgedAll-handsWebhook retry storm against merchant endpoints; INC-1046SEV-3MitigatedElevated 401s from auth-gateway after key rotationauth-gat.",
+      "concrete_fix": "Keep one filled primary CTA and demote the others to secondary/ghost.",
+      "resolution_options": [
+        {
+          "id": "cta-one-primary",
+          "summary": "Keep one filled primary CTA and demote the others to secondary/ghost.",
+          "selector": "#main > section > ul > li:nth-of-type(1) > button",
+          "mark_id": 15,
+          "change": {
+            "kind": "hierarchy",
+            "suggestion": "Primary: filled accent. Secondary: neutral border or text button. Remove extra filled colors."
+          },
+          "tradeoff": "Demoted actions are slightly less discoverable; label them clearly."
+        },
+        {
+          "id": "cta-relocate",
+          "summary": "Move competing actions into the relevant content region or overflow, leaving one page-level primary.",
+          "selector": "#main > section > ul > li:nth-of-type(1) > button",
+          "mark_id": 15,
+          "change": {
+            "kind": "layout",
+            "suggestion": "Page-level primary stays in the main region; local actions sit next to the object they affect."
+          },
+          "tradeoff": "Local actions require the persona to look at the object first."
+        },
+        {
+          "id": "cta-group",
+          "summary": "If the actions are one decision, group them as a single high-attention cluster with one default.",
+          "selector": "#main > section > ul > li:nth-of-type(1) > button",
+          "mark_id": 15,
+          "change": {
+            "kind": "hierarchy",
+            "suggestion": "Use a split button or button group with one emphasized default action."
+          },
+          "tradeoff": "A group still occupies attention; do not add a second cluster elsewhere."
+        }
+      ],
+      "source": "deterministic"
+    },
+    {
+      "id": "a2",
+      "mark_id": 15,
+      "selector": "#main > section > ul > li:nth-of-type(1) > button",
+      "bbox": {
+        "x": 248,
+        "y": 330,
+        "width": 1120,
+        "height": 126
+      },
+      "principle_id": "attention.competing-cta",
+      "severity": "major",
+      "persona_impact": "Product engineer shipping UI with a coding agent (intermediate, state: daily_triage) while trying to reach \"Continue\": competing primary CTAs make the next step unclear.",
+      "user_impact": "Product engineer shipping UI with a coding agent (intermediate, state: daily_triage) while trying to reach \"Continue\": competing primary CTAs make the next step unclear.",
+      "evidence": "5 interactive elements share the high-attention tier: INC-1048SEV-1TriggeredCheckout authorization timeouts on payments-apipayments-ap; INC-1047SEV-2AcknowledgedSearch indexer lag exceeding 25 minutessearch-indexerLO; INC-1045SEV-2AcknowledgedAll-handsWebhook retry storm against merchant endpoints; INC-1046SEV-3MitigatedElevated 401s from auth-gateway after key rotationauth-gat; INC-1044SEV-4TriggeredInternal search dashboard showing stale shard healthsearch.",
+      "concrete_fix": "Keep one filled primary CTA and demote the others to secondary/ghost.",
+      "resolution_options": [
+        {
+          "id": "cta-one-primary",
+          "summary": "Keep one filled primary CTA and demote the others to secondary/ghost.",
+          "selector": "#main > section > ul > li:nth-of-type(1) > button",
+          "mark_id": 15,
+          "change": {
+            "kind": "hierarchy",
+            "suggestion": "Primary: filled accent. Secondary: neutral border or text button. Remove extra filled colors."
+          },
+          "tradeoff": "Demoted actions are slightly less discoverable; label them clearly."
+        },
+        {
+          "id": "cta-relocate",
+          "summary": "Move competing actions into the relevant content region or overflow, leaving one page-level primary.",
+          "selector": "#main > section > ul > li:nth-of-type(1) > button",
+          "mark_id": 15,
+          "change": {
+            "kind": "layout",
+            "suggestion": "Page-level primary stays in the main region; local actions sit next to the object they affect."
+          },
+          "tradeoff": "Local actions require the persona to look at the object first."
+        },
+        {
+          "id": "cta-group",
+          "summary": "If the actions are one decision, group them as a single high-attention cluster with one default.",
+          "selector": "#main > section > ul > li:nth-of-type(1) > button",
+          "mark_id": 15,
+          "change": {
+            "kind": "hierarchy",
+            "suggestion": "Use a split button or button group with one emphasized default action."
+          },
+          "tradeoff": "A group still occupies attention; do not add a second cluster elsewhere."
+        }
+      ],
+      "source": "deterministic"
+    },
+    {
+      "id": "j1",
+      "mark_id": null,
+      "selector": "body",
+      "bbox": null,
+      "principle_id": "judgment.lattice.off-grid",
+      "severity": "major",
+      "persona_impact": "Product engineer shipping UI with a coding agent (intermediate, state: daily_triage) while trying to reach \"Continue\": off-grid spacing reads as jitter and makes the layout feel unconsidered.",
+      "user_impact": "Product engineer shipping UI with a coding agent (intermediate, state: daily_triage) while trying to reach \"Continue\": off-grid spacing reads as jitter and makes the layout feel unconsidered.",
+      "evidence": "L1 lattice residual 0.8828px on a 4px grid (normalized 0.4414, threshold 0.36).",
+      "concrete_fix": "Snap spacing and alignment to the inferred 4/8 px lattice.",
+      "resolution_options": [
+        {
+          "id": "lattice-snap-8",
+          "summary": "Snap spacing and alignment to the inferred 4/8 px lattice.",
+          "selector": "body",
+          "mark_id": null,
+          "change": {
+            "kind": "layout",
+            "suggestion": "Round padding, gap, and offsets to the nearest grid step."
+          },
+          "tradeoff": "Snapping can slightly change optical alignment of icons."
+        }
+      ],
+      "source": "deterministic"
+    },
+    {
+      "id": "j2",
+      "mark_id": null,
+      "selector": "main",
+      "bbox": null,
+      "principle_id": "judgment.lattice.rail-fragmentation",
+      "severity": "minor",
+      "persona_impact": "Product engineer shipping UI with a coding agent (intermediate, state: daily_triage) while trying to reach \"Continue\": too many left edges break the alignment rails the eye uses to scan sibling blocks.",
+      "user_impact": "Product engineer shipping UI with a coding agent (intermediate, state: daily_triage) while trying to reach \"Continue\": too many left edges break the alignment rails the eye uses to scan sibling blocks.",
+      "evidence": "13 distinct left-alignment rails vs 3 expected for form_flow (fragmentation 0.7692).",
+      "concrete_fix": "Align sibling blocks to a shared left rail.",
+      "resolution_options": [
+        {
+          "id": "lattice-share-rails",
+          "summary": "Align sibling blocks to a shared left rail.",
+          "selector": "main",
+          "mark_id": null,
+          "change": {
+            "kind": "layout",
+            "suggestion": "Use one content inset for headings, fields, and cards in the same column."
+          },
+          "tradeoff": "A shared rail can make nested cards look less indented."
+        }
+      ],
+      "source": "deterministic"
+    },
+    {
+      "id": "j3",
+      "mark_id": null,
+      "selector": "body",
+      "bbox": null,
+      "principle_id": "judgment.friction.hick",
+      "severity": "major",
+      "persona_impact": "Product engineer shipping UI with a coding agent (intermediate, state: daily_triage) while trying to reach \"Continue\": too many visible choices at once slow the decision the persona came to make.",
+      "user_impact": "Product engineer shipping UI with a coding agent (intermediate, state: daily_triage) while trying to reach \"Continue\": too many visible choices at once slow the decision the persona came to make.",
+      "evidence": "Hick-Hyman choice load 3.8074 bits exceeds 3 for form_flow. Groups: header=1, nav=3, main=13.",
+      "concrete_fix": "Reduce visible choices in the overloaded action group.",
+      "resolution_options": [
+        {
+          "id": "hick-reduce-choices",
+          "summary": "Reduce visible choices in the overloaded action group.",
+          "selector": "body",
+          "mark_id": null,
+          "change": {
+            "kind": "hierarchy",
+            "suggestion": "Keep the primary path visible and disclose secondary actions."
+          },
+          "tradeoff": "Disclosure adds a step for infrequent actions."
+        }
+      ],
+      "source": "deterministic"
+    },
+    {
+      "id": "j4",
+      "mark_id": 15,
+      "selector": "#main > section > ul > li:nth-of-type(1) > button",
+      "bbox": {
+        "x": 248,
+        "y": 330,
+        "width": 1120,
+        "height": 126
+      },
+      "principle_id": "judgment.salience.flat-hierarchy",
+      "severity": "minor",
+      "persona_impact": "Product engineer shipping UI with a coding agent (intermediate, state: daily_triage) while trying to reach \"Continue\": two or more actions share the top of the salience field, so the next step is a coin flip.",
+      "user_impact": "Product engineer shipping UI with a coding agent (intermediate, state: daily_triage) while trying to reach \"Continue\": two or more actions share the top of the salience field, so the next step is a coin flip.",
+      "evidence": "Focal salience is flat: dominance margin 1, normalized entropy 0.914. Tied actions: INC-1048SEV-1TriggeredCheckout authorization timeouts on payments-apipayments-ap; INC-1047SEV-2AcknowledgedSearch indexer lag exceeding 25 minutessearch-indexerLO; INC-1045SEV-2AcknowledgedAll-handsWebhook retry storm against merchant endpoints; INC-1046SEV-3MitigatedElevated 401s from auth-gateway after key rotationauth-gat.",
+      "concrete_fix": "Give one action the high-salience treatment and quiet the rest.",
+      "resolution_options": [
+        {
+          "id": "salience-one-primary",
+          "summary": "Give one action the high-salience treatment and quiet the rest.",
+          "selector": "#main > section > ul > li:nth-of-type(1) > button",
+          "mark_id": 15,
+          "change": {
+            "kind": "hierarchy",
+            "suggestion": "Keep one filled accent CTA; demote siblings to quiet/outline styles."
+          },
+          "tradeoff": "A single primary action can hide a second business goal that still matters."
+        }
+      ],
+      "source": "deterministic"
+    },
+    {
+      "id": "j5",
+      "mark_id": null,
+      "selector": "body",
+      "bbox": null,
+      "principle_id": "judgment.clutter.density",
+      "severity": "minor",
+      "persona_impact": "Product engineer shipping UI with a coding agent (intermediate, state: daily_triage) while trying to reach \"Continue\": box edges multiply until the content sits inside visual noise.",
+      "user_impact": "Product engineer shipping UI with a coding agent (intermediate, state: daily_triage) while trying to reach \"Continue\": box edges multiply until the content sits inside visual noise.",
+      "evidence": "P90 box-edge clutter 6 per 100×100 tile (threshold 4.4).",
+      "concrete_fix": "Restore the cited mathematical invariant on the measured selector.",
+      "resolution_options": [
+        {
+          "id": "v12-restore-invariant",
+          "summary": "Restore the cited mathematical invariant on the measured selector.",
+          "selector": "body",
+          "mark_id": null,
+          "change": {
+            "kind": "layout",
+            "suggestion": "Fix the fold peek, quiet the border, restore common-region spacing, add a click cue, lock hover metrics, rebalance chroma, or realign the locked Product/Brand Vector."
+          },
+          "tradeoff": "A local geometric fix can change density or brand expression; re-check the 95/5 split after the edit."
+        }
+      ],
+      "source": "deterministic"
+    },
+    {
+      "id": "j6",
+      "mark_id": null,
+      "selector": "body",
+      "bbox": null,
+      "principle_id": "judgment.grab.saccade",
+      "severity": "minor",
+      "persona_impact": "Product engineer shipping UI with a coding agent (intermediate, state: daily_triage) while trying to reach \"Continue\": the eye has to hunt: text is unanchored, the scan path zig-zags, or a boundary dissolves.",
+      "user_impact": "Product engineer shipping UI with a coding agent (intermediate, state: daily_triage) while trying to reach \"Continue\": the eye has to hunt: text is unanchored, the scan path zig-zags, or a boundary dissolves.",
+      "evidence": "Saccade path 5781.2625px with 6 horizontal reversals across 18 anchors.",
+      "concrete_fix": "Restore the cited mathematical invariant on the measured selector.",
+      "resolution_options": [
+        {
+          "id": "v12-restore-invariant",
+          "summary": "Restore the cited mathematical invariant on the measured selector.",
+          "selector": "body",
+          "mark_id": null,
+          "change": {
+            "kind": "layout",
+            "suggestion": "Fix the fold peek, quiet the border, restore common-region spacing, add a click cue, lock hover metrics, rebalance chroma, or realign the locked Product/Brand Vector."
+          },
+          "tradeoff": "A local geometric fix can change density or brand expression; re-check the 95/5 split after the edit."
+        }
+      ],
+      "source": "deterministic"
+    },
+    {
+      "id": "j7",
+      "mark_id": null,
+      "selector": "body",
+      "bbox": null,
+      "principle_id": "judgment.coupled.decision-paralysis",
+      "severity": "minor",
+      "persona_impact": "Product engineer shipping UI with a coding agent (intermediate, state: daily_triage) while trying to reach \"Continue\": two weak signals amplify each other into a coupled failure the isolated metrics understate.",
+      "user_impact": "Product engineer shipping UI with a coding agent (intermediate, state: daily_triage) while trying to reach \"Continue\": two weak signals amplify each other into a coupled failure the isolated metrics understate.",
+      "evidence": "High Hick load 3.8074 bits couples with a weak dominance margin 1 (score 1.2691).",
+      "concrete_fix": "Restore the cited mathematical invariant on the measured selector.",
+      "resolution_options": [
+        {
+          "id": "v12-restore-invariant",
+          "summary": "Restore the cited mathematical invariant on the measured selector.",
+          "selector": "body",
+          "mark_id": null,
+          "change": {
+            "kind": "layout",
+            "suggestion": "Fix the fold peek, quiet the border, restore common-region spacing, add a click cue, lock hover metrics, rebalance chroma, or realign the locked Product/Brand Vector."
+          },
+          "tradeoff": "A local geometric fix can change density or brand expression; re-check the 95/5 split after the edit."
+        }
+      ],
+      "source": "deterministic"
+    }
+  ],
+  "objective_findings": [
+    {
+      "id": "d1",
+      "mark_id": 3,
+      "selector": "#main > section > div:nth-of-type(1) > div > p",
+      "principle_id": "type.min-size",
+      "severity": "minor",
+      "evidence": "Font size 11.52px is below 12px minimum.",
+      "concrete_fix": "Raise text on #main > section > div:nth-of-type(1) > div > p to at least 12px."
+    },
+    {
+      "id": "a1",
+      "mark_id": 15,
+      "selector": "#main > section > ul > li:nth-of-type(1) > button",
+      "principle_id": "attention.single-high",
+      "severity": "major",
+      "evidence": "5 high-attention groups detected (budget 1). Top: INC-1048SEV-1TriggeredCheckout authorization timeouts on payments-apipayments-ap; INC-1047SEV-2AcknowledgedSearch indexer lag exceeding 25 minutessearch-indexerLO; INC-1045SEV-2AcknowledgedAll-handsWebhook retry storm against merchant endpoints; INC-1046SEV-3MitigatedElevated 401s from auth-gateway after key rotationauth-gat.",
+      "concrete_fix": "Keep one filled primary CTA and demote the others to secondary/ghost."
+    },
+    {
+      "id": "a2",
+      "mark_id": 15,
+      "selector": "#main > section > ul > li:nth-of-type(1) > button",
+      "principle_id": "attention.competing-cta",
+      "severity": "major",
+      "evidence": "5 interactive elements share the high-attention tier: INC-1048SEV-1TriggeredCheckout authorization timeouts on payments-apipayments-ap; INC-1047SEV-2AcknowledgedSearch indexer lag exceeding 25 minutessearch-indexerLO; INC-1045SEV-2AcknowledgedAll-handsWebhook retry storm against merchant endpoints; INC-1046SEV-3MitigatedElevated 401s from auth-gateway after key rotationauth-gat; INC-1044SEV-4TriggeredInternal search dashboard showing stale shard healthsearch.",
+      "concrete_fix": "Keep one filled primary CTA and demote the others to secondary/ghost."
+    },
+    {
+      "id": "j1",
+      "mark_id": null,
+      "selector": "body",
+      "principle_id": "judgment.lattice.off-grid",
+      "severity": "major",
+      "evidence": "L1 lattice residual 0.8828px on a 4px grid (normalized 0.4414, threshold 0.36).",
+      "concrete_fix": "Snap spacing and alignment to the inferred 4/8 px lattice."
+    },
+    {
+      "id": "j2",
+      "mark_id": null,
+      "selector": "main",
+      "principle_id": "judgment.lattice.rail-fragmentation",
+      "severity": "minor",
+      "evidence": "13 distinct left-alignment rails vs 3 expected for form_flow (fragmentation 0.7692).",
+      "concrete_fix": "Align sibling blocks to a shared left rail."
+    },
+    {
+      "id": "j3",
+      "mark_id": null,
+      "selector": "body",
+      "principle_id": "judgment.friction.hick",
+      "severity": "major",
+      "evidence": "Hick-Hyman choice load 3.8074 bits exceeds 3 for form_flow. Groups: header=1, nav=3, main=13.",
+      "concrete_fix": "Reduce visible choices in the overloaded action group."
+    },
+    {
+      "id": "j4",
+      "mark_id": 15,
+      "selector": "#main > section > ul > li:nth-of-type(1) > button",
+      "principle_id": "judgment.salience.flat-hierarchy",
+      "severity": "minor",
+      "evidence": "Focal salience is flat: dominance margin 1, normalized entropy 0.914. Tied actions: INC-1048SEV-1TriggeredCheckout authorization timeouts on payments-apipayments-ap; INC-1047SEV-2AcknowledgedSearch indexer lag exceeding 25 minutessearch-indexerLO; INC-1045SEV-2AcknowledgedAll-handsWebhook retry storm against merchant endpoints; INC-1046SEV-3MitigatedElevated 401s from auth-gateway after key rotationauth-gat.",
+      "concrete_fix": "Give one action the high-salience treatment and quiet the rest."
+    },
+    {
+      "id": "j5",
+      "mark_id": null,
+      "selector": "body",
+      "principle_id": "judgment.clutter.density",
+      "severity": "minor",
+      "evidence": "P90 box-edge clutter 6 per 100×100 tile (threshold 4.4).",
+      "concrete_fix": "Restore the cited mathematical invariant on the measured selector."
+    },
+    {
+      "id": "j6",
+      "mark_id": null,
+      "selector": "body",
+      "principle_id": "judgment.grab.saccade",
+      "severity": "minor",
+      "evidence": "Saccade path 5781.2625px with 6 horizontal reversals across 18 anchors.",
+      "concrete_fix": "Restore the cited mathematical invariant on the measured selector."
+    },
+    {
+      "id": "j7",
+      "mark_id": null,
+      "selector": "body",
+      "principle_id": "judgment.coupled.decision-paralysis",
+      "severity": "minor",
+      "evidence": "High Hick load 3.8074 bits couples with a weak dominance margin 1 (score 1.2691).",
+      "concrete_fix": "Restore the cited mathematical invariant on the measured selector."
+    }
+  ],
+  "product_decisions": [
+    {
+      "id": "pd-cta-priority",
+      "kind": "cta_priority",
+      "title": "Which action owns primary salience?",
+      "metric": {
+        "name": "dominance_margin",
+        "value": 1,
+        "unit": "p1/p2"
+      },
+      "evidence": "Tied high-salience actions: INC-1048SEV-1TriggeredCheckout authorization timeouts on payments-apipayments-ap; INC-1047SEV-2AcknowledgedSearch indexer lag exceeding 25 minutessearch-indexerLO; INC-1045SEV-2AcknowledgedAll-handsWebhook retry storm against merchant endpoints; INC-1046SEV-3MitigatedElevated 401s from auth-gateway after key rotationauth-gat. Entropy H_norm=0.914.",
+      "options": [
+        {
+          "id": "cta-pick-one",
+          "label": "Make \"INC-1048SEV-1TriggeredCheckout authorization timeouts on payments-apipayments-ap\" the single primary CTA and demote the rest.",
+          "tradeoff": "A single primary action speeds the default path and hides alternate business goals."
+        },
+        {
+          "id": "cta-split-journeys",
+          "label": "Keep both actions, but split them across sequential steps or distinct journeys.",
+          "tradeoff": "Journey splitting preserves both goals and adds a navigation step."
+        }
+      ],
+      "stakeholder": "product_lead"
+    },
+    {
+      "id": "pd-audience",
+      "kind": "audience",
+      "title": "Audience expertise vs interface density of explanation",
+      "metric": {
+        "name": "median_type_px",
+        "value": 0.096,
+        "unit": "density"
+      },
+      "evidence": "Measured audience leans mixed. Density 0.096. Lock it once the team agrees who this screen is for.",
+      "options": [
+        {
+          "id": "audience-novice",
+          "label": "Design for novice operators with calmer type and more labels.",
+          "tradeoff": "First-run clarity rises and expert throughput falls."
+        },
+        {
+          "id": "audience-expert",
+          "label": "Design for expert daily operators with compact chrome.",
+          "tradeoff": "Throughput rises and first-run scanning gets harder."
+        }
+      ],
+      "stakeholder": "product_lead",
+      "lock_snippet": "{\"audience\": \"mixed\", \"locked\": [\"audience\"]}",
+      "locked": false
+    },
+    {
+      "id": "pd-density",
+      "kind": "density",
+      "title": "Compact vs spacious density",
+      "metric": {
+        "name": "density",
+        "value": 0.096,
+        "unit": "ratio"
+      },
+      "evidence": "Measured density tier spacious at 0.096.",
+      "options": [
+        {
+          "id": "density-compact",
+          "label": "Lock compact density for power-user triage.",
+          "tradeoff": "More rows fit; scanning cost rises."
+        },
+        {
+          "id": "density-spacious",
+          "label": "Lock spacious density for calm reading.",
+          "tradeoff": "Scanning eases; more scrolling appears."
+        }
+      ],
+      "stakeholder": "product_lead",
+      "lock_snippet": "{\"density\": \"spacious\", \"locked\": [\"density\"]}",
+      "locked": false
+    },
+    {
+      "id": "pd-radius-family",
+      "kind": "radius_family",
+      "title": "Radius family: sharp, soft, round, or pill",
+      "metric": {
+        "name": "median_radius",
+        "value": 12,
+        "unit": "px"
+      },
+      "evidence": "Measured radius family soft at median 12px.",
+      "options": [
+        {
+          "id": "radius-sharp",
+          "label": "Lock a sharp 4–6px Geist-style family.",
+          "tradeoff": "Developer-tool precision rises; consumer softness falls."
+        },
+        {
+          "id": "radius-round",
+          "label": "Lock a rounder consumer family.",
+          "tradeoff": "Approachability rises; dense tables feel looser."
+        }
+      ],
+      "stakeholder": "product_lead",
+      "lock_snippet": "{\"radiusFamily\": \"soft\", \"locked\": [\"radiusFamily\"]}",
+      "locked": false
+    },
+    {
+      "id": "pd-brand-hue",
+      "kind": "brand_hue",
+      "title": "Brand hue vs semantic status channels",
+      "metric": {
+        "name": "brand_hue",
+        "value": 239.3529,
+        "unit": "deg"
+      },
+      "evidence": "Measured primary brand hue 239.3529°. Keep it off success-green and danger-red channels, and keep white-text contrast ≥ 4.5:1.",
+      "options": [
+        {
+          "id": "hue-keep",
+          "label": "Lock the measured brand hue as the single interactive voice.",
+          "tradeoff": "Brand recognition stays high; semantic colors must stay distinct."
+        },
+        {
+          "id": "hue-shift",
+          "label": "Shift the brand hue away from status channels.",
+          "tradeoff": "Status meaning stays clear; the brand mark may change."
+        }
+      ],
+      "stakeholder": "product_lead",
+      "lock_snippet": "{\"brandHue\": 239.3529, \"locked\": [\"brandHue\"]}",
+      "locked": false
+    },
+    {
+      "id": "pd-primary-cta-goal",
+      "kind": "primary_cta_goal",
+      "title": "Which action owns the primary CTA goal?",
+      "metric": {
+        "name": "dominance_margin",
+        "value": 1,
+        "unit": "p1/p2"
+      },
+      "evidence": "Measured primary CTA goal \"Switch to light mode\".",
+      "options": [
+        {
+          "id": "cta-lock-measured",
+          "label": "Lock \"Switch to light mode\" as the primary CTA goal.",
+          "tradeoff": "Salience stays stable across PRs; alternate goals must stay quieter."
+        },
+        {
+          "id": "cta-relock",
+          "label": "Choose a different primary goal and restyle salience to match.",
+          "tradeoff": "The business goal can change; every competing control must be demoted."
+        }
+      ],
+      "stakeholder": "product_lead",
+      "lock_snippet": "{\"primaryCtaGoal\": \"Switch to light mode\", \"locked\": [\"primaryCtaGoal\"]}",
+      "locked": false
+    }
+  ],
+  "judgment": {
+    "thesis": "95% of UX judgment is objective and deterministic once salience, lattice, type, friction, topology, Gestalt grouping, spatial balance, OKLCH harmony, micro-typography, clutter, interaction safety, brand-craft fingerprints, corner-anchor scanability, coupled interactions, uncanny-feel geometry, and brand-design physics are conditioned on screen archetype and navigation depth. The remaining 5% is isolated as product_decisions for leads, including unlocked Product/Brand Vector choices.",
+    "archetype": "form_flow",
+    "nav_depth": 0,
+    "salience": {
+      "entropy_norm": 0.914,
+      "dominance_margin": 1,
+      "competing_tie": true,
+      "tied_actions": [
+        "INC-1048SEV-1TriggeredCheckout authorization timeouts on payments-apipayments-ap",
+        "INC-1047SEV-2AcknowledgedSearch indexer lag exceeding 25 minutessearch-indexerLO",
+        "INC-1045SEV-2AcknowledgedAll-handsWebhook retry storm against merchant endpoints",
+        "INC-1046SEV-3MitigatedElevated 401s from auth-gateway after key rotationauth-gat"
+      ]
+    },
+    "lattice": {
+      "grid_px": 4,
+      "residual_l1": 0.8828,
+      "residual_norm": 0.4414,
+      "rail_count": 13,
+      "fragmentation": 0.7692
+    },
+    "typography": {
+      "inversions": 0,
+      "style_entropy_norm": 0.8897,
+      "inversion_pairs": []
+    },
+    "friction": {
+      "max_hick_bits": 3.8074,
+      "fitts_index": 1.8646,
+      "chrome_to_content": 0.1089,
+      "form_field_count": 4
+    },
+    "topology": {
+      "graphPresent": false,
+      "nodeCount": 0,
+      "edgeCount": 0,
+      "sinkCount": 0,
+      "deadEndCount": 0,
+      "diameter": 0,
+      "primaryActionDepth": null,
+      "currentDepth": 0
+    },
+    "judgment_ms": 17
+  },
+  "metrics": {
+    "url": "http://127.0.0.1:4173/",
+    "title": "Relay — Incident & On-Call Console",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "documentSize": {
+      "width": 1440,
+      "height": 1036
+    },
+    "horizontalOverflowPx": 0,
+    "whitespaceRatio": 0.617,
+    "density": 0.096,
+    "visibleNodeCount": 69,
+    "interactiveCount": 17,
+    "headerActionCount": 1,
+    "distinctSaturatedHues": 2,
+    "saturatedHueBuckets": [
+      1,
+      5
+    ],
+    "colorEntropy": 3.431,
+    "uniqueColorCount": 247,
+    "axeViolationCount": 0,
+    "extractMs": 62,
+    "domNodeCount": 126,
+    "shadowRootCount": 0
+  },
+  "archetype": "form_flow",
+  "marks": [
+    {
+      "mark_id": 1,
+      "selector": "#root > div > header > div:nth-of-type(2) > button",
+      "name": "Switch to light mode",
+      "attention_tier": "low",
+      "bbox": {
+        "x": 1216.3,
+        "y": 13.5,
+        "width": 68,
+        "height": 44
+      }
+    },
+    {
+      "mark_id": 2,
+      "selector": "#root > div > div:nth-of-type(1) > nav > button:nth-of-type(1)",
+      "name": "Incidents",
+      "attention_tier": "low",
+      "bbox": {
+        "x": 16,
+        "y": 96,
+        "width": 187,
+        "height": 44
+      }
+    },
+    {
+      "mark_id": 3,
+      "selector": "#main > section > div:nth-of-type(1) > div > p",
+      "name": "Operations",
+      "attention_tier": "low",
+      "bbox": {
+        "x": 248,
+        "y": 100,
+        "width": 126.9,
+        "height": 15
+      }
+    },
+    {
+      "mark_id": 4,
+      "selector": "#main > section > div:nth-of-type(1) > div > h1",
+      "name": "Incidents",
+      "attention_tier": "low",
+      "bbox": {
+        "x": 248,
+        "y": 121,
+        "width": 126.9,
+        "height": 39
+      }
+    },
+    {
+      "mark_id": 5,
+      "selector": "#root > div > div:nth-of-type(1) > nav > button:nth-of-type(2)",
+      "name": "On-call",
+      "attention_tier": "low",
+      "bbox": {
+        "x": 16,
+        "y": 148,
+        "width": 187,
+        "height": 44
+      }
+    },
+    {
+      "mark_id": 6,
+      "selector": "#main > section > div:nth-of-type(2) > label > input",
+      "name": "input",
+      "attention_tier": "low",
+      "bbox": {
+        "x": 248,
+        "y": 182,
+        "width": 792,
+        "height": 46
+      }
+    },
+    {
+      "mark_id": 7,
+      "selector": "#main > section > div:nth-of-type(2) > div > button:nth-of-type(1)",
+      "name": "Active",
+      "attention_tier": "low",
+      "bbox": {
+        "x": 1057,
+        "y": 187,
+        "width": 69,
+        "height": 38
+      }
+    },
+    {
+      "mark_id": 8,
+      "selector": "#main > section > div:nth-of-type(2) > div > button:nth-of-type(2)",
+      "name": "Recent",
+      "attention_tier": "low",
+      "bbox": {
+        "x": 1136,
+        "y": 187,
+        "width": 75.4,
+        "height": 38
+      }
+    },
+    {
+      "mark_id": 9,
+      "selector": "#main > section > div:nth-of-type(2) > div > button:nth-of-type(3)",
+      "name": "Archived",
+      "attention_tier": "low",
+      "bbox": {
+        "x": 1221.3,
+        "y": 187,
+        "width": 89.2,
+        "height": 38
+      }
+    },
+    {
+      "mark_id": 10,
+      "selector": "#main > section > div:nth-of-type(2) > div > button:nth-of-type(4)",
+      "name": "All",
+      "attention_tier": "low",
+      "bbox": {
+        "x": 1320.5,
+        "y": 187,
+        "width": 42.5,
+        "height": 38
+      }
+    },
+    {
+      "mark_id": 11,
+      "selector": "#root > div > div:nth-of-type(1) > nav > button:nth-of-type(3)",
+      "name": "New incident",
+      "attention_tier": "low",
+      "bbox": {
+        "x": 16,
+        "y": 200,
+        "width": 187,
+        "height": 44
+      }
+    },
+    {
+      "mark_id": 12,
+      "selector": "#main > section > div:nth-of-type(3) > label:nth-of-type(1) > select",
+      "name": "All severitiesSEV-1SEV-2SEV-3SEV-4",
+      "attention_tier": "medium",
+      "bbox": {
+        "x": 248,
+        "y": 267,
+        "width": 365.3,
+        "height": 45
+      }
+    },
+    {
+      "mark_id": 13,
+      "selector": "#main > section > div:nth-of-type(3) > label:nth-of-type(2) > select",
+      "name": "All statusesTriggeredAcknowledgedMitigatedResolved",
+      "attention_tier": "medium",
+      "bbox": {
+        "x": 625.3,
+        "y": 267,
+        "width": 365.3,
+        "height": 45
+      }
+    },
+    {
+      "mark_id": 14,
+      "selector": "#main > section > div:nth-of-type(3) > label:nth-of-type(3) > select",
+      "name": "All servicespayments-apisearch-indexerauth-gateway",
+      "attention_tier": "medium",
+      "bbox": {
+        "x": 1002.7,
+        "y": 267,
+        "width": 365.3,
+        "height": 45
+      }
+    },
+    {
+      "mark_id": 15,
+      "selector": "#main > section > ul > li:nth-of-type(1) > button",
+      "name": "INC-1048SEV-1TriggeredCheckout authorization timeouts on payments-apipayments-ap",
+      "attention_tier": "high",
+      "bbox": {
+        "x": 248,
+        "y": 330,
+        "width": 1120,
+        "height": 126
+      }
+    },
+    {
+      "mark_id": 16,
+      "selector": "#main > section > ul > li:nth-of-type(1) > button > h2",
+      "name": "Checkout authorization timeouts on payments-api",
+      "attention_tier": "low",
+      "bbox": {
+        "x": 267,
+        "y": 378,
+        "width": 1084,
+        "height": 23
+      }
+    },
+    {
+      "mark_id": 17,
+      "selector": "#main > section > ul > li:nth-of-type(2) > button",
+      "name": "INC-1047SEV-2AcknowledgedSearch indexer lag exceeding 25 minutessearch-indexerLO",
+      "attention_tier": "high",
+      "bbox": {
+        "x": 248,
+        "y": 468,
+        "width": 1120,
+        "height": 126
+      }
+    },
+    {
+      "mark_id": 18,
+      "selector": "#main > section > ul > li:nth-of-type(2) > button > h2",
+      "name": "Search indexer lag exceeding 25 minutes",
+      "attention_tier": "low",
+      "bbox": {
+        "x": 267,
+        "y": 516,
+        "width": 1084,
+        "height": 23
+      }
+    },
+    {
+      "mark_id": 19,
+      "selector": "#main > section > ul > li:nth-of-type(3) > button",
+      "name": "INC-1045SEV-2AcknowledgedAll-handsWebhook retry storm against merchant endpoints",
+      "attention_tier": "high",
+      "bbox": {
+        "x": 248,
+        "y": 606,
+        "width": 1120,
+        "height": 126
+      }
+    },
+    {
+      "mark_id": 20,
+      "selector": "#main > section > ul > li:nth-of-type(3) > button > h2",
+      "name": "Webhook retry storm against merchant endpoints",
+      "attention_tier": "low",
+      "bbox": {
+        "x": 267,
+        "y": 654,
+        "width": 1084,
+        "height": 23
+      }
+    },
+    {
+      "mark_id": 21,
+      "selector": "#main > section > ul > li:nth-of-type(4) > button",
+      "name": "INC-1046SEV-3MitigatedElevated 401s from auth-gateway after key rotationauth-gat",
+      "attention_tier": "high",
+      "bbox": {
+        "x": 248,
+        "y": 744,
+        "width": 1120,
+        "height": 126
+      }
+    },
+    {
+      "mark_id": 22,
+      "selector": "#main > section > ul > li:nth-of-type(4) > button > h2",
+      "name": "Elevated 401s from auth-gateway after key rotation",
+      "attention_tier": "low",
+      "bbox": {
+        "x": 267,
+        "y": 792,
+        "width": 1084,
+        "height": 23
+      }
+    },
+    {
+      "mark_id": 23,
+      "selector": "#main > section > ul > li:nth-of-type(5) > button",
+      "name": "INC-1044SEV-4TriggeredInternal search dashboard showing stale shard healthsearch",
+      "attention_tier": "high",
+      "bbox": {
+        "x": 248,
+        "y": 882,
+        "width": 1120,
+        "height": 126
+      }
+    }
+  ],
+  "timings": {
+    "launchMs": 196,
+    "loadMs": 342,
+    "extractMs": 62,
+    "layer1Ms": 27,
+    "layer2Ms": 1,
+    "annotateMs": 107,
+    "vlmMs": 0,
+    "interactiveMs": 0,
+    "judgmentMs": 17,
+    "totalMs": 2640
+  },
+  "artifacts": {
+    "outDir": "/tmp/abc_eval/eyeline_out/arm_a/desktop-dark",
+    "screenshotPath": "/tmp/abc_eval/eyeline_out/arm_a/desktop-dark/screenshot.png",
+    "somPath": "/tmp/abc_eval/eyeline_out/arm_a/desktop-dark/som.png",
+    "annotatedPath": "/tmp/abc_eval/eyeline_out/arm_a/desktop-dark/annotated.png",
+    "reportPath": "/tmp/abc_eval/eyeline_out/arm_a/desktop-dark/report.json"
+  }
+}

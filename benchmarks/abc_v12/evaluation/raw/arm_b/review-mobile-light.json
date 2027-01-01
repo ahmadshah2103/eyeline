@@ -1,0 +1,1352 @@
+{
+  "target": "http://127.0.0.1:4174/",
+  "viewport": {
+    "name": "mobile",
+    "width": 390,
+    "height": 844
+  },
+  "color_scheme": "light",
+  "reflow": false,
+  "rtl": false,
+  "reduced_motion": false,
+  "preset": "linear-minimal",
+  "deterministic_only": true,
+  "vlm_used": false,
+  "annotated_image_path": "/tmp/abc_eval/eyeline_out/arm_b/mobile-light/annotated.png",
+  "judgment_note": "95% of UX judgment is objective and deterministic once salience, lattice, type, friction, topology, Gestalt grouping, spatial balance, OKLCH harmony, micro-typography, clutter, interaction safety, brand craft, eye-grabbing ergonomics, coupled failure modes, uncanny-feel geometry, and brand-design physics are conditioned on archetype and navigation depth. The remaining 5% is isolated as product_decisions for leads, including unlocked Product/Brand Vector choices. Team constitution stays in eyeline.config.yaml; optional locks live in eyeline.config.json.",
+  "context_brief": {
+    "viewport": {
+      "name": "mobile",
+      "width": 390,
+      "height": 844
+    },
+    "archetype": "form_flow",
+    "layout": {
+      "structure": "header / main",
+      "regions": [
+        {
+          "id": "header-1",
+          "role": "header",
+          "priority": "chrome",
+          "bbox": {
+            "x": 0,
+            "y": 0,
+            "width": 390,
+            "height": 56
+          },
+          "selector": "#root > div > header",
+          "attention_share": 0.042,
+          "element_count": 12,
+          "label": "Header"
+        },
+        {
+          "id": "main-2",
+          "role": "main",
+          "priority": "primary",
+          "bbox": {
+            "x": 12,
+            "y": 56,
+            "width": 366,
+            "height": 926
+          },
+          "selector": "#main",
+          "attention_share": 0.958,
+          "element_count": 131,
+          "label": "Main"
+        }
+      ],
+      "primary_region": "main-2",
+      "secondary_regions": []
+    },
+    "attention_distribution": {
+      "high": [],
+      "medium_count": 12,
+      "low_count": 2,
+      "chrome_share": 0.042,
+      "content_share": 0.958
+    },
+    "persona": {
+      "id": "operator",
+      "role": "Product engineer shipping UI with a coding agent",
+      "expertise": "intermediate",
+      "state": "daily_triage",
+      "primary_goal": "Complete the primary workflow on this screen without hunting through chrome."
+    },
+    "workflow": {
+      "id": "primary",
+      "primary_cta": "Continue",
+      "max_competing_high_attention": 1,
+      "route": "/",
+      "persona_id": "operator"
+    },
+    "user_goal": "Product engineer shipping UI with a coding agent in daily_triage is trying to Complete the primary workflow on this screen without hunting through chrome. Primary action: Continue.",
+    "screen_intent": "Incidents: Main should help the user complete \"Continue\".",
+    "constitution": {
+      "preset": "linear-minimal",
+      "budgets": {
+        "max_distinct_saturated_hues": 2,
+        "max_header_actions": 6,
+        "min_contrast": 4.5,
+        "max_density": 0.82,
+        "min_touch_target": 24,
+        "max_high_attention_elements": 1,
+        "min_font_size": 12,
+        "max_color_entropy": 4.6,
+        "density_tier": "compact"
+      },
+      "principle_ids": [
+        "a11y.contrast.needs-visual-check",
+        "layout.occlusion",
+        "layout.mobile-spacing",
+        "a11y.contrast.aa",
+        "a11y.target-size",
+        "layout.horizontal-overflow",
+        "layout.text-clip",
+        "layout.overlap-interactive",
+        "color.saturated-hue-budget",
+        "color.entropy",
+        "chrome.header-overload",
+        "attention.single-high",
+        "attention.competing-cta",
+        "attention.weak-primary-cta",
+        "attention.noisy-chrome",
+        "type.min-size",
+        "density.budget",
+        "a11y.focus-visible",
+        "a11y.keyboard-access",
+        "a11y.focus-trap",
+        "a11y.form-label",
+        "a11y.form-error",
+        "a11y.button-state",
+        "a11y.modal-backdrop",
+        "a11y.modal-escape",
+        "a11y.modal-focus",
+        "a11y.modal-semantics",
+        "layout.clipped-control",
+        "layout.hidden-panel",
+        "scheme.no-dark-adapt",
+        "scheme.light-surface",
+        "scheme.dark-logo",
+        "scheme.contrast-regression",
+        "layout.reflow-overflow",
+        "layout.reflow-overlap",
+        "layout.reflow-clip",
+        "layout.reflow-cta",
+        "rtl.align-left",
+        "rtl.overflow-left",
+        "rtl.physical-spacing",
+        "rtl.unmirrored-icon",
+        "rtl.bidi-clip",
+        "rtl.bidi-mix",
+        "motion.reduced-animation",
+        "motion.autoplay-video",
+        "layout.cls",
+        "nav.scent-mismatch",
+        "nav.missing-return",
+        "nav.sibling-hierarchy",
+        "nav.weak-detail-header",
+        "nav.broken-transition",
+        "nav.lost-return",
+        "nav.focus-lost",
+        "judgment.salience.flat-hierarchy",
+        "judgment.lattice.off-grid",
+        "judgment.lattice.rail-fragmentation",
+        "judgment.type.inversion",
+        "judgment.type.sprawl",
+        "judgment.friction.hick",
+        "judgment.friction.fitts",
+        "judgment.friction.chrome-ratio",
+        "judgment.friction.form-fields",
+        "judgment.topology.dead-end",
+        "judgment.topology.diameter",
+        "judgment.topology.deep-primary",
+        "judgment.gestalt.separation",
+        "judgment.gestalt.detached-label",
+        "judgment.balance.lopsided",
+        "judgment.balance.dead-void",
+        "judgment.color.semantic-collision",
+        "judgment.color.accent-competition",
+        "judgment.type.measure",
+        "judgment.type.line-height",
+        "judgment.type.heading-bind",
+        "judgment.clutter.density",
+        "judgment.clutter.nesting",
+        "judgment.safety.destructive-adjacent",
+        "judgment.safety.focus-delta",
+        "judgment.brand.slop",
+        "judgment.grab.corner-anchor",
+        "judgment.grab.scan-rail",
+        "judgment.grab.saccade",
+        "judgment.grab.parafoveal",
+        "judgment.grab.figure-ground",
+        "judgment.grab.icon-align",
+        "judgment.grab.thumb-zone",
+        "judgment.grab.ellipsis",
+        "judgment.coupled.decision-paralysis",
+        "judgment.coupled.visual-soup",
+        "judgment.coupled.misclick-hazard",
+        "judgment.coupled.hierarchy-collapse",
+        "judgment.uncanny.false-bottom",
+        "judgment.uncanny.prison-bar",
+        "judgment.uncanny.spacing-inversion",
+        "judgment.uncanny.false-affordance",
+        "judgment.uncanny.invisible-affordance",
+        "judgment.uncanny.hover-jitter",
+        "judgment.uncanny.headline-orphan",
+        "judgment.uncanny.nested-scroll",
+        "judgment.physics.colorblind-channel",
+        "judgment.physics.chroma-popout",
+        "judgment.physics.elevation-monotonicity",
+        "judgment.physics.halation",
+        "judgment.product.drift",
+        "judgment.product.invariant-conflict"
+      ]
+    },
+    "metrics_snapshot": {
+      "distinct_saturated_hues": 0,
+      "header_action_count": 2,
+      "whitespace_ratio": 0.86,
+      "density": 0.312,
+      "horizontal_overflow_px": 0,
+      "color_entropy": 1.93
+    },
+    "judgment_note": "95% of UX judgment is objective and deterministic once salience, lattice, type, friction, topology, Gestalt grouping, spatial balance, OKLCH harmony, micro-typography, clutter, interaction safety, brand craft, eye-grabbing ergonomics, coupled failure modes, uncanny-feel geometry, and brand-design physics are conditioned on archetype and navigation depth. The remaining 5% is isolated as product_decisions for leads, including unlocked Product/Brand Vector choices. Team constitution stays in eyeline.config.yaml; optional locks live in eyeline.config.json."
+  },
+  "findings": [
+    {
+      "id": "d1",
+      "mark_id": 2,
+      "selector": "#root > div > header > a",
+      "bbox": {
+        "x": 16,
+        "y": 16.5,
+        "width": 68,
+        "height": 22
+      },
+      "principle_id": "a11y.target-size",
+      "severity": "major",
+      "persona_impact": "Product engineer shipping UI with a coding agent (intermediate, state: daily_triage) while trying to reach \"Continue\": undersized controls increase mis-taps and make the primary action harder to hit.",
+      "user_impact": "Product engineer shipping UI with a coding agent (intermediate, state: daily_triage) while trying to reach \"Continue\": undersized controls increase mis-taps and make the primary action harder to hit.",
+      "evidence": "Hit target 68×22px is below 24px compact mobile minimum.",
+      "concrete_fix": "Increase the hit box of #root > div > header > a to at least 24×24px.",
+      "resolution_options": [
+        {
+          "id": "target-min-box",
+          "summary": "Increase the hit box of #root > div > header > a to at least 24×24px.",
+          "selector": "#root > div > header > a",
+          "mark_id": 2,
+          "change": {
+            "kind": "css",
+            "suggestion": "min-width/min-height: 24px; padding to match the density tier."
+          },
+          "tradeoff": "Larger targets consume header/toolbar space and may wrap compact toolbars."
+        },
+        {
+          "id": "target-padding",
+          "summary": "Keep the icon size and expand padding around #root > div > header > a.",
+          "selector": "#root > div > header > a",
+          "mark_id": 2,
+          "change": {
+            "kind": "layout",
+            "suggestion": "Add invisible padding or a larger button chrome while leaving the glyph at 16px."
+          },
+          "tradeoff": "Visual density stays similar, but alignment with neighboring icons needs a recheck."
+        }
+      ],
+      "source": "deterministic"
+    },
+    {
+      "id": "d2",
+      "mark_id": 3,
+      "selector": "#root > div > header > a > span:nth-of-type(1)",
+      "bbox": {
+        "x": 16,
+        "y": 16.5,
+        "width": 22,
+        "height": 22
+      },
+      "principle_id": "type.min-size",
+      "severity": "minor",
+      "persona_impact": "Product engineer shipping UI with a coding agent (intermediate, state: daily_triage) while trying to reach \"Continue\": undersized type reduces readability, especially in dense triage work.",
+      "user_impact": "Product engineer shipping UI with a coding agent (intermediate, state: daily_triage) while trying to reach \"Continue\": undersized type reduces readability, especially in dense triage work.",
+      "evidence": "Font size 11px is below 12px mobile body-text minimum.",
+      "concrete_fix": "Raise text on #root > div > header > a > span:nth-of-type(1) to at least 12px.",
+      "resolution_options": [
+        {
+          "id": "type-raise",
+          "summary": "Raise text on #root > div > header > a > span:nth-of-type(1) to at least 12px.",
+          "selector": "#root > div > header > a > span:nth-of-type(1)",
+          "mark_id": 3,
+          "change": {
+            "kind": "css",
+            "suggestion": "font-size: 12px or the next type-scale step."
+          },
+          "tradeoff": "Larger type can wrap compact tables."
+        }
+      ],
+      "source": "deterministic"
+    },
+    {
+      "id": "d3",
+      "mark_id": 1,
+      "selector": "#root > div > header > div:nth-of-type(2) > button",
+      "bbox": {
+        "x": 334,
+        "y": 7.5,
+        "width": 40,
+        "height": 40
+      },
+      "principle_id": "a11y.target-size",
+      "severity": "major",
+      "persona_impact": "Product engineer shipping UI with a coding agent (intermediate, state: daily_triage) while trying to reach \"Continue\": undersized controls increase mis-taps and make the primary action harder to hit.",
+      "user_impact": "Product engineer shipping UI with a coding agent (intermediate, state: daily_triage) while trying to reach \"Continue\": undersized controls increase mis-taps and make the primary action harder to hit.",
+      "evidence": "Hit target 40×40px is below 44px mobile touch minimum.",
+      "concrete_fix": "Increase the hit box of #root > div > header > div:nth-of-type(2) > button to at least 24×24px.",
+      "resolution_options": [
+        {
+          "id": "target-min-box",
+          "summary": "Increase the hit box of #root > div > header > div:nth-of-type(2) > button to at least 24×24px.",
+          "selector": "#root > div > header > div:nth-of-type(2) > button",
+          "mark_id": 1,
+          "change": {
+            "kind": "css",
+            "suggestion": "min-width/min-height: 24px; padding to match the density tier."
+          },
+          "tradeoff": "Larger targets consume header/toolbar space and may wrap compact toolbars."
+        },
+        {
+          "id": "target-padding",
+          "summary": "Keep the icon size and expand padding around #root > div > header > div:nth-of-type(2) > button.",
+          "selector": "#root > div > header > div:nth-of-type(2) > button",
+          "mark_id": 1,
+          "change": {
+            "kind": "layout",
+            "suggestion": "Add invisible padding or a larger button chrome while leaving the glyph at 16px."
+          },
+          "tradeoff": "Visual density stays similar, but alignment with neighboring icons needs a recheck."
+        }
+      ],
+      "source": "deterministic"
+    },
+    {
+      "id": "d4",
+      "mark_id": 5,
+      "selector": "#main > div:nth-of-type(2) > div > input",
+      "bbox": {
+        "x": 12,
+        "y": 420,
+        "width": 366,
+        "height": 40
+      },
+      "principle_id": "a11y.target-size",
+      "severity": "major",
+      "persona_impact": "Product engineer shipping UI with a coding agent (intermediate, state: daily_triage) while trying to reach \"Continue\": undersized controls increase mis-taps and make the primary action harder to hit.",
+      "user_impact": "Product engineer shipping UI with a coding agent (intermediate, state: daily_triage) while trying to reach \"Continue\": undersized controls increase mis-taps and make the primary action harder to hit.",
+      "evidence": "Hit target 366×40px is below 44px mobile touch minimum.",
+      "concrete_fix": "Increase the hit box of #main > div:nth-of-type(2) > div > input to at least 24×24px.",
+      "resolution_options": [
+        {
+          "id": "target-min-box",
+          "summary": "Increase the hit box of #main > div:nth-of-type(2) > div > input to at least 24×24px.",
+          "selector": "#main > div:nth-of-type(2) > div > input",
+          "mark_id": 5,
+          "change": {
+            "kind": "css",
+            "suggestion": "min-width/min-height: 24px; padding to match the density tier."
+          },
+          "tradeoff": "Larger targets consume header/toolbar space and may wrap compact toolbars."
+        },
+        {
+          "id": "target-padding",
+          "summary": "Keep the icon size and expand padding around #main > div:nth-of-type(2) > div > input.",
+          "selector": "#main > div:nth-of-type(2) > div > input",
+          "mark_id": 5,
+          "change": {
+            "kind": "layout",
+            "suggestion": "Add invisible padding or a larger button chrome while leaving the glyph at 16px."
+          },
+          "tradeoff": "Visual density stays similar, but alignment with neighboring icons needs a recheck."
+        }
+      ],
+      "source": "deterministic"
+    },
+    {
+      "id": "d5",
+      "mark_id": 6,
+      "selector": "#main > div:nth-of-type(2) > select:nth-of-type(1)",
+      "bbox": {
+        "x": 12,
+        "y": 468,
+        "width": 160,
+        "height": 40
+      },
+      "principle_id": "a11y.target-size",
+      "severity": "major",
+      "persona_impact": "Product engineer shipping UI with a coding agent (intermediate, state: daily_triage) while trying to reach \"Continue\": undersized controls increase mis-taps and make the primary action harder to hit.",
+      "user_impact": "Product engineer shipping UI with a coding agent (intermediate, state: daily_triage) while trying to reach \"Continue\": undersized controls increase mis-taps and make the primary action harder to hit.",
+      "evidence": "Hit target 160×40px is below 44px mobile touch minimum.",
+      "concrete_fix": "Increase the hit box of #main > div:nth-of-type(2) > select:nth-of-type(1) to at least 24×24px.",
+      "resolution_options": [
+        {
+          "id": "target-min-box",
+          "summary": "Increase the hit box of #main > div:nth-of-type(2) > select:nth-of-type(1) to at least 24×24px.",
+          "selector": "#main > div:nth-of-type(2) > select:nth-of-type(1)",
+          "mark_id": 6,
+          "change": {
+            "kind": "css",
+            "suggestion": "min-width/min-height: 24px; padding to match the density tier."
+          },
+          "tradeoff": "Larger targets consume header/toolbar space and may wrap compact toolbars."
+        },
+        {
+          "id": "target-padding",
+          "summary": "Keep the icon size and expand padding around #main > div:nth-of-type(2) > select:nth-of-type(1).",
+          "selector": "#main > div:nth-of-type(2) > select:nth-of-type(1)",
+          "mark_id": 6,
+          "change": {
+            "kind": "layout",
+            "suggestion": "Add invisible padding or a larger button chrome while leaving the glyph at 16px."
+          },
+          "tradeoff": "Visual density stays similar, but alignment with neighboring icons needs a recheck."
+        }
+      ],
+      "source": "deterministic"
+    },
+    {
+      "id": "d6",
+      "mark_id": 7,
+      "selector": "#main > div:nth-of-type(2) > select:nth-of-type(2)",
+      "bbox": {
+        "x": 180,
+        "y": 468,
+        "width": 160,
+        "height": 40
+      },
+      "principle_id": "a11y.target-size",
+      "severity": "major",
+      "persona_impact": "Product engineer shipping UI with a coding agent (intermediate, state: daily_triage) while trying to reach \"Continue\": undersized controls increase mis-taps and make the primary action harder to hit.",
+      "user_impact": "Product engineer shipping UI with a coding agent (intermediate, state: daily_triage) while trying to reach \"Continue\": undersized controls increase mis-taps and make the primary action harder to hit.",
+      "evidence": "Hit target 160×40px is below 44px mobile touch minimum.",
+      "concrete_fix": "Increase the hit box of #main > div:nth-of-type(2) > select:nth-of-type(2) to at least 24×24px.",
+      "resolution_options": [
+        {
+          "id": "target-min-box",
+          "summary": "Increase the hit box of #main > div:nth-of-type(2) > select:nth-of-type(2) to at least 24×24px.",
+          "selector": "#main > div:nth-of-type(2) > select:nth-of-type(2)",
+          "mark_id": 7,
+          "change": {
+            "kind": "css",
+            "suggestion": "min-width/min-height: 24px; padding to match the density tier."
+          },
+          "tradeoff": "Larger targets consume header/toolbar space and may wrap compact toolbars."
+        },
+        {
+          "id": "target-padding",
+          "summary": "Keep the icon size and expand padding around #main > div:nth-of-type(2) > select:nth-of-type(2).",
+          "selector": "#main > div:nth-of-type(2) > select:nth-of-type(2)",
+          "mark_id": 7,
+          "change": {
+            "kind": "layout",
+            "suggestion": "Add invisible padding or a larger button chrome while leaving the glyph at 16px."
+          },
+          "tradeoff": "Visual density stays similar, but alignment with neighboring icons needs a recheck."
+        }
+      ],
+      "source": "deterministic"
+    },
+    {
+      "id": "d7",
+      "mark_id": 8,
+      "selector": "#main > div:nth-of-type(2) > select:nth-of-type(3)",
+      "bbox": {
+        "x": 12,
+        "y": 516,
+        "width": 160,
+        "height": 40
+      },
+      "principle_id": "a11y.target-size",
+      "severity": "major",
+      "persona_impact": "Product engineer shipping UI with a coding agent (intermediate, state: daily_triage) while trying to reach \"Continue\": undersized controls increase mis-taps and make the primary action harder to hit.",
+      "user_impact": "Product engineer shipping UI with a coding agent (intermediate, state: daily_triage) while trying to reach \"Continue\": undersized controls increase mis-taps and make the primary action harder to hit.",
+      "evidence": "Hit target 160×40px is below 44px mobile touch minimum.",
+      "concrete_fix": "Increase the hit box of #main > div:nth-of-type(2) > select:nth-of-type(3) to at least 24×24px.",
+      "resolution_options": [
+        {
+          "id": "target-min-box",
+          "summary": "Increase the hit box of #main > div:nth-of-type(2) > select:nth-of-type(3) to at least 24×24px.",
+          "selector": "#main > div:nth-of-type(2) > select:nth-of-type(3)",
+          "mark_id": 8,
+          "change": {
+            "kind": "css",
+            "suggestion": "min-width/min-height: 24px; padding to match the density tier."
+          },
+          "tradeoff": "Larger targets consume header/toolbar space and may wrap compact toolbars."
+        },
+        {
+          "id": "target-padding",
+          "summary": "Keep the icon size and expand padding around #main > div:nth-of-type(2) > select:nth-of-type(3).",
+          "selector": "#main > div:nth-of-type(2) > select:nth-of-type(3)",
+          "mark_id": 8,
+          "change": {
+            "kind": "layout",
+            "suggestion": "Add invisible padding or a larger button chrome while leaving the glyph at 16px."
+          },
+          "tradeoff": "Visual density stays similar, but alignment with neighboring icons needs a recheck."
+        }
+      ],
+      "source": "deterministic"
+    },
+    {
+      "id": "d8",
+      "mark_id": 9,
+      "selector": "#main > div:nth-of-type(2) > select:nth-of-type(4)",
+      "bbox": {
+        "x": 180,
+        "y": 516,
+        "width": 160,
+        "height": 40
+      },
+      "principle_id": "a11y.target-size",
+      "severity": "major",
+      "persona_impact": "Product engineer shipping UI with a coding agent (intermediate, state: daily_triage) while trying to reach \"Continue\": undersized controls increase mis-taps and make the primary action harder to hit.",
+      "user_impact": "Product engineer shipping UI with a coding agent (intermediate, state: daily_triage) while trying to reach \"Continue\": undersized controls increase mis-taps and make the primary action harder to hit.",
+      "evidence": "Hit target 160×40px is below 44px mobile touch minimum.",
+      "concrete_fix": "Increase the hit box of #main > div:nth-of-type(2) > select:nth-of-type(4) to at least 24×24px.",
+      "resolution_options": [
+        {
+          "id": "target-min-box",
+          "summary": "Increase the hit box of #main > div:nth-of-type(2) > select:nth-of-type(4) to at least 24×24px.",
+          "selector": "#main > div:nth-of-type(2) > select:nth-of-type(4)",
+          "mark_id": 9,
+          "change": {
+            "kind": "css",
+            "suggestion": "min-width/min-height: 24px; padding to match the density tier."
+          },
+          "tradeoff": "Larger targets consume header/toolbar space and may wrap compact toolbars."
+        },
+        {
+          "id": "target-padding",
+          "summary": "Keep the icon size and expand padding around #main > div:nth-of-type(2) > select:nth-of-type(4).",
+          "selector": "#main > div:nth-of-type(2) > select:nth-of-type(4)",
+          "mark_id": 9,
+          "change": {
+            "kind": "layout",
+            "suggestion": "Add invisible padding or a larger button chrome while leaving the glyph at 16px."
+          },
+          "tradeoff": "Visual density stays similar, but alignment with neighboring icons needs a recheck."
+        }
+      ],
+      "source": "deterministic"
+    },
+    {
+      "id": "d9",
+      "mark_id": 16,
+      "selector": "#main > section:nth-of-type(2) > div:nth-of-type(2) > a:nth-of-type(3)",
+      "bbox": {
+        "x": 13,
+        "y": 787,
+        "width": 364,
+        "height": 106
+      },
+      "principle_id": "layout.occlusion",
+      "severity": "major",
+      "persona_impact": "Product engineer shipping UI with a coding agent (intermediate, state: daily_triage) while trying to reach \"Continue\": a sticky header, cookie banner, or floating widget is covering a heading, input, or CTA.",
+      "user_impact": "Product engineer shipping UI with a coding agent (intermediate, state: daily_triage) while trying to reach \"Continue\": a sticky header, cookie banner, or floating widget is covering a heading, input, or CTA.",
+      "evidence": "\"INC-1836Search indexing lag above 12 minutes9h 06mSEV-3Mitigatedsearch-indexer\" is overlapped by #root > div > nav at the hit-test point.",
+      "concrete_fix": "Offset #main > section:nth-of-type(2) > div:nth-of-type(2) > a:nth-of-type(3) or dismiss/collapse the overlapping chrome.",
+      "resolution_options": [
+        {
+          "id": "occlusion-offset",
+          "summary": "Offset #main > section:nth-of-type(2) > div:nth-of-type(2) > a:nth-of-type(3) or dismiss/collapse the overlapping chrome.",
+          "selector": "#main > section:nth-of-type(2) > div:nth-of-type(2) > a:nth-of-type(3)",
+          "mark_id": 16,
+          "change": {
+            "kind": "layout",
+            "suggestion": "Add scroll padding / sticky offset, or make the banner non-overlapping."
+          },
+          "tradeoff": "Reserving space for the banner reduces above-the-fold content."
+        }
+      ],
+      "source": "deterministic"
+    },
+    {
+      "id": "s1",
+      "mark_id": null,
+      "selector": "a[INC-1836Search indexing lag above 12 minut]",
+      "bbox": {
+        "x": 13,
+        "y": 787,
+        "width": 364,
+        "height": 106
+      },
+      "principle_id": "layout.occlusion",
+      "severity": "major",
+      "persona_impact": "Product engineer shipping UI with a coding agent (intermediate, state: daily_triage) while trying to reach \"Continue\": a sticky header, cookie banner, or floating widget is covering a heading, input, or CTA.",
+      "user_impact": "Product engineer shipping UI with a coding agent (intermediate, state: daily_triage) while trying to reach \"Continue\": a sticky header, cookie banner, or floating widget is covering a heading, input, or CTA.",
+      "evidence": "\"INC-1836Search indexing lag above 12 minut\" is covered by \"On-call\" at the hit-test point.",
+      "concrete_fix": "Offset a[INC-1836Search indexing lag above 12 minut] or dismiss/collapse the overlapping chrome.",
+      "resolution_options": [
+        {
+          "id": "occlusion-offset",
+          "summary": "Offset a[INC-1836Search indexing lag above 12 minut] or dismiss/collapse the overlapping chrome.",
+          "selector": "a[INC-1836Search indexing lag above 12 minut]",
+          "mark_id": null,
+          "change": {
+            "kind": "layout",
+            "suggestion": "Add scroll padding / sticky offset, or make the banner non-overlapping."
+          },
+          "tradeoff": "Reserving space for the banner reduces above-the-fold content."
+        }
+      ],
+      "source": "deterministic"
+    },
+    {
+      "id": "j1",
+      "mark_id": null,
+      "selector": "main",
+      "bbox": null,
+      "principle_id": "judgment.lattice.rail-fragmentation",
+      "severity": "minor",
+      "persona_impact": "Product engineer shipping UI with a coding agent (intermediate, state: daily_triage) while trying to reach \"Continue\": too many left edges break the alignment rails the eye uses to scan sibling blocks.",
+      "user_impact": "Product engineer shipping UI with a coding agent (intermediate, state: daily_triage) while trying to reach \"Continue\": too many left edges break the alignment rails the eye uses to scan sibling blocks.",
+      "evidence": "10 distinct left-alignment rails vs 3 expected for form_flow (fragmentation 0.7).",
+      "concrete_fix": "Align sibling blocks to a shared left rail.",
+      "resolution_options": [
+        {
+          "id": "lattice-share-rails",
+          "summary": "Align sibling blocks to a shared left rail.",
+          "selector": "main",
+          "mark_id": null,
+          "change": {
+            "kind": "layout",
+            "suggestion": "Use one content inset for headings, fields, and cards in the same column."
+          },
+          "tradeoff": "A shared rail can make nested cards look less indented."
+        }
+      ],
+      "source": "deterministic"
+    },
+    {
+      "id": "j2",
+      "mark_id": null,
+      "selector": "body",
+      "bbox": null,
+      "principle_id": "judgment.clutter.density",
+      "severity": "minor",
+      "persona_impact": "Product engineer shipping UI with a coding agent (intermediate, state: daily_triage) while trying to reach \"Continue\": box edges multiply until the content sits inside visual noise.",
+      "user_impact": "Product engineer shipping UI with a coding agent (intermediate, state: daily_triage) while trying to reach \"Continue\": box edges multiply until the content sits inside visual noise.",
+      "evidence": "P90 box-edge clutter 6.9817 per 100×100 tile (threshold 4.4).",
+      "concrete_fix": "Restore the cited mathematical invariant on the measured selector.",
+      "resolution_options": [
+        {
+          "id": "v12-restore-invariant",
+          "summary": "Restore the cited mathematical invariant on the measured selector.",
+          "selector": "body",
+          "mark_id": null,
+          "change": {
+            "kind": "layout",
+            "suggestion": "Fix the fold peek, quiet the border, restore common-region spacing, add a click cue, lock hover metrics, rebalance chroma, or realign the locked Product/Brand Vector."
+          },
+          "tradeoff": "A local geometric fix can change density or brand expression; re-check the 95/5 split after the edit."
+        }
+      ],
+      "source": "deterministic"
+    },
+    {
+      "id": "j3",
+      "mark_id": null,
+      "selector": "article",
+      "bbox": null,
+      "principle_id": "judgment.grab.corner-anchor",
+      "severity": "minor",
+      "persona_impact": "Product engineer shipping UI with a coding agent (intermediate, state: daily_triage) while trying to reach \"Continue\": the eye has to hunt: text is unanchored, the scan path zig-zags, or a boundary dissolves.",
+      "user_impact": "Product engineer shipping UI with a coding agent (intermediate, state: daily_triage) while trying to reach \"Continue\": the eye has to hunt: text is unanchored, the scan path zig-zags, or a boundary dissolves.",
+      "evidence": "Corner-anchor ratio 0.2 across 5 cards (4 centered).",
+      "concrete_fix": "Restore the cited mathematical invariant on the measured selector.",
+      "resolution_options": [
+        {
+          "id": "v12-restore-invariant",
+          "summary": "Restore the cited mathematical invariant on the measured selector.",
+          "selector": "article",
+          "mark_id": null,
+          "change": {
+            "kind": "layout",
+            "suggestion": "Fix the fold peek, quiet the border, restore common-region spacing, add a click cue, lock hover metrics, rebalance chroma, or realign the locked Product/Brand Vector."
+          },
+          "tradeoff": "A local geometric fix can change density or brand expression; re-check the 95/5 split after the edit."
+        }
+      ],
+      "source": "deterministic"
+    },
+    {
+      "id": "j4",
+      "mark_id": 1,
+      "selector": "#root > div > header > div:nth-of-type(2) > button",
+      "bbox": {
+        "x": 334,
+        "y": 7.5,
+        "width": 40,
+        "height": 40
+      },
+      "principle_id": "judgment.grab.thumb-zone",
+      "severity": "minor",
+      "persona_impact": "Product engineer shipping UI with a coding agent (intermediate, state: daily_triage) while trying to reach \"Continue\": the eye has to hunt: text is unanchored, the scan path zig-zags, or a boundary dissolves.",
+      "user_impact": "Product engineer shipping UI with a coding agent (intermediate, state: daily_triage) while trying to reach \"Continue\": the eye has to hunt: text is unanchored, the scan path zig-zags, or a boundary dissolves.",
+      "evidence": "Primary CTA #root > div > header > div:nth-of-type(2) > button sits in the top-far thumb corner with no bottom action bar.",
+      "concrete_fix": "Restore the cited mathematical invariant on the measured selector.",
+      "resolution_options": [
+        {
+          "id": "v12-restore-invariant",
+          "summary": "Restore the cited mathematical invariant on the measured selector.",
+          "selector": "#root > div > header > div:nth-of-type(2) > button",
+          "mark_id": 1,
+          "change": {
+            "kind": "layout",
+            "suggestion": "Fix the fold peek, quiet the border, restore common-region spacing, add a click cue, lock hover metrics, rebalance chroma, or realign the locked Product/Brand Vector."
+          },
+          "tradeoff": "A local geometric fix can change density or brand expression; re-check the 95/5 split after the edit."
+        }
+      ],
+      "source": "deterministic"
+    },
+    {
+      "id": "j5",
+      "mark_id": null,
+      "selector": "body",
+      "bbox": null,
+      "principle_id": "judgment.coupled.visual-soup",
+      "severity": "minor",
+      "persona_impact": "Product engineer shipping UI with a coding agent (intermediate, state: daily_triage) while trying to reach \"Continue\": two weak signals amplify each other into a coupled failure the isolated metrics understate.",
+      "user_impact": "Product engineer shipping UI with a coding agent (intermediate, state: daily_triage) while trying to reach \"Continue\": two weak signals amplify each other into a coupled failure the isolated metrics understate.",
+      "evidence": "Box-edge clutter couples with weak Gestalt separation (score 7.9337).",
+      "concrete_fix": "Restore the cited mathematical invariant on the measured selector.",
+      "resolution_options": [
+        {
+          "id": "v12-restore-invariant",
+          "summary": "Restore the cited mathematical invariant on the measured selector.",
+          "selector": "body",
+          "mark_id": null,
+          "change": {
+            "kind": "layout",
+            "suggestion": "Fix the fold peek, quiet the border, restore common-region spacing, add a click cue, lock hover metrics, rebalance chroma, or realign the locked Product/Brand Vector."
+          },
+          "tradeoff": "A local geometric fix can change density or brand expression; re-check the 95/5 split after the edit."
+        }
+      ],
+      "source": "deterministic"
+    },
+    {
+      "id": "j6",
+      "mark_id": 11,
+      "selector": "#main > section:nth-of-type(2) > div:nth-of-type(2) > a:nth-of-type(1) > div:nth-of-type(1)",
+      "bbox": {
+        "x": 29,
+        "y": 589,
+        "width": 332,
+        "height": 40
+      },
+      "principle_id": "judgment.uncanny.invisible-affordance",
+      "severity": "minor",
+      "persona_impact": "Product engineer shipping UI with a coding agent (intermediate, state: daily_triage) while trying to reach \"Continue\": the screen feels slightly wrong: the fold lies, borders shout, spacing groups the wrong things, or a control does not look clickable.",
+      "user_impact": "Product engineer shipping UI with a coding agent (intermediate, state: daily_triage) while trying to reach \"Continue\": the screen feels slightly wrong: the fold lies, borders shout, spacing groups the wrong things, or a control does not look clickable.",
+      "evidence": "3 clickable card/row/text target(s) have no underline, chevron, border, or hover delta.",
+      "concrete_fix": "Restore the cited mathematical invariant on the measured selector.",
+      "resolution_options": [
+        {
+          "id": "v12-restore-invariant",
+          "summary": "Restore the cited mathematical invariant on the measured selector.",
+          "selector": "#main > section:nth-of-type(2) > div:nth-of-type(2) > a:nth-of-type(1) > div:nth-of-type(1)",
+          "mark_id": 11,
+          "change": {
+            "kind": "layout",
+            "suggestion": "Fix the fold peek, quiet the border, restore common-region spacing, add a click cue, lock hover metrics, rebalance chroma, or realign the locked Product/Brand Vector."
+          },
+          "tradeoff": "A local geometric fix can change density or brand expression; re-check the 95/5 split after the edit."
+        }
+      ],
+      "source": "deterministic"
+    }
+  ],
+  "objective_findings": [
+    {
+      "id": "d1",
+      "mark_id": 2,
+      "selector": "#root > div > header > a",
+      "principle_id": "a11y.target-size",
+      "severity": "major",
+      "evidence": "Hit target 68×22px is below 24px compact mobile minimum.",
+      "concrete_fix": "Increase the hit box of #root > div > header > a to at least 24×24px."
+    },
+    {
+      "id": "d2",
+      "mark_id": 3,
+      "selector": "#root > div > header > a > span:nth-of-type(1)",
+      "principle_id": "type.min-size",
+      "severity": "minor",
+      "evidence": "Font size 11px is below 12px mobile body-text minimum.",
+      "concrete_fix": "Raise text on #root > div > header > a > span:nth-of-type(1) to at least 12px."
+    },
+    {
+      "id": "d3",
+      "mark_id": 1,
+      "selector": "#root > div > header > div:nth-of-type(2) > button",
+      "principle_id": "a11y.target-size",
+      "severity": "major",
+      "evidence": "Hit target 40×40px is below 44px mobile touch minimum.",
+      "concrete_fix": "Increase the hit box of #root > div > header > div:nth-of-type(2) > button to at least 24×24px."
+    },
+    {
+      "id": "d4",
+      "mark_id": 5,
+      "selector": "#main > div:nth-of-type(2) > div > input",
+      "principle_id": "a11y.target-size",
+      "severity": "major",
+      "evidence": "Hit target 366×40px is below 44px mobile touch minimum.",
+      "concrete_fix": "Increase the hit box of #main > div:nth-of-type(2) > div > input to at least 24×24px."
+    },
+    {
+      "id": "d5",
+      "mark_id": 6,
+      "selector": "#main > div:nth-of-type(2) > select:nth-of-type(1)",
+      "principle_id": "a11y.target-size",
+      "severity": "major",
+      "evidence": "Hit target 160×40px is below 44px mobile touch minimum.",
+      "concrete_fix": "Increase the hit box of #main > div:nth-of-type(2) > select:nth-of-type(1) to at least 24×24px."
+    },
+    {
+      "id": "d6",
+      "mark_id": 7,
+      "selector": "#main > div:nth-of-type(2) > select:nth-of-type(2)",
+      "principle_id": "a11y.target-size",
+      "severity": "major",
+      "evidence": "Hit target 160×40px is below 44px mobile touch minimum.",
+      "concrete_fix": "Increase the hit box of #main > div:nth-of-type(2) > select:nth-of-type(2) to at least 24×24px."
+    },
+    {
+      "id": "d7",
+      "mark_id": 8,
+      "selector": "#main > div:nth-of-type(2) > select:nth-of-type(3)",
+      "principle_id": "a11y.target-size",
+      "severity": "major",
+      "evidence": "Hit target 160×40px is below 44px mobile touch minimum.",
+      "concrete_fix": "Increase the hit box of #main > div:nth-of-type(2) > select:nth-of-type(3) to at least 24×24px."
+    },
+    {
+      "id": "d8",
+      "mark_id": 9,
+      "selector": "#main > div:nth-of-type(2) > select:nth-of-type(4)",
+      "principle_id": "a11y.target-size",
+      "severity": "major",
+      "evidence": "Hit target 160×40px is below 44px mobile touch minimum.",
+      "concrete_fix": "Increase the hit box of #main > div:nth-of-type(2) > select:nth-of-type(4) to at least 24×24px."
+    },
+    {
+      "id": "d9",
+      "mark_id": 16,
+      "selector": "#main > section:nth-of-type(2) > div:nth-of-type(2) > a:nth-of-type(3)",
+      "principle_id": "layout.occlusion",
+      "severity": "major",
+      "evidence": "\"INC-1836Search indexing lag above 12 minutes9h 06mSEV-3Mitigatedsearch-indexer\" is overlapped by #root > div > nav at the hit-test point.",
+      "concrete_fix": "Offset #main > section:nth-of-type(2) > div:nth-of-type(2) > a:nth-of-type(3) or dismiss/collapse the overlapping chrome."
+    },
+    {
+      "id": "s1",
+      "mark_id": null,
+      "selector": "a[INC-1836Search indexing lag above 12 minut]",
+      "principle_id": "layout.occlusion",
+      "severity": "major",
+      "evidence": "\"INC-1836Search indexing lag above 12 minut\" is covered by \"On-call\" at the hit-test point.",
+      "concrete_fix": "Offset a[INC-1836Search indexing lag above 12 minut] or dismiss/collapse the overlapping chrome."
+    },
+    {
+      "id": "j1",
+      "mark_id": null,
+      "selector": "main",
+      "principle_id": "judgment.lattice.rail-fragmentation",
+      "severity": "minor",
+      "evidence": "10 distinct left-alignment rails vs 3 expected for form_flow (fragmentation 0.7).",
+      "concrete_fix": "Align sibling blocks to a shared left rail."
+    },
+    {
+      "id": "j2",
+      "mark_id": null,
+      "selector": "body",
+      "principle_id": "judgment.clutter.density",
+      "severity": "minor",
+      "evidence": "P90 box-edge clutter 6.9817 per 100×100 tile (threshold 4.4).",
+      "concrete_fix": "Restore the cited mathematical invariant on the measured selector."
+    },
+    {
+      "id": "j3",
+      "mark_id": null,
+      "selector": "article",
+      "principle_id": "judgment.grab.corner-anchor",
+      "severity": "minor",
+      "evidence": "Corner-anchor ratio 0.2 across 5 cards (4 centered).",
+      "concrete_fix": "Restore the cited mathematical invariant on the measured selector."
+    },
+    {
+      "id": "j4",
+      "mark_id": 1,
+      "selector": "#root > div > header > div:nth-of-type(2) > button",
+      "principle_id": "judgment.grab.thumb-zone",
+      "severity": "minor",
+      "evidence": "Primary CTA #root > div > header > div:nth-of-type(2) > button sits in the top-far thumb corner with no bottom action bar.",
+      "concrete_fix": "Restore the cited mathematical invariant on the measured selector."
+    },
+    {
+      "id": "j5",
+      "mark_id": null,
+      "selector": "body",
+      "principle_id": "judgment.coupled.visual-soup",
+      "severity": "minor",
+      "evidence": "Box-edge clutter couples with weak Gestalt separation (score 7.9337).",
+      "concrete_fix": "Restore the cited mathematical invariant on the measured selector."
+    },
+    {
+      "id": "j6",
+      "mark_id": 11,
+      "selector": "#main > section:nth-of-type(2) > div:nth-of-type(2) > a:nth-of-type(1) > div:nth-of-type(1)",
+      "principle_id": "judgment.uncanny.invisible-affordance",
+      "severity": "minor",
+      "evidence": "3 clickable card/row/text target(s) have no underline, chevron, border, or hover delta.",
+      "concrete_fix": "Restore the cited mathematical invariant on the measured selector."
+    }
+  ],
+  "product_decisions": [
+    {
+      "id": "pd-thumb-zone",
+      "kind": "thumb_zone",
+      "title": "Top-far primary CTA vs reachable thumb action",
+      "metric": {
+        "name": "thumb_zone_risk",
+        "value": 1,
+        "unit": "flag"
+      },
+      "evidence": "On a 390px viewport the primary CTA sits in the top-far corner and no sticky bottom action is present.",
+      "options": [
+        {
+          "id": "thumb-bottom-bar",
+          "label": "Move the primary CTA into a sticky bottom action bar.",
+          "tradeoff": "Thumb reach improves and the top chrome can stay quieter."
+        },
+        {
+          "id": "thumb-keep-header",
+          "label": "Keep the header CTA for brand or desktop-parity reasons.",
+          "tradeoff": "Desktop parity stays intact and one-handed mobile reach gets worse."
+        }
+      ],
+      "stakeholder": "product_lead"
+    },
+    {
+      "id": "pd-audience",
+      "kind": "audience",
+      "title": "Audience expertise vs interface density of explanation",
+      "metric": {
+        "name": "median_type_px",
+        "value": 0.312,
+        "unit": "density"
+      },
+      "evidence": "Measured audience leans mixed. Density 0.312. Lock it once the team agrees who this screen is for.",
+      "options": [
+        {
+          "id": "audience-novice",
+          "label": "Design for novice operators with calmer type and more labels.",
+          "tradeoff": "First-run clarity rises and expert throughput falls."
+        },
+        {
+          "id": "audience-expert",
+          "label": "Design for expert daily operators with compact chrome.",
+          "tradeoff": "Throughput rises and first-run scanning gets harder."
+        }
+      ],
+      "stakeholder": "product_lead",
+      "lock_snippet": "{\"audience\": \"mixed\", \"locked\": [\"audience\"]}",
+      "locked": false
+    },
+    {
+      "id": "pd-density",
+      "kind": "density",
+      "title": "Compact vs spacious density",
+      "metric": {
+        "name": "density",
+        "value": 0.312,
+        "unit": "ratio"
+      },
+      "evidence": "Measured density tier comfortable at 0.312.",
+      "options": [
+        {
+          "id": "density-compact",
+          "label": "Lock compact density for power-user triage.",
+          "tradeoff": "More rows fit; scanning cost rises."
+        },
+        {
+          "id": "density-spacious",
+          "label": "Lock spacious density for calm reading.",
+          "tradeoff": "Scanning eases; more scrolling appears."
+        }
+      ],
+      "stakeholder": "product_lead",
+      "lock_snippet": "{\"density\": \"comfortable\", \"locked\": [\"density\"]}",
+      "locked": false
+    },
+    {
+      "id": "pd-radius-family",
+      "kind": "radius_family",
+      "title": "Radius family: sharp, soft, round, or pill",
+      "metric": {
+        "name": "median_radius",
+        "value": 6,
+        "unit": "px"
+      },
+      "evidence": "Measured radius family sharp at median 6px.",
+      "options": [
+        {
+          "id": "radius-sharp",
+          "label": "Lock a sharp 4–6px Geist-style family.",
+          "tradeoff": "Developer-tool precision rises; consumer softness falls."
+        },
+        {
+          "id": "radius-round",
+          "label": "Lock a rounder consumer family.",
+          "tradeoff": "Approachability rises; dense tables feel looser."
+        }
+      ],
+      "stakeholder": "product_lead",
+      "lock_snippet": "{\"radiusFamily\": \"sharp\", \"locked\": [\"radiusFamily\"]}",
+      "locked": false
+    },
+    {
+      "id": "pd-brand-hue",
+      "kind": "brand_hue",
+      "title": "Brand hue vs semantic status channels",
+      "metric": {
+        "name": "brand_hue",
+        "value": 89.8756,
+        "unit": "deg"
+      },
+      "evidence": "Measured primary brand hue 89.8756°. Keep it off success-green and danger-red channels, and keep white-text contrast ≥ 4.5:1.",
+      "options": [
+        {
+          "id": "hue-keep",
+          "label": "Lock the measured brand hue as the single interactive voice.",
+          "tradeoff": "Brand recognition stays high; semantic colors must stay distinct."
+        },
+        {
+          "id": "hue-shift",
+          "label": "Shift the brand hue away from status channels.",
+          "tradeoff": "Status meaning stays clear; the brand mark may change."
+        }
+      ],
+      "stakeholder": "product_lead",
+      "lock_snippet": "{\"brandHue\": 89.8756, \"locked\": [\"brandHue\"]}",
+      "locked": false
+    },
+    {
+      "id": "pd-primary-cta-goal",
+      "kind": "primary_cta_goal",
+      "title": "Which action owns the primary CTA goal?",
+      "metric": {
+        "name": "dominance_margin",
+        "value": 1,
+        "unit": "p1/p2"
+      },
+      "evidence": "Measured primary CTA goal \"Switch to dark mode\".",
+      "options": [
+        {
+          "id": "cta-lock-measured",
+          "label": "Lock \"Switch to dark mode\" as the primary CTA goal.",
+          "tradeoff": "Salience stays stable across PRs; alternate goals must stay quieter."
+        },
+        {
+          "id": "cta-relock",
+          "label": "Choose a different primary goal and restyle salience to match.",
+          "tradeoff": "The business goal can change; every competing control must be demoted."
+        }
+      ],
+      "stakeholder": "product_lead",
+      "lock_snippet": "{\"primaryCtaGoal\": \"Switch to dark mode\", \"locked\": [\"primaryCtaGoal\"]}",
+      "locked": false
+    }
+  ],
+  "judgment": {
+    "thesis": "95% of UX judgment is objective and deterministic once salience, lattice, type, friction, topology, Gestalt grouping, spatial balance, OKLCH harmony, micro-typography, clutter, interaction safety, brand-craft fingerprints, corner-anchor scanability, coupled interactions, uncanny-feel geometry, and brand-design physics are conditioned on screen archetype and navigation depth. The remaining 5% is isolated as product_decisions for leads, including unlocked Product/Brand Vector choices.",
+    "archetype": "form_flow",
+    "nav_depth": 0,
+    "salience": {
+      "entropy_norm": 0.9774,
+      "dominance_margin": 1,
+      "competing_tie": false,
+      "tied_actions": []
+    },
+    "lattice": {
+      "grid_px": 4,
+      "residual_l1": 0.5606,
+      "residual_norm": 0.2803,
+      "rail_count": 10,
+      "fragmentation": 0.7
+    },
+    "typography": {
+      "inversions": 0,
+      "style_entropy_norm": 1,
+      "inversion_pairs": []
+    },
+    "friction": {
+      "max_hick_bits": 3,
+      "fitts_index": 3.3505,
+      "chrome_to_content": 0.0284,
+      "form_field_count": 5
+    },
+    "topology": {
+      "graphPresent": false,
+      "nodeCount": 0,
+      "edgeCount": 0,
+      "sinkCount": 0,
+      "deadEndCount": 0,
+      "diameter": 0,
+      "primaryActionDepth": null,
+      "currentDepth": 0
+    },
+    "judgment_ms": 16
+  },
+  "metrics": {
+    "url": "http://127.0.0.1:4174/#/incidents",
+    "title": "Relay — Incident & On-Call Console",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "documentSize": {
+      "width": 390,
+      "height": 1046
+    },
+    "horizontalOverflowPx": 0,
+    "whitespaceRatio": 0.86,
+    "density": 0.312,
+    "visibleNodeCount": 57,
+    "interactiveCount": 13,
+    "headerActionCount": 2,
+    "distinctSaturatedHues": 0,
+    "saturatedHueBuckets": [],
+    "colorEntropy": 1.93,
+    "uniqueColorCount": 269,
+    "axeViolationCount": 0,
+    "extractMs": 57,
+    "domNodeCount": 98,
+    "shadowRootCount": 0
+  },
+  "archetype": "form_flow",
+  "marks": [
+    {
+      "mark_id": 1,
+      "selector": "#root > div > header > div:nth-of-type(2) > button",
+      "name": "Switch to dark mode",
+      "attention_tier": "low",
+      "bbox": {
+        "x": 334,
+        "y": 7.5,
+        "width": 40,
+        "height": 40
+      }
+    },
+    {
+      "mark_id": 2,
+      "selector": "#root > div > header > a",
+      "name": "RRelay · Incident console",
+      "attention_tier": "low",
+      "bbox": {
+        "x": 16,
+        "y": 16.5,
+        "width": 68,
+        "height": 22
+      }
+    },
+    {
+      "mark_id": 3,
+      "selector": "#root > div > header > a > span:nth-of-type(1)",
+      "name": "R",
+      "attention_tier": "low",
+      "bbox": {
+        "x": 16,
+        "y": 16.5,
+        "width": 22,
+        "height": 22
+      }
+    },
+    {
+      "mark_id": 4,
+      "selector": "#main > div:nth-of-type(1) > div > h1",
+      "name": "Incidents",
+      "attention_tier": "medium",
+      "bbox": {
+        "x": 12,
+        "y": 100,
+        "width": 366,
+        "height": 32
+      }
+    },
+    {
+      "mark_id": 5,
+      "selector": "#main > div:nth-of-type(2) > div > input",
+      "name": "Search incidents",
+      "attention_tier": "medium",
+      "bbox": {
+        "x": 12,
+        "y": 420,
+        "width": 366,
+        "height": 40
+      }
+    },
+    {
+      "mark_id": 6,
+      "selector": "#main > div:nth-of-type(2) > select:nth-of-type(1)",
+      "name": "Incident scope",
+      "attention_tier": "medium",
+      "bbox": {
+        "x": 12,
+        "y": 468,
+        "width": 160,
+        "height": 40
+      }
+    },
+    {
+      "mark_id": 7,
+      "selector": "#main > div:nth-of-type(2) > select:nth-of-type(2)",
+      "name": "Filter by status",
+      "attention_tier": "medium",
+      "bbox": {
+        "x": 180,
+        "y": 468,
+        "width": 160,
+        "height": 40
+      }
+    },
+    {
+      "mark_id": 8,
+      "selector": "#main > div:nth-of-type(2) > select:nth-of-type(3)",
+      "name": "Filter by severity",
+      "attention_tier": "medium",
+      "bbox": {
+        "x": 12,
+        "y": 516,
+        "width": 160,
+        "height": 40
+      }
+    },
+    {
+      "mark_id": 9,
+      "selector": "#main > div:nth-of-type(2) > select:nth-of-type(4)",
+      "name": "Filter by service",
+      "attention_tier": "medium",
+      "bbox": {
+        "x": 180,
+        "y": 516,
+        "width": 160,
+        "height": 40
+      }
+    },
+    {
+      "mark_id": 10,
+      "selector": "#main > section:nth-of-type(2) > div:nth-of-type(2) > a:nth-of-type(1)",
+      "name": "INC-1842Checkout timeouts on card capture1h 24mSEV-1Triggeredpayments-api",
+      "attention_tier": "medium",
+      "bbox": {
+        "x": 13,
+        "y": 573,
+        "width": 364,
+        "height": 107
+      }
+    },
+    {
+      "mark_id": 11,
+      "selector": "#main > section:nth-of-type(2) > div:nth-of-type(2) > a:nth-of-type(1) > div:nth-of-type(1)",
+      "name": "INC-1842Checkout timeouts on card capture1h 24m",
+      "attention_tier": "low",
+      "bbox": {
+        "x": 29,
+        "y": 589,
+        "width": 332,
+        "height": 40
+      }
+    },
+    {
+      "mark_id": 12,
+      "selector": "#main > section:nth-of-type(2) > div:nth-of-type(2) > a:nth-of-type(2)",
+      "name": "INC-1839Refresh token failures after key rotation5h 12mSEV-2Acknowledgedauth-gat",
+      "attention_tier": "medium",
+      "bbox": {
+        "x": 13,
+        "y": 680,
+        "width": 364,
+        "height": 107
+      }
+    },
+    {
+      "mark_id": 13,
+      "selector": "#root > div > nav > a:nth-of-type(1)",
+      "name": "Incidents",
+      "attention_tier": "medium",
+      "bbox": {
+        "x": 0,
+        "y": 781,
+        "width": 130,
+        "height": 63
+      }
+    },
+    {
+      "mark_id": 14,
+      "selector": "#root > div > nav > a:nth-of-type(2)",
+      "name": "On-call",
+      "attention_tier": "medium",
+      "bbox": {
+        "x": 130,
+        "y": 781,
+        "width": 130,
+        "height": 63
+      }
+    },
+    {
+      "mark_id": 15,
+      "selector": "#root > div > nav > a:nth-of-type(3)",
+      "name": "New",
+      "attention_tier": "medium",
+      "bbox": {
+        "x": 260,
+        "y": 781,
+        "width": 130,
+        "height": 63
+      }
+    },
+    {
+      "mark_id": 16,
+      "selector": "#main > section:nth-of-type(2) > div:nth-of-type(2) > a:nth-of-type(3)",
+      "name": "INC-1836Search indexing lag above 12 minutes9h 06mSEV-3Mitigatedsearch-indexer",
+      "attention_tier": "medium",
+      "bbox": {
+        "x": 13,
+        "y": 787,
+        "width": 364,
+        "height": 106
+      }
+    }
+  ],
+  "timings": {
+    "launchMs": 201,
+    "loadMs": 433,
+    "extractMs": 57,
+    "layer1Ms": 18,
+    "layer2Ms": 1,
+    "annotateMs": 56,
+    "vlmMs": 0,
+    "interactiveMs": 0,
+    "judgmentMs": 16,
+    "totalMs": 2439
+  },
+  "artifacts": {
+    "outDir": "/tmp/abc_eval/eyeline_out/arm_b/mobile-light",
+    "screenshotPath": "/tmp/abc_eval/eyeline_out/arm_b/mobile-light/screenshot.png",
+    "somPath": "/tmp/abc_eval/eyeline_out/arm_b/mobile-light/som.png",
+    "annotatedPath": "/tmp/abc_eval/eyeline_out/arm_b/mobile-light/annotated.png",
+    "reportPath": "/tmp/abc_eval/eyeline_out/arm_b/mobile-light/report.json"
+  }
+}
