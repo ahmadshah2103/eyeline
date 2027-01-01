@@ -15,7 +15,7 @@ describe("v10 mathematical judgment fixtures", () => {
       .map((finding) => finding.principle_id)
       .filter((id) => id.startsWith("judgment."));
     expect(judgmentIds, judgmentIds.join(", ")).toEqual([]);
-    expect(result.product_decisions).toHaveLength(0);
+    expect(result.product_decisions.every((decision) => decision.options.length >= 2)).toBe(true);
     expect(result.judgment.typography.inversions).toBe(0);
     expect(result.timings.extractMs).toBeLessThan(250);
     expect(result.timings.judgmentMs).toBeLessThan(250);
@@ -144,6 +144,85 @@ describe("v11 high-dimensional judgment fixtures", () => {
       deterministicOnly: true,
     });
     expect(result.judgment.gestalt.detachedLabels).toBeGreaterThanOrEqual(1);
+  });
+
+  it("keeps the craft checkout free of v12 judgment noise", async () => {
+    const result = await reviewTarget({
+      target: path.join(root, "judgment-craft/index.html"),
+      outDir: path.resolve(".eyeline/test-judgment-v12-craft"),
+      deterministicOnly: true,
+    });
+    const judgmentIds = result.objective_findings.map((finding) => finding.principle_id).filter((id) => id.startsWith("judgment."));
+    expect(judgmentIds, judgmentIds.join(", ")).toEqual([]);
+    expect(result.timings.extractMs).toBeLessThan(250);
+  });
+
+  it("flags v12 uncanny-feel defects on the degraded fixture", async () => {
+    const result = await reviewTarget({
+      target: path.join(root, "judgment-v12-degraded/index.html"),
+      outDir: path.resolve(".eyeline/test-judgment-v12-degraded"),
+      deterministicOnly: true,
+    });
+    const ids = new Set(result.objective_findings.map((finding) => finding.principle_id));
+    expect(
+      result.judgment.uncannyFeel.falseBottom ||
+        result.judgment.uncannyFeel.prisonBarCount > 0 ||
+        result.judgment.uncannyFeel.spacingInversionCount > 0 ||
+        result.judgment.uncannyFeel.falseAffordanceCount > 0 ||
+        result.judgment.uncannyFeel.hoverJitterCount > 0 ||
+        result.judgment.uncannyFeel.headlineOrphanCount > 0 ||
+        result.judgment.uncannyFeel.nestedScrollTrapCount > 0,
+    ).toBe(true);
+    expect([...ids].some((id) => id.startsWith("judgment.uncanny.") || id.startsWith("judgment.physics."))).toBe(true);
+  });
+
+  it("fires every v12 uncanny check on the degraded fixture", async () => {
+    const result = await reviewTarget({
+      target: path.join(root, "judgment-v12-degraded/index.html"),
+      outDir: path.resolve(".eyeline/test-judgment-v12-all-uncanny"),
+      deterministicOnly: true,
+    });
+    const ids = new Set(result.objective_findings.map((finding) => finding.principle_id));
+    for (const id of [
+      "judgment.uncanny.false-bottom",
+      "judgment.uncanny.prison-bar",
+      "judgment.uncanny.spacing-inversion",
+      "judgment.uncanny.false-affordance",
+      "judgment.uncanny.invisible-affordance",
+      "judgment.uncanny.hover-jitter",
+      "judgment.uncanny.headline-orphan",
+      "judgment.uncanny.nested-scroll",
+    ]) {
+      expect(ids.has(id), id).toBe(true);
+    }
+  });
+
+  it("fires dark-mode physics checks on the dark fixture", async () => {
+    const result = await reviewTarget({
+      target: path.join(root, "judgment-v12-dark/index.html"),
+      outDir: path.resolve(".eyeline/test-judgment-v12-dark-all"),
+      deterministicOnly: true,
+      colorScheme: "dark",
+    });
+    const ids = new Set(result.objective_findings.map((finding) => finding.principle_id));
+    expect(ids.has("judgment.physics.elevation-monotonicity")).toBe(true);
+    expect(ids.has("judgment.physics.halation")).toBe(true);
+    expect(ids.has("judgment.physics.chroma-popout")).toBe(true);
+  });
+
+  it("flags dark-mode elevation or halation on the dark physics fixture", async () => {
+    const result = await reviewTarget({
+      target: path.join(root, "judgment-v12-dark/index.html"),
+      outDir: path.resolve(".eyeline/test-judgment-v12-dark"),
+      deterministicOnly: true,
+      colorScheme: "dark",
+    });
+    expect(
+      result.judgment.brandPhysics.elevationViolations > 0 ||
+        result.judgment.brandPhysics.halation ||
+        result.judgment.brandPhysics.whiteTextFails ||
+        result.judgment.brandPhysics.dualPolarityFails,
+    ).toBe(true);
   });
 
   it("flags a missing focus-visible delta", async () => {

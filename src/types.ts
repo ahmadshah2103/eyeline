@@ -25,7 +25,12 @@ export type ProductDecisionKind =
   | "ia_depth"
   | "brand_palette"
   | "density_power_user"
-  | "thumb_zone";
+  | "thumb_zone"
+  | "audience"
+  | "density"
+  | "radius_family"
+  | "brand_hue"
+  | "primary_cta_goal";
 
 export interface ProductDecisionOption {
   id: string;
@@ -45,6 +50,22 @@ export interface ProductDecision {
   evidence: string;
   options: ProductDecisionOption[];
   stakeholder: "product_lead";
+  lock_snippet?: string;
+  locked?: boolean;
+}
+
+export type ProductLockKey = "audience" | "density" | "radiusFamily" | "brandHue" | "primaryCtaGoal";
+export type AudienceKind = "novice" | "mixed" | "expert";
+export type RadiusFamily = "sharp" | "soft" | "round" | "pill";
+
+export interface ProductProfile {
+  audience: AudienceKind;
+  density: DensityTier;
+  radiusFamily: RadiusFamily;
+  brandHue: number;
+  primaryCtaGoal: string;
+  locked: ProductLockKey[];
+  inferred: boolean;
 }
 
 export interface BBox {
@@ -183,6 +204,22 @@ export interface ExtractedNode {
   clientWidth: number;
   scrollWidth: number;
   iconBox: BBox | null;
+  cursor: string;
+  textDecorationLine: string;
+  paddingBottom: number;
+  clientHeight: number;
+  scrollHeight: number;
+  wordCount: number;
+  lineCount: number;
+  lastLineWidth: number;
+  prevLineWidth: number;
+  lastLineWords: number;
+  clickable: boolean;
+  hasChevron: boolean;
+  hoverFontWeight: number | null;
+  hoverBorderWidth: number | null;
+  hoverWidthDelta: number;
+  hoverVisualDelta: boolean;
 }
 
 export interface FocusVisibleSnapshot {
@@ -455,7 +492,7 @@ export interface ReviewOptions {
 }
 
 export const JUDGMENT_NOTE =
-  "95% of UX judgment is objective and deterministic once salience, lattice, type, friction, topology, Gestalt grouping, spatial balance, OKLCH harmony, micro-typography, clutter, interaction safety, brand craft, eye-grabbing ergonomics, and coupled failure modes are conditioned on archetype and navigation depth. The remaining 5% is isolated as product_decisions for leads. Team constitution stays in eyeline.config.yaml.";
+  "95% of UX judgment is objective and deterministic once salience, lattice, type, friction, topology, Gestalt grouping, spatial balance, OKLCH harmony, micro-typography, clutter, interaction safety, brand craft, eye-grabbing ergonomics, coupled failure modes, uncanny-feel geometry, and brand-design physics are conditioned on archetype and navigation depth. The remaining 5% is isolated as product_decisions for leads, including unlocked Product/Brand Vector choices. Team constitution stays in eyeline.config.yaml; optional locks live in eyeline.config.json.";
 
 export function toVisualSeverity(severity: Severity): VisualSeverity {
   if (severity === "critical") return "critical";

@@ -1,6 +1,6 @@
 {
   "name": "eyeline",
-  "version": "11.0.0",
+  "version": "12.0.0",
   "description": "Sightline & UX Sense Engine for coding agents. Deterministic 95/5 mathematical UX judgment at 0 tokens, optional calibrated VLM critique, MCP, CLI, and GitHub Action.",
   "type": "module",
   "license": "MIT",

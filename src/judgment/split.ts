@@ -16,8 +16,12 @@ import type {
   SalienceInvariant,
   TopologyInvariant,
   TypographyInvariant,
+  UncannyFeelInvariant,
+  BrandPhysicsInvariant,
+  ProductProfileInvariant,
   VisualGrabbingInvariant,
 } from "./types.js";
+import { lockSnippet } from "./productProfile.js";
 
 export function splitJudgment(input: {
   snapshot: PageSnapshot;
@@ -43,6 +47,9 @@ export function splitJudgment(input: {
   brandCraft: BrandCraftInvariant;
   visualGrabbing: VisualGrabbingInvariant;
   coupled: CoupledInvariant;
+  uncannyFeel: UncannyFeelInvariant;
+  brandPhysics: BrandPhysicsInvariant;
+  productProfile: ProductProfileInvariant;
   existingFindings: Finding[];
 }): { objective_findings: Finding[]; product_decisions: ProductDecision[]; judgmentFindings: Finding[] } {
   const judgmentFindings: Finding[] = [];
@@ -588,6 +595,194 @@ export function splitJudgment(input: {
         },
       ],
       stakeholder: "product_lead",
+    });
+  }
+
+  if (input.uncannyFeel.falseBottom) {
+    push(
+      "judgment.uncanny.false-bottom",
+      "minor",
+      `A major section boundary lands at ${input.uncannyFeel.falseBottomBoundary}px, within 16px of viewport height ${input.snapshot.viewport.height}, while the page is ${input.snapshot.documentSize.height}px tall and ${input.uncannyFeel.peekCount} elements peek across the fold.`,
+      "body",
+    );
+  }
+  if (input.uncannyFeel.prisonBarCount > 0) {
+    push(
+      "judgment.uncanny.prison-bar",
+      "minor",
+      `${input.uncannyFeel.prisonBarCount} container(s) draw borders louder than metadata text (contrast delta ${input.uncannyFeel.prisonBarDelta}).`,
+      input.uncannyFeel.prisonBarSelector,
+    );
+  }
+  if (input.uncannyFeel.spacingInversionCount > 0) {
+    push(
+      "judgment.uncanny.spacing-inversion",
+      "minor",
+      `Inner card padding ${input.uncannyFeel.innerPad}px exceeds sibling gap ${input.uncannyFeel.outerGap}px by more than 1.25×, inverting Law of Common Region.`,
+      input.uncannyFeel.spacingSelector,
+    );
+  }
+  if (input.uncannyFeel.falseAffordanceCount > 0) {
+    push(
+      "judgment.uncanny.false-affordance",
+      "minor",
+      `${input.uncannyFeel.falseAffordanceCount} static pill/badge share fill, border, and radius with a real button.`,
+      input.uncannyFeel.falseAffordanceSelector,
+    );
+  }
+  if (input.uncannyFeel.invisibleAffordanceCount > 0) {
+    push(
+      "judgment.uncanny.invisible-affordance",
+      "minor",
+      `${input.uncannyFeel.invisibleAffordanceCount} clickable card/row/text target(s) have no underline, chevron, border, or hover delta.`,
+      input.uncannyFeel.invisibleAffordanceSelector,
+    );
+  }
+  if (input.uncannyFeel.hoverJitterCount > 0) {
+    push(
+      "judgment.uncanny.hover-jitter",
+      "minor",
+      `${input.uncannyFeel.hoverJitterCount} control(s) change font-weight or border width on hover and shift bounding-box width by ${input.uncannyFeel.hoverWidthDelta}px.`,
+      input.uncannyFeel.hoverJitterSelector,
+    );
+  }
+  if (input.uncannyFeel.headlineOrphanCount > 0) {
+    push(
+      "judgment.uncanny.headline-orphan",
+      "minor",
+      `${input.uncannyFeel.headlineOrphanCount} headline/title wrap(s) leave a last-line orphan at or below 20% of the previous line width.`,
+      input.uncannyFeel.headlineOrphanSelector,
+    );
+  }
+  if (input.uncannyFeel.nestedScrollTrapCount > 0) {
+    push(
+      "judgment.uncanny.nested-scroll",
+      "minor",
+      `${input.uncannyFeel.nestedScrollTrapCount} inner scroll container(s) sit inside a scrollable page with no visible scroll cue or boundary.`,
+      input.uncannyFeel.nestedScrollSelector,
+    );
+  }
+
+  if (input.brandPhysics.channelCollision || input.brandPhysics.whiteTextFails || input.brandPhysics.dualPolarityFails) {
+    push(
+      "judgment.physics.colorblind-channel",
+      input.brandPhysics.channelCollision || input.brandPhysics.whiteTextFails ? "major" : "minor",
+      `Primary hue ${input.brandPhysics.primaryHue ?? "n/a"} (deuteranope ${input.brandPhysics.simulatedPrimaryHue ?? "n/a"}) collides with semantic channels or fails white-text/dual-polarity luminance (white contrast ${input.brandPhysics.whiteTextContrast ?? "n/a"}).`,
+      input.brandPhysics.primarySelector,
+    );
+  }
+  if (input.brandPhysics.popOutFails) {
+    push(
+      "judgment.physics.chroma-popout",
+      "minor",
+      `Chromatic pop-out ratio ${input.brandPhysics.popOutRatio} (C_primary ${input.brandPhysics.primaryChroma} / C_secondary ${input.brandPhysics.secondaryChroma}) is too low for pre-attentive primary salience.`,
+      input.brandPhysics.primarySelector,
+    );
+  }
+  if (input.brandPhysics.darkTheme && input.brandPhysics.elevationViolations > 0) {
+    push(
+      "judgment.physics.elevation-monotonicity",
+      "minor",
+      `${input.brandPhysics.elevationViolations}/${input.brandPhysics.elevationSamples} elevated dark-theme layers are darker than their parent (background L ${input.brandPhysics.backgroundL}).`,
+      input.brandPhysics.elevationSelector,
+    );
+  }
+  if (input.brandPhysics.halation) {
+    push(
+      "judgment.physics.halation",
+      "minor",
+      `Long-form prose (${input.brandPhysics.halationWords} words) uses pure white on pure black at ${input.brandPhysics.halationContrast}:1, a halation comfort risk.`,
+      "p",
+    );
+  }
+
+  for (const drift of input.productProfile.drifts) {
+    push("judgment.product.drift", "major", drift.evidence, drift.selector);
+  }
+  for (const conflict of input.productProfile.conflicts) {
+    push("judgment.product.invariant-conflict", "major", conflict.evidence, "body");
+  }
+
+  const unlocked = input.productProfile.unlocked;
+  const measured = input.productProfile;
+  if (unlocked.includes("audience")) {
+    product_decisions.push({
+      id: "pd-audience",
+      kind: "audience",
+      title: "Audience expertise vs interface density of explanation",
+      metric: { name: "median_type_px", value: measured.densityValue, unit: "density" },
+      evidence: `Measured audience leans ${measured.measuredAudience}. Density ${measured.densityValue}. Lock it once the team agrees who this screen is for.`,
+      options: [
+        { id: "audience-novice", label: "Design for novice operators with calmer type and more labels.", tradeoff: "First-run clarity rises and expert throughput falls." },
+        { id: "audience-expert", label: "Design for expert daily operators with compact chrome.", tradeoff: "Throughput rises and first-run scanning gets harder." },
+      ],
+      stakeholder: "product_lead",
+      lock_snippet: lockSnippet("audience", { ...measured.profile, audience: measured.measuredAudience }),
+      locked: false,
+    });
+  }
+  if (unlocked.includes("density")) {
+    product_decisions.push({
+      id: "pd-density",
+      kind: "density",
+      title: "Compact vs spacious density",
+      metric: { name: "density", value: measured.densityValue, unit: "ratio" },
+      evidence: `Measured density tier ${measured.measuredDensity} at ${measured.densityValue}.`,
+      options: [
+        { id: "density-compact", label: "Lock compact density for power-user triage.", tradeoff: "More rows fit; scanning cost rises." },
+        { id: "density-spacious", label: "Lock spacious density for calm reading.", tradeoff: "Scanning eases; more scrolling appears." },
+      ],
+      stakeholder: "product_lead",
+      lock_snippet: lockSnippet("density", { ...measured.profile, density: measured.measuredDensity }),
+      locked: false,
+    });
+  }
+  if (unlocked.includes("radiusFamily")) {
+    product_decisions.push({
+      id: "pd-radius-family",
+      kind: "radius_family",
+      title: "Radius family: sharp, soft, round, or pill",
+      metric: { name: "median_radius", value: measured.medianRadius, unit: "px" },
+      evidence: `Measured radius family ${measured.measuredRadiusFamily} at median ${measured.medianRadius}px.`,
+      options: [
+        { id: "radius-sharp", label: "Lock a sharp 4–6px Geist-style family.", tradeoff: "Developer-tool precision rises; consumer softness falls." },
+        { id: "radius-round", label: "Lock a rounder consumer family.", tradeoff: "Approachability rises; dense tables feel looser." },
+      ],
+      stakeholder: "product_lead",
+      lock_snippet: lockSnippet("radiusFamily", { ...measured.profile, radiusFamily: measured.measuredRadiusFamily }),
+      locked: false,
+    });
+  }
+  if (unlocked.includes("brandHue")) {
+    product_decisions.push({
+      id: "pd-brand-hue",
+      kind: "brand_hue",
+      title: "Brand hue vs semantic status channels",
+      metric: { name: "brand_hue", value: measured.measuredBrandHue, unit: "deg" },
+      evidence: `Measured primary brand hue ${measured.measuredBrandHue}°. Keep it off success-green and danger-red channels, and keep white-text contrast ≥ 4.5:1.`,
+      options: [
+        { id: "hue-keep", label: "Lock the measured brand hue as the single interactive voice.", tradeoff: "Brand recognition stays high; semantic colors must stay distinct." },
+        { id: "hue-shift", label: "Shift the brand hue away from status channels.", tradeoff: "Status meaning stays clear; the brand mark may change." },
+      ],
+      stakeholder: "product_lead",
+      lock_snippet: lockSnippet("brandHue", { ...measured.profile, brandHue: measured.measuredBrandHue }),
+      locked: false,
+    });
+  }
+  if (unlocked.includes("primaryCtaGoal")) {
+    product_decisions.push({
+      id: "pd-primary-cta-goal",
+      kind: "primary_cta_goal",
+      title: "Which action owns the primary CTA goal?",
+      metric: { name: "dominance_margin", value: input.salience.dominanceMargin, unit: "p1/p2" },
+      evidence: `Measured primary CTA goal "${measured.measuredPrimaryCtaGoal || "unknown"}".`,
+      options: [
+        { id: "cta-lock-measured", label: `Lock "${measured.measuredPrimaryCtaGoal || "the measured primary"}" as the primary CTA goal.`, tradeoff: "Salience stays stable across PRs; alternate goals must stay quieter." },
+        { id: "cta-relock", label: "Choose a different primary goal and restyle salience to match.", tradeoff: "The business goal can change; every competing control must be demoted." },
+      ],
+      stakeholder: "product_lead",
+      lock_snippet: lockSnippet("primaryCtaGoal", { ...measured.profile, primaryCtaGoal: measured.measuredPrimaryCtaGoal }),
+      locked: false,
     });
   }
 

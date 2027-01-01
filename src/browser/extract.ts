@@ -593,6 +593,7 @@ function extractInPage(interestingCap: number): PageSnapshot {
   };
 
   const collected = collectElements();
+  const hoverRules = collected.domNodeCount > 3500 ? [] : collectHoverRules();
   const header =
     document.querySelector("header, [role='banner']") ??
     collected.elements.find((el) => el.tagName === "HEADER" || el.getAttribute("role") === "banner") ??
@@ -607,6 +608,7 @@ function extractInPage(interestingCap: number): PageSnapshot {
     null;
 
   const nodes: ExtractedNode[] = [];
+  const extractedEls = new Map<string, Element>();
   for (const el of collected.elements) {
     if (nodes.length >= interestingCap) break;
     if (["SCRIPT", "STYLE", "LINK", "META", "NOSCRIPT", "PATH", "CIRCLE", "BR", "HEAD", "TEMPLATE"].includes(el.tagName)) continue;
@@ -616,7 +618,7 @@ function extractInPage(interestingCap: number): PageSnapshot {
     if (style.display === "none" || style.visibility === "hidden") continue;
     if (rect.bottom < 0 || rect.right < 0 || rect.top > vh || rect.left > vw) continue;
 
-    const text = (el.textContent || "").replace(/\s+/g, " ").trim();
+    const text = visibleTextOf(el);
     const directText = Array.from(el.childNodes)
       .filter((node) => node.nodeType === Node.TEXT_NODE)
       .map((node) => node.textContent || "")
@@ -628,13 +630,17 @@ function extractInPage(interestingCap: number): PageSnapshot {
     const borderedContainer =
       ((Number.parseFloat(style.borderTopWidth) || 0) >= 0.5 && style.borderTopStyle !== "none") ||
       (style.boxShadow && style.boxShadow !== "none");
+    const overflowY = style.overflowY;
+    const nestedScroll = (overflowY === "auto" || overflowY === "scroll") && el.scrollHeight > el.clientHeight + 24;
     const interesting =
       interactive ||
       heading ||
       el.tagName === "IMG" ||
       Boolean(directText) ||
       ["HEADER", "NAV", "MAIN", "ASIDE", "FOOTER", "SECTION", "ARTICLE", "FIGURE"].includes(el.tagName) ||
-      (Boolean(borderedContainer) && rect.width >= 96 && rect.height >= 40);
+      (Boolean(borderedContainer) && rect.width >= 96 && rect.height >= 40) ||
+      nestedScroll ||
+      (collected.domNodeCount <= 3500 && style.cursor === "pointer" && rect.width >= 180 && rect.height >= 40);
     if (!interesting) continue;
     if (visuallyHidden(el, style, rect)) continue;
     if (clippedByOverflowAncestor(el, rect)) continue;
@@ -648,7 +654,6 @@ function extractInPage(interestingCap: number): PageSnapshot {
     const sample = bgPaint && bgPaint.a > 0.4 ? composite(bgPaint, bg) : painted;
     const hsl = rgbToHsl(sample.r, sample.g, sample.b);
     const overflowX = style.overflowX;
-    const overflowY = style.overflowY;
     const lineClamp = style.webkitLineClamp || style.getPropertyValue("-webkit-line-clamp") || style.getPropertyValue("line-clamp");
     const intentionalClamp = Boolean(lineClamp && lineClamp !== "none" && lineClamp !== "0");
     const clippedText =
@@ -746,8 +751,24 @@ function extractInPage(interestingCap: number): PageSnapshot {
       clientWidth: el.clientWidth || Math.round(rect.width),
       scrollWidth: el.scrollWidth || Math.round(rect.width),
       iconBox: el.tagName === "BUTTON" ? iconBoxOf(el) : null,
+      cursor: collected.domNodeCount > 3500 ? "auto" : style.cursor || "auto",
+      textDecorationLine: collected.domNodeCount > 3500 ? "none" : style.textDecorationLine || style.textDecoration || "none",
+      paddingBottom: collected.domNodeCount > 3500 ? 0 : Number.parseFloat(style.paddingBottom) || 0,
+      clientHeight: nestedScroll || overflowY === "auto" || overflowY === "scroll" ? el.clientHeight || Math.round(rect.height) : Math.round(rect.height),
+      scrollHeight: nestedScroll || overflowY === "auto" || overflowY === "scroll" ? el.scrollHeight || Math.round(rect.height) : Math.round(rect.height),
+      wordCount: collected.domNodeCount > 3500 ? 0 : wordCountOf(text),
+      ...measureTextLines(el, collected.domNodeCount <= 3500 && el.tagName === "H1"),
+      clickable: interactive || (collected.domNodeCount <= 3500 && style.cursor === "pointer") || el.hasAttribute("onclick"),
+      hasChevron: collected.domNodeCount <= 3500 && (interactive || style.cursor === "pointer") ? hasChevronCue(el, text) : false,
+      hoverFontWeight: null,
+      hoverBorderWidth: null,
+      hoverWidthDelta: 0,
+      hoverVisualDelta: false,
     });
+    if (collected.domNodeCount <= 3500) extractedEls.set(cssPath(el), el);
   }
+
+  applyHoverDeltas(nodes, extractedEls, hoverRules);
 
   const regionFrom = (el: Element | null, role: ExtractedRegion["role"], label: string): ExtractedRegion | null => {
     if (!el) return null;
@@ -841,6 +862,174 @@ function extractInPage(interestingCap: number): PageSnapshot {
       width: Number(box.width.toFixed(1)),
       height: Number(box.height.toFixed(1)),
     };
+  }
+
+  function visibleTextOf(el: Element): string {
+    const parts: string[] = [];
+    const walk = (node: Node) => {
+      if (node.nodeType === Node.TEXT_NODE) {
+        parts.push(node.textContent || "");
+        return;
+      }
+      if (!(node instanceof Element)) return;
+      if (node.tagName === "BR") {
+        parts.push(" ");
+        return;
+      }
+      for (const child of Array.from(node.childNodes)) walk(child);
+    };
+    walk(el);
+    return parts.join("").replace(/\s+/g, " ").trim();
+  }
+
+  function wordCountOf(text: string): number {
+    return text ? text.split(/\s+/).filter(Boolean).length : 0;
+  }
+
+  function measureTextLines(
+    el: Element,
+    enabled: boolean,
+  ): Pick<ExtractedNode, "lineCount" | "lastLineWidth" | "prevLineWidth" | "lastLineWords"> {
+    const empty = { lineCount: 1, lastLineWidth: 0, prevLineWidth: 0, lastLineWords: 0 };
+    if (!enabled) return empty;
+    try {
+      const range = document.createRange();
+      range.selectNodeContents(el);
+      const rects = Array.from(range.getClientRects()).filter((box) => box.width > 1 && box.height > 1);
+      if (rects.length === 0) return empty;
+      const lines: Array<{ top: number; left: number; right: number }> = [];
+      const lineSlack = Math.max(4, (Number.parseFloat(styleOf(el).lineHeight) || 16) * 0.35);
+      for (const box of rects) {
+        const existing = lines.find((line) => Math.abs(line.top - box.top) <= lineSlack);
+        if (existing) {
+          existing.left = Math.min(existing.left, box.left);
+          existing.right = Math.max(existing.right, box.right);
+        } else {
+          lines.push({ top: box.top, left: box.left, right: box.right });
+        }
+      }
+      lines.sort((a, b) => a.top - b.top);
+      const last = lines[lines.length - 1]!;
+      const prev = lines.length >= 2 ? lines[lines.length - 2]! : last;
+      const lastWidth = Math.max(0, last.right - last.left);
+      const prevWidth = Math.max(0, prev.right - prev.left);
+      const words = visibleTextOf(el).split(/\s+/).filter(Boolean);
+      const lastLineWords = lines.length >= 2 && lastWidth <= prevWidth * 0.45 ? 1 : Math.max(1, Math.round((lastWidth / Math.max(prevWidth, 1)) * Math.max(1, words.length / lines.length)));
+      return {
+        lineCount: lines.length,
+        lastLineWidth: Number(lastWidth.toFixed(1)),
+        prevLineWidth: Number(prevWidth.toFixed(1)),
+        lastLineWords,
+      };
+    } catch {
+      return empty;
+    }
+  }
+
+  function hasChevronCue(el: Element, text: string): boolean {
+    if (/[›»→▸▶]/.test(text)) return true;
+    if (el.querySelector("svg, [class*='chevron'], [class*='arrow'], [data-icon*='chevron']")) return true;
+    const after = getComputedStyle(el, "::after").content;
+    return Boolean(after && after !== "none" && after !== "normal" && after !== '""');
+  }
+
+  function collectHoverRules(): Array<{ selector: string; fontWeight: number | null; borderWidth: number | null; visual: boolean }> {
+    const rules: Array<{ selector: string; fontWeight: number | null; borderWidth: number | null; visual: boolean }> = [];
+    const visit = (list: CSSRuleList) => {
+      for (const rule of Array.from(list)) {
+        if (rule instanceof CSSMediaRule || rule instanceof CSSSupportsRule) {
+          visit(rule.cssRules);
+          continue;
+        }
+        const styleRule = rule as CSSStyleRule;
+        const selector = styleRule.selectorText ?? "";
+        if (!selector.includes(":hover") || !styleRule.style) continue;
+        const fontWeightRaw = styleRule.style.fontWeight;
+        const borderWidthRaw = styleRule.style.borderTopWidth || styleRule.style.borderWidth;
+        const visual = Boolean(
+          (styleRule.style.color && styleRule.style.color !== "") ||
+            (styleRule.style.backgroundColor && styleRule.style.backgroundColor !== "") ||
+            (styleRule.style.textDecorationLine && styleRule.style.textDecorationLine !== "") ||
+            (styleRule.style.textDecoration && styleRule.style.textDecoration !== "") ||
+            (styleRule.style.boxShadow && styleRule.style.boxShadow !== "") ||
+            (styleRule.style.outline && styleRule.style.outline !== "") ||
+            (styleRule.style.borderColor && styleRule.style.borderColor !== "") ||
+            (styleRule.style.opacity && styleRule.style.opacity !== ""),
+        );
+        rules.push({
+          selector,
+          fontWeight: fontWeightRaw ? Number.parseInt(fontWeightRaw, 10) || null : null,
+          borderWidth: borderWidthRaw ? Number.parseFloat(borderWidthRaw) : null,
+          visual,
+        });
+      }
+    };
+    try {
+      for (const sheet of Array.from(document.styleSheets)) {
+        try {
+          visit(sheet.cssRules);
+        } catch {
+          // Cross-origin sheets stay unread.
+        }
+      }
+    } catch {
+      return rules;
+    }
+    return rules;
+  }
+
+  function applyHoverDeltas(
+    extracted: ExtractedNode[],
+    elements: Map<string, Element>,
+    rules: Array<{ selector: string; fontWeight: number | null; borderWidth: number | null; visual: boolean }>,
+  ): void {
+    if (rules.length === 0) return;
+
+    const canvas = document.createElement("canvas");
+    const ctx = canvas.getContext("2d");
+    let matched = 0;
+    for (const node of extracted) {
+      if (matched >= 24) break;
+      const el = elements.get(node.selector);
+      if (!el) continue;
+      if (!(node.inNav || node.inHeader || node.tag === "button" || node.tag === "a")) continue;
+      if (!(node.inNav || node.inHeader) && node.tag === "a" && node.inlineLink) continue;
+      const restSelectorMatches = rules.filter((rule) => {
+        const rest = rule.selector
+          .split(",")
+          .map((part) => part.replace(/:hover/g, "").trim())
+          .filter(Boolean);
+        return rest.some((part) => {
+          try {
+            return el.matches(part);
+          } catch {
+            return false;
+          }
+        });
+      });
+      if (restSelectorMatches.length === 0) continue;
+      matched += 1;
+      const hoverWeight = restSelectorMatches.map((rule) => rule.fontWeight).find((value) => value !== null) ?? null;
+      const hoverBorder = restSelectorMatches.map((rule) => rule.borderWidth).find((value) => value !== null) ?? null;
+      node.hoverFontWeight = hoverWeight;
+      node.hoverBorderWidth = hoverBorder;
+      node.hoverVisualDelta = restSelectorMatches.some((rule) => rule.visual) || hoverWeight !== null || hoverBorder !== null;
+      let widthDelta = 0;
+      if (hoverWeight !== null && hoverWeight !== node.fontWeight && ctx) {
+        const family = styleOf(el).fontFamily || "sans-serif";
+        const size = node.fontSize;
+        const label = (node.text || node.name || "").slice(0, 48);
+        ctx.font = `${node.fontWeight} ${size}px ${family}`;
+        const restWidth = ctx.measureText(label).width;
+        ctx.font = `${hoverWeight} ${size}px ${family}`;
+        widthDelta += Math.abs(ctx.measureText(label).width - restWidth);
+      }
+      if (hoverBorder !== null) {
+        const boxSizing = styleOf(el).boxSizing;
+        if (boxSizing !== "border-box") widthDelta += Math.abs(hoverBorder - node.borderTopWidth) * 2;
+      }
+      node.hoverWidthDelta = Number(widthDelta.toFixed(2));
+    }
   }
 
   function parseRadius(raw: string, rect: DOMRect): number {

@@ -13,6 +13,9 @@ export { computeInteractionSafety } from "./interactionSafety.js";
 export { computeBrandCraft } from "./brandCraft.js";
 export { computeVisualGrabbing } from "./visualGrabbing.js";
 export { computeCoupled } from "./coupled.js";
+export { computeUncannyFeel } from "./uncannyFeel.js";
+export { computeBrandPhysics, simulateCvd, relativeY } from "./brandPhysics.js";
+export { evaluateProductProfile, inferProductProfile, loadProductProfile, lockSnippet } from "./productProfile.js";
 export { splitJudgment } from "./split.js";
 export { thresholdsFor } from "./thresholds.js";
 export {
@@ -33,7 +36,10 @@ export type {
   JudgmentReport,
   LatticeInvariant,
   ProductDecision,
+  ProductProfileInvariant,
   SalienceInvariant,
   TopologyInvariant,
   TypographyInvariant,
+  UncannyFeelInvariant,
+  BrandPhysicsInvariant,
 } from "./types.js";

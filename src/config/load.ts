@@ -30,6 +30,7 @@ export async function loadConfig(options: {
     if (await exists(candidate)) {
       const raw = await readFile(candidate, "utf8");
       const parsed = candidate.endsWith(".json") ? JSON.parse(raw) : parseYaml(raw);
+      if (candidate.endsWith(".json") && looksLikeProductVector(parsed)) continue;
       return { config: normalizeConfig(parsed), configPath: candidate };
     }
   }
@@ -48,4 +49,13 @@ async function exists(filePath: string): Promise<boolean> {
   } catch {
     return false;
   }
+}
+
+function looksLikeProductVector(parsed: unknown): boolean {
+  if (!parsed || typeof parsed !== "object") return false;
+  const obj = parsed as Record<string, unknown>;
+  const productKeys = ["audience", "density", "radiusFamily", "brandHue", "primaryCtaGoal", "locked", "product"];
+  const hasProduct = productKeys.some((key) => key in obj);
+  const hasUx = "preset" in obj || "personas" in obj || "workflows" in obj || "budgets" in obj;
+  return hasProduct && !hasUx;
 }

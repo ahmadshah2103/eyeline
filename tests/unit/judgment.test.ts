@@ -2,6 +2,9 @@ import { describe, expect, it } from "vitest";
 import { presetConfig } from "../../src/config/presets.js";
 import { computeBalance } from "../../src/judgment/balance.js";
 import { computeBrandCraft } from "../../src/judgment/brandCraft.js";
+import { computeBrandPhysics } from "../../src/judgment/brandPhysics.js";
+import { evaluateProductProfile, inferProductProfile } from "../../src/judgment/productProfile.js";
+import { computeUncannyFeel } from "../../src/judgment/uncannyFeel.js";
 import { computeClutter } from "../../src/judgment/clutter.js";
 import { computeColorHarmony } from "../../src/judgment/colorHarmony.js";
 import { computeCoupled } from "../../src/judgment/coupled.js";
@@ -349,6 +352,13 @@ describe("95/5 split", () => {
         clutter: computeClutter(page),
         interactionSafety: computeInteractionSafety(page, thresholds.destructiveGap),
         thresholds,
+      }),
+      uncannyFeel: computeUncannyFeel(page),
+      brandPhysics: computeBrandPhysics(page),
+      productProfile: evaluateProductProfile({
+        snapshot: page,
+        metrics: metrics({ density: 0.3, whitespaceRatio: 0.5 }),
+        profile: inferProductProfile(page, metrics({ density: 0.3, whitespaceRatio: 0.5 })),
       }),
       existingFindings: [],
     });
