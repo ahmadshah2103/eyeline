@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Late hydration</title>
+    <style>
+      body { margin: 0; font-family: Inter, sans-serif; background: #fff; color: #111; }
+      main { padding: 24px; }
+      #late-banner {
+        display: none; height: 360px; background: #fde68a; color: #111;
+        align-items: center; justify-content: center; font-size: 24px;
+      }
+      #primary-cta {
+        display: inline-flex; min-width: 160px; min-height: 44px; align-items: center; justify-content: center;
+        background: #1d4ed8; color: #fff; border: 0; margin-top: 16px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="late-banner">Hydrated offer banner</div>
+    <main id="checkout-main">
+      <h1>Checkout</h1>
+      <p>The banner hydrates after the first settle window and shoves the CTA down.</p>
+      <button id="primary-cta" type="button">Continue</button>
+    </main>
+    <script>
+      setTimeout(() => {
+        const banner = document.getElementById("late-banner");
+        if (banner) banner.style.display = "flex";
+      }, 900);
+    </script>
+  </body>
+</html>

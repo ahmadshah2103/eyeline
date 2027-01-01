@@ -113,6 +113,7 @@ This loop is covered by `tests/e2e/fixtures.test.ts`. Real-web calibration lives
 - **v6.** Closed-loop `ux_context` → `ux_review` → fix → `ux_compare`.
 - **v7.** SPA `--click` / `--wait-for`, pointer-only rows, clipped actions, and covered controls.
 - **v8.** Durable navigation graph, inbound scent, return-path orientation, and `eyeline graph diff`.
+- **v9.** General-purpose hardening: shadow DOM piercing, wrapped-link and disabled-control occlusion immunity, sticky-focus coverage, CJK clipping, late hydration CLS, `.html` URL loading, and Goodhart-resistant compare.
 
 ## MCP (Cursor / Claude Code)
 

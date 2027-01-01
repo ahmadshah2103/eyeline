@@ -25,14 +25,18 @@ export async function resolveTarget(
   const trimmed = raw.trim();
   if (!trimmed) throw new Error("Target URL or HTML file is required.");
 
-  if (looksLikeFilePath(trimmed)) {
-    return resolveFileTarget(trimmed, cwd);
-  }
-
-  let url: URL;
+  let url: URL | null;
   try {
     url = new URL(trimmed);
   } catch {
+    url = null;
+  }
+
+  if (!url || (url.protocol !== "http:" && url.protocol !== "https:" && url.protocol !== "file:")) {
+    if (looksLikeFilePath(trimmed) || !url) return resolveFileTarget(trimmed, cwd);
+  }
+
+  if (!url) {
     return resolveFileTarget(trimmed, cwd);
   }
 

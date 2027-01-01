@@ -34,20 +34,32 @@ async function auditKeyboard(page: Page): Promise<InteractiveDraft[]> {
       const name = (el.getAttribute("aria-label") || el.textContent || "").replace(/\s+/g, " ").trim().slice(0, 40);
       return name ? `${tag}[${name}]` : tag;
     };
-    const focusables = Array.from(
-      document.querySelectorAll<HTMLElement>(
-        'a[href], button, input, select, textarea, summary, [tabindex]:not([tabindex="-1"])',
-      ),
-    ).filter((el) => visible(el) && !el.hasAttribute("disabled") && el.getAttribute("aria-hidden") !== "true");
+    const deep = (window as unknown as { __eyelineDeep?: { queryAllDeep: (selector: string) => Element[] } }).__eyelineDeep;
+    const focusables = (
+      deep
+        ? deep.queryAllDeep('a[href], button, input, select, textarea, summary, [tabindex]:not([tabindex="-1"])')
+        : Array.from(document.querySelectorAll('a[href], button, input, select, textarea, summary, [tabindex]:not([tabindex="-1"])'))
+    ).filter((el) => {
+      if (el.hasAttribute("disabled") || el.getAttribute("aria-hidden") === "true") return false;
+      if (visible(el)) return true;
+      if (!(el instanceof HTMLElement) || !el.id) return false;
+      const label = document.querySelector(`label[for="${CSS.escape(el.id)}"]`);
+      return Boolean(label && visible(label));
+    }) as HTMLElement[];
     return focusables.slice(0, 40).map((el) => {
-      const style = getComputedStyle(el);
       const rect = el.getBoundingClientRect();
+      const visual =
+        rect.width >= 4 && rect.height >= 4
+          ? el
+          : ((el.id ? document.querySelector(`label[for="${CSS.escape(el.id)}"]`) : null) as HTMLElement | null) ?? el;
+      const style = getComputedStyle(visual);
+      const box = visual.getBoundingClientRect();
       return {
         selector: selectorOf(el),
         outline: `${style.outlineStyle}|${style.outlineWidth}|${style.outlineColor}`,
         shadow: style.boxShadow,
         border: `${style.borderTopStyle}|${style.borderTopWidth}|${style.borderTopColor}`,
-        bbox: { x: rect.x, y: rect.y, width: rect.width, height: rect.height },
+        bbox: { x: box.x, y: box.y, width: box.width, height: box.height },
       };
     });
   });
@@ -64,21 +76,59 @@ async function auditKeyboard(page: Page): Promise<InteractiveDraft[]> {
   for (let i = 0; i < TAB_LIMIT; i += 1) {
     await page.keyboard.press("Tab");
     const focused = await page.evaluate(() => {
-      const el = document.activeElement;
+      const deep = (window as unknown as { __eyelineDeep?: { deepActiveElement: () => Element | null; queryAllDeep: (selector: string) => Element[] } }).__eyelineDeep;
+      let el: Element | null = deep?.deepActiveElement() ?? document.activeElement;
+      if (el instanceof HTMLElement && el.shadowRoot) {
+        const inner = el.shadowRoot.activeElement ?? el.shadowRoot.querySelector("button, a, input, select, textarea, [tabindex]");
+        if (inner) el = inner;
+      }
       if (!(el instanceof HTMLElement) || el === document.body || el === document.documentElement) {
         return null;
       }
-      const style = getComputedStyle(el);
-      const rect = el.getBoundingClientRect();
-      const selector = el.id
-        ? `#${CSS.escape(el.id)}`
-        : `${el.tagName.toLowerCase()}[${(el.getAttribute("aria-label") || el.textContent || "").replace(/\s+/g, " ").trim().slice(0, 40)}]`;
+      const visualFor = (node: HTMLElement): HTMLElement => {
+        const rect = node.getBoundingClientRect();
+        if (rect.width >= 4 && rect.height >= 4) return node;
+        if (node.id) {
+          const label = (deep?.queryAllDeep(`label[for="${CSS.escape(node.id)}"]`)[0] ?? document.querySelector(`label[for="${CSS.escape(node.id)}"]`)) as HTMLElement | null;
+          if (label) return label;
+        }
+        const wrapped = node.closest("label");
+        return wrapped instanceof HTMLElement ? wrapped : node;
+      };
+      const visual = visualFor(el);
+      const style = getComputedStyle(visual);
+      const parentStyle = visual.parentElement ? getComputedStyle(visual.parentElement) : null;
+      const rect = visual.getBoundingClientRect();
+      const selector = visual.id
+        ? `#${CSS.escape(visual.id)}`
+        : el.id
+          ? `#${CSS.escape(el.id)}`
+          : `${visual.tagName.toLowerCase()}[${(visual.getAttribute("aria-label") || visual.textContent || "").replace(/\s+/g, " ").trim().slice(0, 40)}]`;
+      const stickyCover = (() => {
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + Math.min(8, rect.height / 2);
+        if (cx < 0 || cy < 0 || cx > window.innerWidth || cy > window.innerHeight) return null;
+        const top = document.elementFromPoint(cx, cy);
+        if (!top || visual === top || visual.contains(top) || top.contains(visual)) return null;
+        let current: Element | null = top;
+        while (current) {
+          const currentStyle = getComputedStyle(current);
+          if (currentStyle.position === "sticky" || currentStyle.position === "fixed") {
+            return (current.getAttribute("aria-label") || current.textContent || current.tagName).replace(/\s+/g, " ").trim().slice(0, 42);
+          }
+          current = current.parentElement;
+        }
+        return null;
+      })();
       return {
         selector,
         outline: `${style.outlineStyle}|${style.outlineWidth}|${style.outlineColor}`,
-        outlineVisible: style.outlineStyle !== "none" && Number.parseFloat(style.outlineWidth) >= 1,
+        outlineVisible:
+          (style.outlineStyle !== "none" && Number.parseFloat(style.outlineWidth) >= 1) ||
+          Boolean(parentStyle && parentStyle.outlineStyle !== "none" && Number.parseFloat(parentStyle.outlineWidth) >= 1),
         shadow: style.boxShadow,
         border: `${style.borderTopStyle}|${style.borderTopWidth}|${style.borderTopColor}`,
+        stickyCover,
         bbox: {
           x: Number(rect.x.toFixed(1)),
           y: Number(rect.y.toFixed(1)),
@@ -120,6 +170,15 @@ async function auditKeyboard(page: Page): Promise<InteractiveDraft[]> {
         evidence: `${focused.selector} received keyboard focus without a visible outline, box-shadow, or border change.`,
       });
     }
+    if (focused.stickyCover) {
+      findings.push({
+        selector: focused.selector,
+        bbox: focused.bbox,
+        principle_id: "layout.occlusion",
+        severity: "major",
+        evidence: `${focused.selector} received keyboard focus while covered by sticky/fixed chrome "${focused.stickyCover}".`,
+      });
+    }
   }
 
   const unique = new Set(seen);
@@ -147,11 +206,19 @@ async function auditForms(page: Page): Promise<InteractiveDraft[]> {
     const labeled = (el: HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement): boolean => {
       if (el.getAttribute("aria-label")?.trim()) return true;
       if (el.getAttribute("aria-labelledby")?.trim()) return true;
-      if (el.id && document.querySelector(`label[for="${CSS.escape(el.id)}"]`)) return true;
+      if (el.id) {
+        const forLabel = deep
+          ? deep.queryAllDeep(`label[for="${CSS.escape(el.id)}"]`).length > 0
+          : Boolean(document.querySelector(`label[for="${CSS.escape(el.id)}"]`));
+        if (forLabel) return true;
+      }
       if (el.closest("label")) return true;
+      const root = el.getRootNode();
+      if (root instanceof ShadowRoot && el.id && root.querySelector(`label[for="${CSS.escape(el.id)}"]`)) return true;
       return false;
     };
-    const fields = Array.from(document.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>("input, select, textarea"))
+    const deep = (window as unknown as { __eyelineDeep?: { queryAllDeep: (selector: string) => Element[] } }).__eyelineDeep;
+    const fields = ((deep ? deep.queryAllDeep("input, select, textarea") : Array.from(document.querySelectorAll("input, select, textarea"))) as Array<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>)
       .filter((el) => visible(el) && el.type !== "hidden" && el.type !== "submit" && el.type !== "button" && el.type !== "reset")
       .slice(0, 16)
       .map((el) => {
@@ -164,7 +231,7 @@ async function auditForms(page: Page): Promise<InteractiveDraft[]> {
           bbox: { x: rect.x, y: rect.y, width: rect.width, height: rect.height },
         };
       });
-    const buttons = Array.from(document.querySelectorAll<HTMLButtonElement | HTMLInputElement>("button, input[type='submit'], input[type='button']"))
+    const buttons = ((deep ? deep.queryAllDeep("button, input[type='submit'], input[type='button']") : Array.from(document.querySelectorAll("button, input[type='submit'], input[type='button']"))) as Array<HTMLButtonElement | HTMLInputElement>)
       .filter((el) => visible(el))
       .slice(0, 16)
       .map((el) => {
@@ -182,7 +249,7 @@ async function auditForms(page: Page): Promise<InteractiveDraft[]> {
           bbox: { x: rect.x, y: rect.y, width: rect.width, height: rect.height },
         };
       });
-    const formCount = document.querySelectorAll("form").length;
+    const formCount = (deep ? deep.queryAllDeep("form") : Array.from(document.querySelectorAll("form"))).length;
     const errorVisible = Boolean(
       document.querySelector("[aria-invalid='true'], [role='alert'], .error, .invalid, [data-error]"),
     );
@@ -312,7 +379,8 @@ async function auditPointerOnlyControls(page: Page): Promise<InteractiveDraft[]>
 
 async function auditModal(page: Page): Promise<InteractiveDraft[]> {
   const alreadyOpen = await page.evaluate(() => {
-    const dialog = Array.from(document.querySelectorAll<HTMLElement>("[role='dialog'], [aria-modal='true'], dialog[open]")).find((el) => {
+    const deep = (window as unknown as { __eyelineDeep?: { queryAllDeep: (selector: string) => Element[] } }).__eyelineDeep;
+    const dialog = ((deep ? deep.queryAllDeep("[role='dialog'], [aria-modal='true'], dialog[open]") : Array.from(document.querySelectorAll("[role='dialog'], [aria-modal='true'], dialog[open]"))) as HTMLElement[]).find((el) => {
       const style = getComputedStyle(el);
       const rect = el.getBoundingClientRect();
       return style.display !== "none" && style.visibility !== "hidden" && rect.width > 40 && rect.height > 40;
@@ -328,11 +396,10 @@ async function auditModal(page: Page): Promise<InteractiveDraft[]> {
       const rect = el.getBoundingClientRect();
       return style.display !== "none" && style.visibility !== "hidden" && rect.width >= 8 && rect.height >= 8;
     };
-    const candidates = Array.from(
-      document.querySelectorAll<HTMLElement>(
-        "button, [role='button'], a[aria-haspopup], [aria-haspopup], [aria-controls], [data-modal-trigger]",
-      ),
-    ).filter(visible);
+    const deep = (window as unknown as { __eyelineDeep?: { queryAllDeep: (selector: string) => Element[] } }).__eyelineDeep;
+    const candidates = ((deep
+      ? deep.queryAllDeep("button, [role='button'], a[aria-haspopup], [aria-haspopup], [aria-controls], [data-modal-trigger]")
+      : Array.from(document.querySelectorAll("button, [role='button'], a[aria-haspopup], [aria-haspopup], [aria-controls], [data-modal-trigger]"))) as HTMLElement[]).filter(visible);
     const ranked = candidates
       .map((el) => {
         const blob = `${el.getAttribute("aria-label") ?? ""} ${el.textContent ?? ""} ${el.getAttribute("aria-haspopup") ?? ""} ${el.id} ${el.className}`.toLowerCase();
@@ -376,7 +443,8 @@ async function auditModal(page: Page): Promise<InteractiveDraft[]> {
         const rect = el.getBoundingClientRect();
         return style.display !== "none" && style.visibility !== "hidden" && Number(style.opacity) !== 0 && rect.width > 40 && rect.height > 40;
       };
-      const dialogs = Array.from(document.querySelectorAll<HTMLElement>("[role='dialog'], [aria-modal='true'], dialog[open]")).filter(visibleBox);
+      const deep = (window as unknown as { __eyelineDeep?: { queryAllDeep: (selector: string) => Element[] } }).__eyelineDeep;
+      const dialogs = ((deep ? deep.queryAllDeep("[role='dialog'], [aria-modal='true'], dialog[open]") : Array.from(document.querySelectorAll("[role='dialog'], [aria-modal='true'], dialog[open]"))) as HTMLElement[]).filter(visibleBox);
       let dialog = dialogs[0] ?? null;
       let semantic = Boolean(dialog);
       if (!dialog) {
@@ -493,10 +561,11 @@ async function auditModal(page: Page): Promise<InteractiveDraft[]> {
 
   const focusInsideDialog = async (): Promise<boolean> =>
     page.evaluate(() => {
-      const dialog = document.querySelector<HTMLElement>("[role='dialog'], [aria-modal='true'], dialog[open], [data-eyeline-overlay='1']");
-      const active = document.activeElement;
+      const deep = (window as unknown as { __eyelineDeep?: { queryAllDeep: (selector: string) => Element[]; deepActiveElement: () => Element | null; containsDeep: (ancestor: Element, node: Element) => boolean } }).__eyelineDeep;
+      const dialog = ((deep ? deep.queryAllDeep("[role='dialog'], [aria-modal='true'], dialog[open], [data-eyeline-overlay='1']") : Array.from(document.querySelectorAll("[role='dialog'], [aria-modal='true'], dialog[open], [data-eyeline-overlay='1']"))) as HTMLElement[])[0] ?? null;
+      const active = deep?.deepActiveElement() ?? document.activeElement;
       if (!dialog || !(active instanceof Element)) return false;
-      return dialog === active || dialog.contains(active);
+      return dialog === active || (deep ? deep.containsDeep(dialog, active) : dialog.contains(active));
     });
 
   if (opened.opened) {
@@ -524,9 +593,10 @@ async function auditModal(page: Page): Promise<InteractiveDraft[]> {
   await page.keyboard.press("Escape");
   await page.waitForTimeout(160);
   const stillOpen = await page.evaluate(() => {
-    const dialogs = Array.from(
-      document.querySelectorAll<HTMLElement>("[role='dialog'], [aria-modal='true'], dialog[open], [data-eyeline-overlay='1']"),
-    ).filter((el) => {
+    const deep = (window as unknown as { __eyelineDeep?: { queryAllDeep: (selector: string) => Element[] } }).__eyelineDeep;
+    const dialogs = ((deep
+      ? deep.queryAllDeep("[role='dialog'], [aria-modal='true'], dialog[open], [data-eyeline-overlay='1']")
+      : Array.from(document.querySelectorAll("[role='dialog'], [aria-modal='true'], dialog[open], [data-eyeline-overlay='1']"))) as HTMLElement[]).filter((el) => {
       const style = getComputedStyle(el);
       const rect = el.getBoundingClientRect();
       return style.display !== "none" && style.visibility !== "hidden" && rect.width > 40 && rect.height > 40;

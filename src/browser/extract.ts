@@ -256,7 +256,12 @@ function extractInPage(interestingCap: number): PageSnapshot {
         parts.unshift(`#${CSS.escape(node.id)}`);
         break;
       }
-      if (parent) {
+      const siblingRoot = node.parentNode;
+      if (siblingRoot && "children" in siblingRoot) {
+        const current = node;
+        const same = Array.from((siblingRoot as ParentNode).children).filter((child) => child.tagName === current.tagName);
+        if (same.length > 1) part += `:nth-of-type(${same.indexOf(current) + 1})`;
+      } else if (parent) {
         const current = node;
         const same = Array.from(parent.children).filter((child) => child.tagName === current.tagName);
         if (same.length > 1) part += `:nth-of-type(${same.indexOf(current) + 1})`;
@@ -369,7 +374,7 @@ function extractInPage(interestingCap: number): PageSnapshot {
   };
 
   const mediaBoxes = Array.from(document.querySelectorAll("img, video, canvas"))
-    .slice(0, 80)
+    .slice(0, 24)
     .map((item) => ({ el: item, box: rectOf(item) }))
     .filter((item) => item.box.width > 48 && item.box.height > 48);
 
@@ -545,29 +550,37 @@ function extractInPage(interestingCap: number): PageSnapshot {
 
   const modalOpen = document.querySelector("[aria-modal='true'], dialog[open]");
   const hitOcclusion = (el: Element, rect: DOMRect): { occluded: boolean; occludedBy: string | null } => {
-    const points: Array<[number, number]> = [
-      [rect.left + rect.width / 2, rect.top + rect.height / 2],
-      [rect.left + Math.min(6, rect.width / 3), rect.top + Math.min(6, rect.height / 3)],
-      [rect.right - Math.min(6, rect.width / 3), rect.bottom - Math.min(6, rect.height / 3)],
-    ];
-    for (const [x, y] of points) {
+    const fragments = Array.from(el.getClientRects()).filter((box) => box.width >= 2 && box.height >= 2);
+    const boxes = fragments.length > 1 ? fragments : [rect];
+    let overlayHit: string | null = null;
+    let sawOpenPoint = false;
+    for (const box of boxes) {
+      const x = box.left + box.width / 2;
+      const y = box.top + box.height / 2;
       if (x < 0 || y < 0 || x > vw || y > vh) continue;
       const stack = document.elementsFromPoint(x, y);
       for (const top of stack) {
         if (!(top instanceof Element)) continue;
-        if (top === el || containsDeep(el, top) || containsDeep(top, el)) break;
+        if (top === el || containsDeep(el, top) || containsDeep(top, el)) {
+          sawOpenPoint = true;
+          break;
+        }
         const overlay = overlayRoot(top);
         const modalCover =
           modalOpen &&
           !containsDeep(modalOpen, el) &&
           (top === modalOpen || containsDeep(modalOpen, top) || /(underlay|backdrop|scrim|overlay)/i.test(`${top.className} ${top.id}`));
-        if (modalCover) return { occluded: false, occludedBy: null };
+        if (modalCover) {
+          sawOpenPoint = true;
+          break;
+        }
         if (overlay && overlay !== el && !containsDeep(overlay, el) && !containsDeep(el, overlay)) {
-          return { occluded: true, occludedBy: cssPath(overlay) };
+          overlayHit = cssPath(overlay);
         }
         break;
       }
     }
+    if (!sawOpenPoint && overlayHit) return { occluded: true, occludedBy: overlayHit };
     return { occluded: false, occludedBy: null };
   };
 
@@ -588,13 +601,12 @@ function extractInPage(interestingCap: number): PageSnapshot {
   const nodes: ExtractedNode[] = [];
   for (const el of collected.elements) {
     if (nodes.length >= interestingCap) break;
+    if (["SCRIPT", "STYLE", "LINK", "META", "NOSCRIPT", "PATH", "CIRCLE", "BR", "HEAD", "TEMPLATE"].includes(el.tagName)) continue;
     const style = styleOf(el);
     const rect = rectOf(el);
     if (rect.width < 1 || rect.height < 1) continue;
     if (style.display === "none" || style.visibility === "hidden") continue;
     if (rect.bottom < 0 || rect.right < 0 || rect.top > vh || rect.left > vw) continue;
-    if (visuallyHidden(el, style, rect)) continue;
-    if (clippedByOverflowAncestor(el, rect)) continue;
 
     const text = (el.textContent || "").replace(/\s+/g, " ").trim();
     const directText = Array.from(el.childNodes)
@@ -612,6 +624,8 @@ function extractInPage(interestingCap: number): PageSnapshot {
       Boolean(directText) ||
       ["HEADER", "NAV", "MAIN", "ASIDE", "FOOTER", "SECTION"].includes(el.tagName);
     if (!interesting) continue;
+    if (visuallyHidden(el, style, rect)) continue;
+    if (clippedByOverflowAncestor(el, rect)) continue;
 
     const bg = effectiveBackground(el);
     const fgRaw = parseColor(style.color) ?? { r: 0, g: 0, b: 0, a: 1 };
@@ -641,7 +655,7 @@ function extractInPage(interestingCap: number): PageSnapshot {
     const zIndex = style.zIndex === "auto" ? 0 : Number.parseInt(style.zIndex, 10) || 0;
     const occlusion = interactive || heading ? hitOcclusion(el, rect) : { occluded: false, occludedBy: null };
     const inlineLink = isInlineLink(el, style);
-    const buried = interactive || heading ? paintBuried(el, rect) : false;
+    const buried = heading && !occlusion.occluded ? paintBuried(el, rect) : false;
     const decorative = isDecorativePreview(el);
     const primaryControl = isPrimaryControl(el, style);
     const inFooter = Boolean(el.closest("footer, [role='contentinfo']"));

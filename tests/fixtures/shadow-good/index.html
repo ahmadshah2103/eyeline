@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Shadow good</title>
+    <style>
+      body { margin: 0; font-family: Inter, sans-serif; background: #fff; color: #1b1b1f; }
+      main { padding: 24px; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Accessible shadow toolbar</h1>
+      <tool-chip id="chip"></tool-chip>
+    </main>
+    <script>
+      class ToolChip extends HTMLElement {
+        constructor() {
+          super();
+          const root = this.attachShadow({ mode: "open" });
+          root.innerHTML = `
+            <style>
+              button { min-width: 44px; min-height: 44px; padding: 0 16px; border: 0; border-radius: 8px; background: #1d4ed8; color: #fff; }
+              button:focus-visible { outline: 3px solid #111; outline-offset: 2px; }
+              label { display: block; margin-top: 12px; }
+              input { width: 220px; min-height: 44px; }
+              p { color: #1b1b1f; font-size: 16px; }
+            </style>
+            <p>Readable shadow copy</p>
+            <button id="go" type="button">Save changes</button>
+            <label for="shadow-q">Search</label>
+            <input id="shadow-q" />
+          `;
+        }
+      }
+      customElements.define("tool-chip", ToolChip);
+    </script>
+  </body>
+</html>

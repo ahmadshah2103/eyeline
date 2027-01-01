@@ -55,6 +55,15 @@ export async function crawlGraph(options: NavGraphOptions): Promise<NavGraph> {
         }
         const latencyMs = Date.now() - started;
         const toId = destination ? screenId(destination) : null;
+        if (!broken && destination?.url && graph.nodes[current.id]?.url) {
+          try {
+            const from = new URL(graph.nodes[current.id]!.url);
+            const to = new URL(destination.url);
+            if (from.origin !== to.origin) continue;
+          } catch {
+            // Keep the transition when URL parsing fails.
+          }
+        }
         if (!broken && toId === current.id) continue;
 
         const edge: NavEdge = {

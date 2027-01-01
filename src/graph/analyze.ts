@@ -33,7 +33,7 @@ export function analyzeGraph(graph: NavGraph): NavGraphFinding[] {
     const destination = graph.nodes[edge.to];
     if (!destination) continue;
     const labels = [destination.h1, destination.dialogTitle, destination.selectedTab, destination.activeNav, destination.title];
-    const returnTrigger = /^(back|go back|return|previous|done|close)\b/i.test(edge.trigger.label);
+    const returnTrigger = /^(back|go back|return|previous|done|close|go to previous page|go to next page)\b/i.test(edge.trigger.label);
     if (!returnTrigger && !scentMatches(edge.trigger.label, labels)) {
       findings.push(
         finding(

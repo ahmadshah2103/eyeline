@@ -11,6 +11,7 @@ import { runInteractiveAudit } from "./browser/interactive.js";
 import { applyReflowZoom, auditReflow } from "./browser/reflow.js";
 import { auditCls, auditReducedMotion, installClsObserver } from "./browser/motion.js";
 import { applyRtlSimulation, auditRtl, detectRtlPage } from "./browser/rtl.js";
+import { auditCjk, detectCjkPage } from "./browser/cjk.js";
 import { auditHiddenPanels } from "./browser/panels.js";
 import { auditClippedControls, auditCoveredControls } from "./browser/clipped.js";
 import { auditDarkScheme, darkOnlyContrastFindings, type AuditDraft } from "./browser/scheme.js";
@@ -20,6 +21,7 @@ import { resolveTarget } from "./safety/target.js";
 import { attachGuidance } from "./guidance/options.js";
 import { JUDGMENT_NOTE, type ColorSchemeOption, type ContextResult, type Finding, type ReviewOptions, type ReviewResult } from "./types.js";
 import { runVlmCritic } from "./vlm/critic.js";
+import type { Page } from "playwright";
 
 export async function reviewTarget(options: ReviewOptions): Promise<ReviewResult> {
   const totalStarted = Date.now();
@@ -53,6 +55,7 @@ export async function reviewTarget(options: ReviewOptions): Promise<ReviewResult
     const timeoutMs = options.timeoutMs ?? 20_000;
     let loadMs = await loadTarget(session.page, target.href, timeoutMs);
     await session.page.waitForTimeout(450);
+    await waitForLateHydration(session.page);
     await applyReviewSteps(session.page, options.clicks, options.waitFor, timeoutMs);
     const clsDrafts = await auditCls(session.page);
     if (reflow) await applyReflowZoom(session.page);
@@ -139,6 +142,7 @@ export async function reviewTarget(options: ReviewOptions): Promise<ReviewResult
 
     const reflowDrafts = reflow ? await auditReflow(session.page) : [];
     const rtlDrafts = rtlState.rtl ? await auditRtl(session.page) : [];
+    const cjkDrafts = (await detectCjkPage(session.page)) ? await auditCjk(session.page) : [];
     const motionDrafts = reducedMotion ? await auditReducedMotion(session.page) : [];
     const panelDrafts = await auditHiddenPanels(session.page);
     const clippedDrafts = await auditClippedControls(session.page);
@@ -170,7 +174,7 @@ export async function reviewTarget(options: ReviewOptions): Promise<ReviewResult
       interactiveMs = Date.now() - interactiveStarted;
     }
 
-    const extraFindings = [...schemeDrafts, ...reflowDrafts, ...rtlDrafts, ...motionDrafts, ...clsDrafts, ...panelDrafts, ...clippedDrafts, ...coveredDrafts].map((draft, index) =>
+    const extraFindings = [...schemeDrafts, ...reflowDrafts, ...rtlDrafts, ...cjkDrafts, ...motionDrafts, ...clsDrafts, ...panelDrafts, ...clippedDrafts, ...coveredDrafts].map((draft, index) =>
       attachGuidance(
         {
           id: `s${index + 1}`,
@@ -349,4 +353,23 @@ function resolveViewport(
 
 function stamp(): string {
   return new Date().toISOString().replace(/[:.]/g, "-");
+}
+
+async function waitForLateHydration(page: Page): Promise<void> {
+  const readCls = () =>
+    page.evaluate(() => {
+      const state = (window as unknown as { __eyelineCLS?: { value: number } }).__eyelineCLS;
+      return state?.value ?? 0;
+    });
+  const started = Date.now();
+  let last = await readCls();
+  while (Date.now() - started < 1200) {
+    await page.waitForTimeout(160);
+    const next = await readCls();
+    if (next > last + 0.005) {
+      last = next;
+      continue;
+    }
+    if (Date.now() - started >= 900) break;
+  }
 }

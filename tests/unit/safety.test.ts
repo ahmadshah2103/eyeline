@@ -15,6 +15,12 @@ describe("target safety", () => {
     expect(resolved.kind).toBe("local");
   });
 
+  it("treats remote .html URLs as pages rather than local files", async () => {
+    const resolved = await resolveTarget("https://example.com/docs/index.html");
+    expect(resolved.kind).toBe("remote");
+    expect(resolved.href).toBe("https://example.com/docs/index.html");
+  });
+
   it("blocks private remote addresses", async () => {
     expect(isPrivateIp("10.0.0.8")).toBe(true);
     expect(isPrivateIp("192.168.1.9")).toBe(true);
