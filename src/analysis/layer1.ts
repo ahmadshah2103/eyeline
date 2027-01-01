@@ -123,7 +123,7 @@ export function runLayer1(input: {
   const uncertainSeen = new Set<string>();
   for (const node of snapshot.nodes) {
     if (node.behindModal) continue;
-    if (node.occluded && (node.heading || node.interactive) && !isSkipName(node)) {
+    if (node.occluded && (node.heading || node.interactive) && !node.disabled && !isSkipName(node)) {
       push({
         mark_id: null,
         selector: node.selector,
@@ -259,7 +259,7 @@ export function runLayer1(input: {
 }
 
 function shouldCheckTarget(node: ExtractedNode, archetype: PageArchetype): boolean {
-  if (!node.interactive || node.inlineLink || node.decorative) return false;
+  if (!node.interactive || node.inlineLink || node.decorative || node.disabled) return false;
   if (node.inFooter && node.tag === "a" && !node.primaryControl) return false;
   if (isDenseArchetype(archetype) && node.tag === "a" && node.bbox.height < 28 && node.bbox.width > 40) return false;
   if (node.bbox.width < 12 && node.bbox.height < 12) return false;
@@ -277,7 +277,14 @@ function isPunctuationOnly(node: ExtractedNode): boolean {
 
 function isSkipName(node: ExtractedNode): boolean {
   const name = (node.name || node.text).toLowerCase();
-  return name.includes("skip to") || name.includes("jump to content");
+  return (
+    name.includes("skip to") ||
+    name.includes("jump to content") ||
+    name.includes("إذهب الى المحتوى") ||
+    name.includes("اذهب الى المحتوى") ||
+    name.includes("تخطي إلى المحتوى") ||
+    name.includes("דלג לתוכן")
+  );
 }
 
 function hueBudget(config: UxConfig, archetype: PageArchetype): number {

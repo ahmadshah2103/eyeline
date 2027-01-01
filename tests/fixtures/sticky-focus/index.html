@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Sticky focus</title>
+    <style>
+      body { margin: 0; font-family: Inter, sans-serif; background: #fff; color: #111; }
+      header {
+        position: sticky; top: 0; height: 160px; background: #111; color: #fff;
+        display: flex; align-items: center; padding: 0 24px; z-index: 5;
+      }
+      main { padding: 24px; }
+      .spacer { height: 720px; }
+      label { display: block; margin-bottom: 8px; }
+      input { width: 280px; height: 40px; scroll-margin-top: 0; }
+      input:focus { outline: 3px solid #1d4ed8; }
+    </style>
+  </head>
+  <body>
+    <header>Sticky account header</header>
+    <main>
+      <h1>Billing profile</h1>
+      <p>Tabbing to the email field scrolls it under the sticky header.</p>
+      <div class="spacer"></div>
+      <label for="email">Email</label>
+      <input id="email" type="email" />
+      <div class="spacer"></div>
+    </main>
+    <script>
+      const email = document.getElementById("email");
+      email?.addEventListener("focus", () => {
+        email.scrollIntoView({ block: "start" });
+      });
+    </script>
+  </body>
+</html>

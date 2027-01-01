@@ -1,5 +1,6 @@
 import { existsSync } from "node:fs";
 import { chromium, type Browser, type BrowserContext, type Page } from "playwright";
+import { installDeepDom } from "./deep.js";
 
 export interface BrowserSession {
   browser: Browser;
@@ -37,6 +38,7 @@ export async function launchSession(
     locale: "en-US",
   });
   const page = await context.newPage();
+  await installDeepDom(page);
   page.setDefaultTimeout(15_000);
   return { browser, context, page, launchMs: Date.now() - started };
 }

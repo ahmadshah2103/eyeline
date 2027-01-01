@@ -37,7 +37,16 @@ export async function captureScreen(page: Page): Promise<ScreenCapture> {
     const selectedTab = textOf(document.querySelector("[role='tab'][aria-selected='true'], [role='tab'].is-selected"));
     const activeNavEl =
       document.querySelector("[aria-current='page'], [aria-current='true'], [aria-current='location']") ??
-      document.querySelector("nav .is-selected, aside .is-selected, [role='navigation'] .is-selected");
+      document.querySelector("nav .is-selected, aside .is-selected, [role='navigation'] .is-selected, nav .active, aside .active, [aria-selected='true']") ??
+      Array.from(document.querySelectorAll<HTMLAnchorElement>("nav a[href], aside a[href], [role='navigation'] a[href]")).find((el) => {
+        try {
+          const next = new URL(el.href, location.href);
+          return next.pathname === location.pathname && next.origin === location.origin;
+        } catch {
+          return false;
+        }
+      }) ??
+      null;
     const breadcrumb = Boolean(
       document.querySelector("nav[aria-label*='breadcrumb' i], [aria-label*='breadcrumb' i], .breadcrumb, .breadcrumbs, ol.breadcrumb"),
     );
@@ -142,9 +151,10 @@ export async function discoverTriggers(page: Page, limit: number): Promise<NavTr
 
     const dialog = document.querySelector("[role='dialog'], dialog[open]");
     const root = dialog ?? document;
-    const candidates = Array.from(
-      root.querySelectorAll<HTMLElement>("a[href], button, [role='tab'], [role='link'], [role='menuitem'], .sidebar-project, .sidebar-nav-item, .engine-pill"),
-    );
+    const deep = (window as unknown as { __eyelineDeep?: { queryAllDeep: (selector: string, root?: ParentNode) => Element[] } }).__eyelineDeep;
+    const candidates = ((deep
+      ? deep.queryAllDeep("a[href], button, [role='tab'], [role='link'], [role='menuitem'], .sidebar-project, .sidebar-nav-item, .engine-pill", root)
+      : Array.from(root.querySelectorAll("a[href], button, [role='tab'], [role='link'], [role='menuitem'], .sidebar-project, .sidebar-nav-item, .engine-pill"))) as HTMLElement[]);
     const seen = new Set<string>();
     const triggers: Array<{ label: string; selector: string; role: string | null; rank: number }> = [];
 
@@ -194,7 +204,7 @@ export async function clickTrigger(page: Page, selector: string, timeoutMs: numb
   } catch {
     await target.evaluate((el) => {
       if (el instanceof HTMLElement) el.click();
-    });
+    }, undefined, { timeout: 2000 }).catch(() => undefined);
   }
   await page.waitForLoadState("domcontentloaded").catch(() => undefined);
   await page.waitForTimeout(220);

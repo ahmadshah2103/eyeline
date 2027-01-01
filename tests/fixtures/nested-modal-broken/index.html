@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Nested modal broken</title>
+    <style>
+      body { margin: 0; font-family: Inter, sans-serif; background: #fff; color: #111; }
+      main { padding: 24px; }
+      dialog { width: 360px; padding: 16px; }
+      button { min-height: 40px; padding: 0 12px; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Team settings</h1>
+      <button id="open-settings" type="button">Open settings</button>
+    </main>
+    <dialog id="settings" aria-modal="true">
+      <h2>Settings</h2>
+      <button id="open-confirm" type="button">Delete workspace</button>
+    </dialog>
+    <dialog id="confirm">
+      <h2>Confirm delete</h2>
+      <p>This cannot be undone.</p>
+      <button type="button">Delete</button>
+    </dialog>
+    <script>
+      const settings = document.getElementById("settings");
+      const confirm = document.getElementById("confirm");
+      document.getElementById("open-settings")?.addEventListener("click", () => settings.showModal());
+      document.getElementById("open-confirm")?.addEventListener("click", () => confirm.showModal());
+    </script>
+  </body>
+</html>

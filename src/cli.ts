@@ -12,7 +12,7 @@ const program = new Command();
 program
   .name("eyeline")
   .description("Sightline & UX Sense Engine for coding agents: deterministic measurement, Set-of-Mark annotation, and tradeoff-aware fixes.")
-  .version("8.0.0");
+  .version("9.0.0");
 
 program
   .command("review")

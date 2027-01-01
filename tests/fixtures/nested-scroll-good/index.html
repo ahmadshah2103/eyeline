@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Nested scroll good</title>
+    <style>
+      body { margin: 0; font-family: Inter, sans-serif; background: #fff; color: #111; }
+      header { position: sticky; top: 0; height: 56px; background: #111; color: #fff; display: flex; align-items: center; padding: 0 16px; }
+      main { display: grid; grid-template-columns: 240px 1fr; gap: 16px; padding: 16px; }
+      .pane { height: 220px; overflow: auto; border: 1px solid #ddd; padding: 8px; }
+      button { display: block; width: 100%; min-height: 40px; margin: 0 0 8px; }
+      button:focus-visible { outline: 3px solid #1d4ed8; }
+    </style>
+  </head>
+  <body>
+    <header>Workspace</header>
+    <main>
+      <nav class="pane" aria-label="Projects">
+        <button type="button">Alpha</button>
+        <button type="button">Bravo</button>
+        <button type="button">Charlie</button>
+        <button type="button">Delta</button>
+        <button type="button">Echo</button>
+        <button type="button">Foxtrot</button>
+        <button type="button">Golf</button>
+      </nav>
+      <section class="pane">
+        <h1>Project detail</h1>
+        <p>The nested panes scroll independently and stay usable under the sticky header.</p>
+        <button type="button">Save project</button>
+      </section>
+    </main>
+  </body>
+</html>

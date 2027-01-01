@@ -112,6 +112,10 @@ function fixedRainbowHtml(): string {
   <body>
     <header>
       <h1>Campaign control</h1>
+      <nav>
+        <a href="#inbox">Inbox</a>
+        <a href="#help">Help</a>
+      </nav>
       <div>
         <button class="quiet" type="button">Export</button>
         <button class="primary" type="button">Launch campaign</button>
@@ -120,6 +124,7 @@ function fixedRainbowHtml(): string {
     <main>
       <div class="card">Acquisition is on track.</div>
       <div class="card">Retention needs a copy edit, not a second primary CTA.</div>
+      <p>Keep campaign status, acquisition, and retention visible after the hierarchy fix.</p>
     </main>
   </body>
 </html>`;
