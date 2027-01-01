@@ -1,0 +1,27 @@
+version: 1
+preset: saas-dashboard
+personas:
+  - id: oncall
+    role: On-call engineer triaging production incidents
+    expertise: expert
+    state: incident_response
+    primary_goal: Find the active incident, understand impact, and take the next safe action.
+workflows:
+  - id: triage
+    route: /
+    primary_cta: New incident
+    max_competing_high_attention: 2
+    persona_id: oncall
+  - id: create
+    route: /incidents/new
+    primary_cta: Create incident
+    max_competing_high_attention: 2
+    persona_id: oncall
+budgets:
+  max_distinct_saturated_hues: 3
+  max_header_actions: 8
+  min_contrast: 4.5
+  min_touch_target: 24
+  max_high_attention_elements: 2
+  min_font_size: 12
+  density_tier: comfortable

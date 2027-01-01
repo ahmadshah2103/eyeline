@@ -1,0 +1,791 @@
+{
+  "target": "http://127.0.0.1:4175/incidents/new",
+  "viewport": {
+    "name": "mobile",
+    "width": 390,
+    "height": 844
+  },
+  "color_scheme": "both",
+  "reflow": false,
+  "rtl": false,
+  "reduced_motion": false,
+  "preset": "saas-dashboard",
+  "deterministic_only": true,
+  "vlm_used": false,
+  "annotated_image_path": "/workspace/benchmarks/abc_v12/arm_c/eyeline_runs/iter2/create-mobile/annotated.png",
+  "judgment_note": "95% of UX judgment is objective and deterministic once salience, lattice, type, friction, topology, Gestalt grouping, spatial balance, OKLCH harmony, micro-typography, clutter, interaction safety, brand craft, eye-grabbing ergonomics, coupled failure modes, uncanny-feel geometry, and brand-design physics are conditioned on archetype and navigation depth. The remaining 5% is isolated as product_decisions for leads, including unlocked Product/Brand Vector choices. Team constitution stays in eyeline.config.yaml; optional locks live in eyeline.config.json.",
+  "context_brief": {
+    "viewport": {
+      "name": "mobile",
+      "width": 390,
+      "height": 844
+    },
+    "archetype": "app_dashboard",
+    "layout": {
+      "structure": "header / sidebar / main",
+      "regions": [
+        {
+          "id": "header-1",
+          "role": "header",
+          "priority": "chrome",
+          "bbox": {
+            "x": 0,
+            "y": 125,
+            "width": 390,
+            "height": 69
+          },
+          "selector": "#root > div > div > header",
+          "attention_share": 0.235,
+          "element_count": 4,
+          "label": "Header"
+        },
+        {
+          "id": "sidebar-2",
+          "role": "sidebar",
+          "priority": "chrome",
+          "bbox": {
+            "x": 0,
+            "y": 0,
+            "width": 390,
+            "height": 125
+          },
+          "selector": "#root > div > aside",
+          "attention_share": 0.209,
+          "element_count": 5,
+          "label": "Sidebar"
+        },
+        {
+          "id": "main-3",
+          "role": "main",
+          "priority": "primary",
+          "bbox": {
+            "x": 0,
+            "y": 194,
+            "width": 390,
+            "height": 875
+          },
+          "selector": "#main",
+          "attention_share": 0.556,
+          "element_count": 45,
+          "label": "Main"
+        }
+      ],
+      "primary_region": "main-3",
+      "secondary_regions": []
+    },
+    "attention_distribution": {
+      "high": [
+        {
+          "mark_id": 4,
+          "selector": "#root > div > div > header > div > button:nth-of-type(1)",
+          "name": "New incident",
+          "weight": 0.7297
+        },
+        {
+          "mark_id": 12,
+          "selector": "#root > div > div > div > button",
+          "name": "New incident",
+          "weight": 0.7247
+        }
+      ],
+      "medium_count": 4,
+      "low_count": 7,
+      "chrome_share": 0.444,
+      "content_share": 0.556
+    },
+    "persona": {
+      "id": "oncall",
+      "role": "On-call engineer triaging production incidents",
+      "expertise": "expert",
+      "state": "incident_response",
+      "primary_goal": "Find the active incident, understand impact, and take the next safe action."
+    },
+    "workflow": {
+      "id": "triage",
+      "primary_cta": "New incident",
+      "max_competing_high_attention": 2,
+      "route": "/",
+      "persona_id": "oncall"
+    },
+    "user_goal": "On-call engineer triaging production incidents in incident_response is trying to Find the active incident, understand impact, and take the next safe action. Primary action: New incident.",
+    "screen_intent": "New incident: Main should help the user complete \"New incident\".",
+    "constitution": {
+      "preset": "saas-dashboard",
+      "budgets": {
+        "max_distinct_saturated_hues": 3,
+        "max_header_actions": 8,
+        "min_contrast": 4.5,
+        "max_density": 0.86,
+        "min_touch_target": 24,
+        "max_high_attention_elements": 2,
+        "min_font_size": 12,
+        "max_color_entropy": 5,
+        "density_tier": "comfortable"
+      },
+      "principle_ids": [
+        "a11y.contrast.needs-visual-check",
+        "layout.occlusion",
+        "layout.mobile-spacing",
+        "a11y.contrast.aa",
+        "a11y.target-size",
+        "layout.horizontal-overflow",
+        "layout.text-clip",
+        "layout.overlap-interactive",
+        "color.saturated-hue-budget",
+        "color.entropy",
+        "chrome.header-overload",
+        "attention.single-high",
+        "attention.competing-cta",
+        "attention.weak-primary-cta",
+        "attention.noisy-chrome",
+        "type.min-size",
+        "density.budget",
+        "a11y.focus-visible",
+        "a11y.keyboard-access",
+        "a11y.focus-trap",
+        "a11y.form-label",
+        "a11y.form-error",
+        "a11y.button-state",
+        "a11y.modal-backdrop",
+        "a11y.modal-escape",
+        "a11y.modal-focus",
+        "a11y.modal-semantics",
+        "layout.clipped-control",
+        "layout.hidden-panel",
+        "scheme.no-dark-adapt",
+        "scheme.light-surface",
+        "scheme.dark-logo",
+        "scheme.contrast-regression",
+        "layout.reflow-overflow",
+        "layout.reflow-overlap",
+        "layout.reflow-clip",
+        "layout.reflow-cta",
+        "rtl.align-left",
+        "rtl.overflow-left",
+        "rtl.physical-spacing",
+        "rtl.unmirrored-icon",
+        "rtl.bidi-clip",
+        "rtl.bidi-mix",
+        "motion.reduced-animation",
+        "motion.autoplay-video",
+        "layout.cls",
+        "nav.scent-mismatch",
+        "nav.missing-return",
+        "nav.sibling-hierarchy",
+        "nav.weak-detail-header",
+        "nav.broken-transition",
+        "nav.lost-return",
+        "nav.focus-lost",
+        "judgment.salience.flat-hierarchy",
+        "judgment.lattice.off-grid",
+        "judgment.lattice.rail-fragmentation",
+        "judgment.type.inversion",
+        "judgment.type.sprawl",
+        "judgment.friction.hick",
+        "judgment.friction.fitts",
+        "judgment.friction.chrome-ratio",
+        "judgment.friction.form-fields",
+        "judgment.topology.dead-end",
+        "judgment.topology.diameter",
+        "judgment.topology.deep-primary",
+        "judgment.gestalt.separation",
+        "judgment.gestalt.detached-label",
+        "judgment.balance.lopsided",
+        "judgment.balance.dead-void",
+        "judgment.color.semantic-collision",
+        "judgment.color.accent-competition",
+        "judgment.type.measure",
+        "judgment.type.line-height",
+        "judgment.type.heading-bind",
+        "judgment.clutter.density",
+        "judgment.clutter.nesting",
+        "judgment.safety.destructive-adjacent",
+        "judgment.safety.focus-delta",
+        "judgment.brand.slop",
+        "judgment.grab.corner-anchor",
+        "judgment.grab.scan-rail",
+        "judgment.grab.saccade",
+        "judgment.grab.parafoveal",
+        "judgment.grab.figure-ground",
+        "judgment.grab.icon-align",
+        "judgment.grab.thumb-zone",
+        "judgment.grab.ellipsis",
+        "judgment.coupled.decision-paralysis",
+        "judgment.coupled.visual-soup",
+        "judgment.coupled.misclick-hazard",
+        "judgment.coupled.hierarchy-collapse",
+        "judgment.uncanny.false-bottom",
+        "judgment.uncanny.prison-bar",
+        "judgment.uncanny.spacing-inversion",
+        "judgment.uncanny.false-affordance",
+        "judgment.uncanny.invisible-affordance",
+        "judgment.uncanny.hover-jitter",
+        "judgment.uncanny.headline-orphan",
+        "judgment.uncanny.nested-scroll",
+        "judgment.physics.colorblind-channel",
+        "judgment.physics.chroma-popout",
+        "judgment.physics.elevation-monotonicity",
+        "judgment.physics.halation",
+        "judgment.product.drift",
+        "judgment.product.invariant-conflict"
+      ]
+    },
+    "metrics_snapshot": {
+      "distinct_saturated_hues": 1,
+      "header_action_count": 2,
+      "whitespace_ratio": 0.814,
+      "density": 0.159,
+      "horizontal_overflow_px": 0,
+      "color_entropy": 3.937
+    },
+    "judgment_note": "95% of UX judgment is objective and deterministic once salience, lattice, type, friction, topology, Gestalt grouping, spatial balance, OKLCH harmony, micro-typography, clutter, interaction safety, brand craft, eye-grabbing ergonomics, coupled failure modes, uncanny-feel geometry, and brand-design physics are conditioned on archetype and navigation depth. The remaining 5% is isolated as product_decisions for leads, including unlocked Product/Brand Vector choices. Team constitution stays in eyeline.config.yaml; optional locks live in eyeline.config.json."
+  },
+  "findings": [
+    {
+      "id": "i1",
+      "mark_id": 13,
+      "selector": "#new-summary",
+      "bbox": {
+        "x": 32,
+        "y": 814,
+        "width": 326,
+        "height": 120
+      },
+      "principle_id": "layout.occlusion",
+      "severity": "major",
+      "persona_impact": "On-call engineer triaging production incidents (expert, state: incident_response) while trying to reach \"New incident\": a sticky header, cookie banner, or floating widget is covering a heading, input, or CTA.",
+      "user_impact": "On-call engineer triaging production incidents (expert, state: incident_response) while trying to reach \"New incident\": a sticky header, cookie banner, or floating widget is covering a heading, input, or CTA.",
+      "evidence": "#new-summary received keyboard focus while covered by sticky/fixed chrome \"New incident\".",
+      "concrete_fix": "Offset #new-summary or dismiss/collapse the overlapping chrome.",
+      "resolution_options": [
+        {
+          "id": "occlusion-offset",
+          "summary": "Offset #new-summary or dismiss/collapse the overlapping chrome.",
+          "selector": "#new-summary",
+          "mark_id": 13,
+          "change": {
+            "kind": "layout",
+            "suggestion": "Add scroll padding / sticky offset, or make the banner non-overlapping."
+          },
+          "tradeoff": "Reserving space for the banner reduces above-the-fold content."
+        }
+      ],
+      "source": "deterministic"
+    },
+    {
+      "id": "j1",
+      "mark_id": 4,
+      "selector": "#root > div > div > header > div > button:nth-of-type(1)",
+      "bbox": {
+        "x": 16,
+        "y": 137,
+        "width": 133,
+        "height": 44
+      },
+      "principle_id": "judgment.salience.flat-hierarchy",
+      "severity": "minor",
+      "persona_impact": "On-call engineer triaging production incidents (expert, state: incident_response) while trying to reach \"New incident\": two or more actions share the top of the salience field, so the next step is a coin flip.",
+      "user_impact": "On-call engineer triaging production incidents (expert, state: incident_response) while trying to reach \"New incident\": two or more actions share the top of the salience field, so the next step is a coin flip.",
+      "evidence": "Focal salience is flat: dominance margin 1, normalized entropy 0.9533. Tied actions: New incident; New incident.",
+      "concrete_fix": "Give one action the high-salience treatment and quiet the rest.",
+      "resolution_options": [
+        {
+          "id": "salience-one-primary",
+          "summary": "Give one action the high-salience treatment and quiet the rest.",
+          "selector": "#root > div > div > header > div > button:nth-of-type(1)",
+          "mark_id": 4,
+          "change": {
+            "kind": "hierarchy",
+            "suggestion": "Keep one filled accent CTA; demote siblings to quiet/outline styles."
+          },
+          "tradeoff": "A single primary action can hide a second business goal that still matters."
+        }
+      ],
+      "source": "deterministic"
+    },
+    {
+      "id": "j2",
+      "mark_id": null,
+      "selector": "body",
+      "bbox": null,
+      "principle_id": "judgment.clutter.density",
+      "severity": "minor",
+      "persona_impact": "On-call engineer triaging production incidents (expert, state: incident_response) while trying to reach \"New incident\": box edges multiply until the content sits inside visual noise.",
+      "user_impact": "On-call engineer triaging production incidents (expert, state: incident_response) while trying to reach \"New incident\": box edges multiply until the content sits inside visual noise.",
+      "evidence": "P90 box-edge clutter 9 per 100×100 tile (threshold 6.2).",
+      "concrete_fix": "Restore the cited mathematical invariant on the measured selector.",
+      "resolution_options": [
+        {
+          "id": "v12-restore-invariant",
+          "summary": "Restore the cited mathematical invariant on the measured selector.",
+          "selector": "body",
+          "mark_id": null,
+          "change": {
+            "kind": "layout",
+            "suggestion": "Fix the fold peek, quiet the border, restore common-region spacing, add a click cue, lock hover metrics, rebalance chroma, or realign the locked Product/Brand Vector."
+          },
+          "tradeoff": "A local geometric fix can change density or brand expression; re-check the 95/5 split after the edit."
+        }
+      ],
+      "source": "deterministic"
+    }
+  ],
+  "objective_findings": [
+    {
+      "id": "i1",
+      "mark_id": 13,
+      "selector": "#new-summary",
+      "principle_id": "layout.occlusion",
+      "severity": "major",
+      "evidence": "#new-summary received keyboard focus while covered by sticky/fixed chrome \"New incident\".",
+      "concrete_fix": "Offset #new-summary or dismiss/collapse the overlapping chrome."
+    },
+    {
+      "id": "j1",
+      "mark_id": 4,
+      "selector": "#root > div > div > header > div > button:nth-of-type(1)",
+      "principle_id": "judgment.salience.flat-hierarchy",
+      "severity": "minor",
+      "evidence": "Focal salience is flat: dominance margin 1, normalized entropy 0.9533. Tied actions: New incident; New incident.",
+      "concrete_fix": "Give one action the high-salience treatment and quiet the rest."
+    },
+    {
+      "id": "j2",
+      "mark_id": null,
+      "selector": "body",
+      "principle_id": "judgment.clutter.density",
+      "severity": "minor",
+      "evidence": "P90 box-edge clutter 9 per 100×100 tile (threshold 6.2).",
+      "concrete_fix": "Restore the cited mathematical invariant on the measured selector."
+    }
+  ],
+  "product_decisions": [
+    {
+      "id": "pd-cta-priority",
+      "kind": "cta_priority",
+      "title": "Which action owns primary salience?",
+      "metric": {
+        "name": "dominance_margin",
+        "value": 1,
+        "unit": "p1/p2"
+      },
+      "evidence": "Tied high-salience actions: New incident; New incident. Entropy H_norm=0.9533.",
+      "options": [
+        {
+          "id": "cta-pick-one",
+          "label": "Make \"New incident\" the single primary CTA and demote the rest.",
+          "tradeoff": "A single primary action speeds the default path and hides alternate business goals."
+        },
+        {
+          "id": "cta-split-journeys",
+          "label": "Keep both actions, but split them across sequential steps or distinct journeys.",
+          "tradeoff": "Journey splitting preserves both goals and adds a navigation step."
+        }
+      ],
+      "stakeholder": "product_lead"
+    },
+    {
+      "id": "pd-brand-palette",
+      "kind": "brand_palette",
+      "title": "Intentional high-chroma brand palette vs restrained chrome",
+      "metric": {
+        "name": "mean_oklch_chroma",
+        "value": 0.1212,
+        "unit": "C"
+      },
+      "evidence": "1 hue cluster(s) with mean OKLCH chroma 0.1212. A loud brand palette can be intentional.",
+      "options": [
+        {
+          "id": "palette-keep",
+          "label": "Keep the high-chroma brand accent as the single saturated voice.",
+          "tradeoff": "Brand recognition stays high and secondary chrome must stay quieter."
+        },
+        {
+          "id": "palette-restrain",
+          "label": "Restrain chroma on chrome and keep saturation for the primary CTA only.",
+          "tradeoff": "Scanning gets calmer and the brand mark is less immediate."
+        }
+      ],
+      "stakeholder": "product_lead"
+    },
+    {
+      "id": "pd-audience",
+      "kind": "audience",
+      "title": "Audience expertise vs interface density of explanation",
+      "metric": {
+        "name": "median_type_px",
+        "value": 0.159,
+        "unit": "density"
+      },
+      "evidence": "Measured audience leans mixed. Density 0.159. Lock it once the team agrees who this screen is for.",
+      "options": [
+        {
+          "id": "audience-novice",
+          "label": "Design for novice operators with calmer type and more labels.",
+          "tradeoff": "First-run clarity rises and expert throughput falls."
+        },
+        {
+          "id": "audience-expert",
+          "label": "Design for expert daily operators with compact chrome.",
+          "tradeoff": "Throughput rises and first-run scanning gets harder."
+        }
+      ],
+      "stakeholder": "product_lead",
+      "lock_snippet": "{\"audience\": \"mixed\", \"locked\": [\"audience\"]}",
+      "locked": false
+    },
+    {
+      "id": "pd-density",
+      "kind": "density",
+      "title": "Compact vs spacious density",
+      "metric": {
+        "name": "density",
+        "value": 0.159,
+        "unit": "ratio"
+      },
+      "evidence": "Measured density tier spacious at 0.159.",
+      "options": [
+        {
+          "id": "density-compact",
+          "label": "Lock compact density for power-user triage.",
+          "tradeoff": "More rows fit; scanning cost rises."
+        },
+        {
+          "id": "density-spacious",
+          "label": "Lock spacious density for calm reading.",
+          "tradeoff": "Scanning eases; more scrolling appears."
+        }
+      ],
+      "stakeholder": "product_lead",
+      "lock_snippet": "{\"density\": \"spacious\", \"locked\": [\"density\"]}",
+      "locked": false
+    },
+    {
+      "id": "pd-radius-family",
+      "kind": "radius_family",
+      "title": "Radius family: sharp, soft, round, or pill",
+      "metric": {
+        "name": "median_radius",
+        "value": 8,
+        "unit": "px"
+      },
+      "evidence": "Measured radius family soft at median 8px.",
+      "options": [
+        {
+          "id": "radius-sharp",
+          "label": "Lock a sharp 4–6px Geist-style family.",
+          "tradeoff": "Developer-tool precision rises; consumer softness falls."
+        },
+        {
+          "id": "radius-round",
+          "label": "Lock a rounder consumer family.",
+          "tradeoff": "Approachability rises; dense tables feel looser."
+        }
+      ],
+      "stakeholder": "product_lead",
+      "lock_snippet": "{\"radiusFamily\": \"soft\", \"locked\": [\"radiusFamily\"]}",
+      "locked": false
+    },
+    {
+      "id": "pd-brand-hue",
+      "kind": "brand_hue",
+      "title": "Brand hue vs semantic status channels",
+      "metric": {
+        "name": "brand_hue",
+        "value": 266.4583,
+        "unit": "deg"
+      },
+      "evidence": "Measured primary brand hue 266.4583°. Keep it off success-green and danger-red channels, and keep white-text contrast ≥ 4.5:1.",
+      "options": [
+        {
+          "id": "hue-keep",
+          "label": "Lock the measured brand hue as the single interactive voice.",
+          "tradeoff": "Brand recognition stays high; semantic colors must stay distinct."
+        },
+        {
+          "id": "hue-shift",
+          "label": "Shift the brand hue away from status channels.",
+          "tradeoff": "Status meaning stays clear; the brand mark may change."
+        }
+      ],
+      "stakeholder": "product_lead",
+      "lock_snippet": "{\"brandHue\": 266.4583, \"locked\": [\"brandHue\"]}",
+      "locked": false
+    },
+    {
+      "id": "pd-primary-cta-goal",
+      "kind": "primary_cta_goal",
+      "title": "Which action owns the primary CTA goal?",
+      "metric": {
+        "name": "dominance_margin",
+        "value": 1,
+        "unit": "p1/p2"
+      },
+      "evidence": "Measured primary CTA goal \"New incident\".",
+      "options": [
+        {
+          "id": "cta-lock-measured",
+          "label": "Lock \"New incident\" as the primary CTA goal.",
+          "tradeoff": "Salience stays stable across PRs; alternate goals must stay quieter."
+        },
+        {
+          "id": "cta-relock",
+          "label": "Choose a different primary goal and restyle salience to match.",
+          "tradeoff": "The business goal can change; every competing control must be demoted."
+        }
+      ],
+      "stakeholder": "product_lead",
+      "lock_snippet": "{\"primaryCtaGoal\": \"New incident\", \"locked\": [\"primaryCtaGoal\"]}",
+      "locked": false
+    }
+  ],
+  "judgment": {
+    "thesis": "95% of UX judgment is objective and deterministic once salience, lattice, type, friction, topology, Gestalt grouping, spatial balance, OKLCH harmony, micro-typography, clutter, interaction safety, brand-craft fingerprints, corner-anchor scanability, coupled interactions, uncanny-feel geometry, and brand-design physics are conditioned on screen archetype and navigation depth. The remaining 5% is isolated as product_decisions for leads, including unlocked Product/Brand Vector choices.",
+    "archetype": "app_dashboard",
+    "nav_depth": 0,
+    "salience": {
+      "entropy_norm": 0.9533,
+      "dominance_margin": 1,
+      "competing_tie": true,
+      "tied_actions": [
+        "New incident",
+        "New incident"
+      ]
+    },
+    "lattice": {
+      "grid_px": 4,
+      "residual_l1": 0.2542,
+      "residual_norm": 0.1271,
+      "rail_count": 6,
+      "fragmentation": 0
+    },
+    "typography": {
+      "inversions": 0,
+      "style_entropy_norm": 0.7744,
+      "inversion_pairs": []
+    },
+    "friction": {
+      "max_hick_bits": 2.8074,
+      "fitts_index": 2.9635,
+      "chrome_to_content": 0.1256,
+      "form_field_count": 5
+    },
+    "topology": {
+      "graphPresent": false,
+      "nodeCount": 0,
+      "edgeCount": 0,
+      "sinkCount": 0,
+      "deadEndCount": 0,
+      "diameter": 0,
+      "primaryActionDepth": null,
+      "currentDepth": 0
+    },
+    "judgment_ms": 13
+  },
+  "metrics": {
+    "url": "http://127.0.0.1:4175/incidents/new",
+    "title": "Relay · New incident",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "documentSize": {
+      "width": 390,
+      "height": 1142
+    },
+    "horizontalOverflowPx": 0,
+    "whitespaceRatio": 0.814,
+    "density": 0.159,
+    "visibleNodeCount": 29,
+    "interactiveCount": 12,
+    "headerActionCount": 2,
+    "distinctSaturatedHues": 1,
+    "saturatedHueBuckets": [
+      7
+    ],
+    "colorEntropy": 3.937,
+    "uniqueColorCount": 402,
+    "axeViolationCount": 0,
+    "extractMs": 20,
+    "domNodeCount": 66,
+    "shadowRootCount": 0
+  },
+  "archetype": "app_dashboard",
+  "marks": [
+    {
+      "mark_id": 1,
+      "selector": "#root > div > aside > nav > a:nth-of-type(1)",
+      "name": "Incidents",
+      "attention_tier": "low",
+      "bbox": {
+        "x": 16,
+        "y": 64,
+        "width": 89,
+        "height": 44
+      }
+    },
+    {
+      "mark_id": 2,
+      "selector": "#root > div > aside > nav > a:nth-of-type(2)",
+      "name": "On call",
+      "attention_tier": "low",
+      "bbox": {
+        "x": 113,
+        "y": 64,
+        "width": 72.3,
+        "height": 44
+      }
+    },
+    {
+      "mark_id": 3,
+      "selector": "#root > div > aside > nav > a:nth-of-type(3)",
+      "name": "New incident",
+      "attention_tier": "medium",
+      "bbox": {
+        "x": 193.2,
+        "y": 64,
+        "width": 123,
+        "height": 44
+      }
+    },
+    {
+      "mark_id": 4,
+      "selector": "#root > div > div > header > div > button:nth-of-type(1)",
+      "name": "New incident",
+      "attention_tier": "high",
+      "bbox": {
+        "x": 16,
+        "y": 137,
+        "width": 133,
+        "height": 44
+      }
+    },
+    {
+      "mark_id": 5,
+      "selector": "#root > div > div > header > div > button:nth-of-type(2)",
+      "name": "Light theme",
+      "attention_tier": "low",
+      "bbox": {
+        "x": 157,
+        "y": 137,
+        "width": 119.2,
+        "height": 44
+      }
+    },
+    {
+      "mark_id": 6,
+      "selector": "#main > nav > a",
+      "name": "Incidents",
+      "attention_tier": "low",
+      "bbox": {
+        "x": 16,
+        "y": 218,
+        "width": 60.7,
+        "height": 44
+      }
+    },
+    {
+      "mark_id": 7,
+      "selector": "#main > div > h1",
+      "name": "New incident",
+      "attention_tier": "medium",
+      "bbox": {
+        "x": 16,
+        "y": 286,
+        "width": 358,
+        "height": 35
+      }
+    },
+    {
+      "mark_id": 8,
+      "selector": "#new-title",
+      "name": "input",
+      "attention_tier": "low",
+      "bbox": {
+        "x": 32,
+        "y": 443,
+        "width": 326,
+        "height": 44
+      }
+    },
+    {
+      "mark_id": 9,
+      "selector": "#new-service",
+      "name": "payments-apisearch-indexerauth-gateway",
+      "attention_tier": "medium",
+      "bbox": {
+        "x": 32,
+        "y": 561,
+        "width": 326,
+        "height": 44
+      }
+    },
+    {
+      "mark_id": 10,
+      "selector": "#new-severity",
+      "name": "SEV-1SEV-2SEV-3SEV-4",
+      "attention_tier": "medium",
+      "bbox": {
+        "x": 32,
+        "y": 650,
+        "width": 326,
+        "height": 44
+      }
+    },
+    {
+      "mark_id": 11,
+      "selector": "#new-owner",
+      "name": "Maya ChenJonah OkonkwoPriya ShahLuis OrtegaHannah BergKenji WatanabeAmira SolThe",
+      "attention_tier": "low",
+      "bbox": {
+        "x": 32,
+        "y": 739,
+        "width": 326,
+        "height": 44
+      }
+    },
+    {
+      "mark_id": 12,
+      "selector": "#root > div > div > div > button",
+      "name": "New incident",
+      "attention_tier": "high",
+      "bbox": {
+        "x": 16,
+        "y": 784,
+        "width": 358,
+        "height": 44
+      }
+    },
+    {
+      "mark_id": 13,
+      "selector": "#new-summary",
+      "name": "textarea",
+      "attention_tier": "low",
+      "bbox": {
+        "x": 32,
+        "y": 828,
+        "width": 326,
+        "height": 120
+      }
+    }
+  ],
+  "timings": {
+    "launchMs": 194,
+    "loadMs": 584,
+    "extractMs": 20,
+    "layer1Ms": 22,
+    "layer2Ms": 1,
+    "annotateMs": 48,
+    "vlmMs": 0,
+    "interactiveMs": 53,
+    "judgmentMs": 13,
+    "totalMs": 2722
+  },
+  "artifacts": {
+    "outDir": "/workspace/benchmarks/abc_v12/arm_c/eyeline_runs/iter2/create-mobile",
+    "screenshotPath": "/workspace/benchmarks/abc_v12/arm_c/eyeline_runs/iter2/create-mobile/screenshot.png",
+    "somPath": "/workspace/benchmarks/abc_v12/arm_c/eyeline_runs/iter2/create-mobile/som.png",
+    "annotatedPath": "/workspace/benchmarks/abc_v12/arm_c/eyeline_runs/iter2/create-mobile/annotated.png",
+    "reportPath": "/workspace/benchmarks/abc_v12/arm_c/eyeline_runs/iter2/create-mobile/report.json"
+  }
+}

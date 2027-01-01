@@ -1,0 +1,486 @@
+{
+  "target": "http://127.0.0.1:4175/",
+  "viewport": {
+    "name": "mobile",
+    "width": 390,
+    "height": 844
+  },
+  "color_scheme": "both",
+  "reflow": false,
+  "rtl": false,
+  "reduced_motion": false,
+  "preset": "saas-dashboard",
+  "deterministic_only": true,
+  "vlm_used": false,
+  "annotated_image_path": "/workspace/benchmarks/abc_v12/arm_c/eyeline_runs/final/home-mobile-interactive/annotated.png",
+  "judgment_note": "95% of UX judgment is objective and deterministic once salience, lattice, type, friction, topology, Gestalt grouping, spatial balance, OKLCH harmony, micro-typography, clutter, interaction safety, brand craft, eye-grabbing ergonomics, coupled failure modes, uncanny-feel geometry, and brand-design physics are conditioned on archetype and navigation depth. The remaining 5% is isolated as product_decisions for leads, including unlocked Product/Brand Vector choices. Team constitution stays in eyeline.config.yaml; optional locks live in eyeline.config.json.",
+  "context_brief": {
+    "viewport": {
+      "name": "mobile",
+      "width": 390,
+      "height": 844
+    },
+    "archetype": "app_dashboard",
+    "layout": {
+      "structure": "sidebar / main",
+      "regions": [
+        {
+          "id": "sidebar-1",
+          "role": "sidebar",
+          "priority": "chrome",
+          "bbox": {
+            "x": 0,
+            "y": 0,
+            "width": 390,
+            "height": 93
+          },
+          "selector": "#root > div > aside",
+          "attention_share": 0.213,
+          "element_count": 5,
+          "label": "Sidebar"
+        },
+        {
+          "id": "main-2",
+          "role": "main",
+          "priority": "primary",
+          "bbox": {
+            "x": 0,
+            "y": 154,
+            "width": 390,
+            "height": 2361
+          },
+          "selector": "#main",
+          "attention_share": 0.494,
+          "element_count": 99,
+          "label": "Main"
+        }
+      ],
+      "primary_region": "main-2",
+      "secondary_regions": []
+    },
+    "attention_distribution": {
+      "high": [
+        {
+          "mark_id": 4,
+          "selector": "#root > div > div > div > div > button:nth-of-type(1)",
+          "name": "New incident",
+          "weight": 0.715
+        }
+      ],
+      "medium_count": 5,
+      "low_count": 6,
+      "chrome_share": 0.213,
+      "content_share": 0.787
+    },
+    "persona": {
+      "id": "oncall",
+      "role": "On-call engineer triaging production incidents",
+      "expertise": "expert",
+      "state": "incident_response",
+      "primary_goal": "Find the active incident, understand impact, and take the next safe action."
+    },
+    "workflow": {
+      "id": "triage",
+      "primary_cta": "New incident",
+      "max_competing_high_attention": 2,
+      "route": "/",
+      "persona_id": "oncall"
+    },
+    "user_goal": "On-call engineer triaging production incidents in incident_response is trying to Find the active incident, understand impact, and take the next safe action. Primary action: New incident.",
+    "screen_intent": "Incidents: Main should help the user complete \"New incident\".",
+    "constitution": {
+      "preset": "saas-dashboard",
+      "budgets": {
+        "max_distinct_saturated_hues": 3,
+        "max_header_actions": 8,
+        "min_contrast": 4.5,
+        "max_density": 0.86,
+        "min_touch_target": 24,
+        "max_high_attention_elements": 2,
+        "min_font_size": 12,
+        "max_color_entropy": 5,
+        "density_tier": "comfortable"
+      },
+      "principle_ids": [
+        "a11y.contrast.needs-visual-check",
+        "layout.occlusion",
+        "layout.mobile-spacing",
+        "a11y.contrast.aa",
+        "a11y.target-size",
+        "layout.horizontal-overflow",
+        "layout.text-clip",
+        "layout.overlap-interactive",
+        "color.saturated-hue-budget",
+        "color.entropy",
+        "chrome.header-overload",
+        "attention.single-high",
+        "attention.competing-cta",
+        "attention.weak-primary-cta",
+        "attention.noisy-chrome",
+        "type.min-size",
+        "density.budget",
+        "a11y.focus-visible",
+        "a11y.keyboard-access",
+        "a11y.focus-trap",
+        "a11y.form-label",
+        "a11y.form-error",
+        "a11y.button-state",
+        "a11y.modal-backdrop",
+        "a11y.modal-escape",
+        "a11y.modal-focus",
+        "a11y.modal-semantics",
+        "layout.clipped-control",
+        "layout.hidden-panel",
+        "scheme.no-dark-adapt",
+        "scheme.light-surface",
+        "scheme.dark-logo",
+        "scheme.contrast-regression",
+        "layout.reflow-overflow",
+        "layout.reflow-overlap",
+        "layout.reflow-clip",
+        "layout.reflow-cta",
+        "rtl.align-left",
+        "rtl.overflow-left",
+        "rtl.physical-spacing",
+        "rtl.unmirrored-icon",
+        "rtl.bidi-clip",
+        "rtl.bidi-mix",
+        "motion.reduced-animation",
+        "motion.autoplay-video",
+        "layout.cls",
+        "nav.scent-mismatch",
+        "nav.missing-return",
+        "nav.sibling-hierarchy",
+        "nav.weak-detail-header",
+        "nav.broken-transition",
+        "nav.lost-return",
+        "nav.focus-lost",
+        "judgment.salience.flat-hierarchy",
+        "judgment.lattice.off-grid",
+        "judgment.lattice.rail-fragmentation",
+        "judgment.type.inversion",
+        "judgment.type.sprawl",
+        "judgment.friction.hick",
+        "judgment.friction.fitts",
+        "judgment.friction.chrome-ratio",
+        "judgment.friction.form-fields",
+        "judgment.topology.dead-end",
+        "judgment.topology.diameter",
+        "judgment.topology.deep-primary",
+        "judgment.gestalt.separation",
+        "judgment.gestalt.detached-label",
+        "judgment.balance.lopsided",
+        "judgment.balance.dead-void",
+        "judgment.color.semantic-collision",
+        "judgment.color.accent-competition",
+        "judgment.type.measure",
+        "judgment.type.line-height",
+        "judgment.type.heading-bind",
+        "judgment.clutter.density",
+        "judgment.clutter.nesting",
+        "judgment.safety.destructive-adjacent",
+        "judgment.safety.focus-delta",
+        "judgment.brand.slop",
+        "judgment.grab.corner-anchor",
+        "judgment.grab.scan-rail",
+        "judgment.grab.saccade",
+        "judgment.grab.parafoveal",
+        "judgment.grab.figure-ground",
+        "judgment.grab.icon-align",
+        "judgment.grab.thumb-zone",
+        "judgment.grab.ellipsis",
+        "judgment.coupled.decision-paralysis",
+        "judgment.coupled.visual-soup",
+        "judgment.coupled.misclick-hazard",
+        "judgment.coupled.hierarchy-collapse",
+        "judgment.uncanny.false-bottom",
+        "judgment.uncanny.prison-bar",
+        "judgment.uncanny.spacing-inversion",
+        "judgment.uncanny.false-affordance",
+        "judgment.uncanny.invisible-affordance",
+        "judgment.uncanny.hover-jitter",
+        "judgment.uncanny.headline-orphan",
+        "judgment.uncanny.nested-scroll",
+        "judgment.physics.colorblind-channel",
+        "judgment.physics.chroma-popout",
+        "judgment.physics.elevation-monotonicity",
+        "judgment.physics.halation",
+        "judgment.product.drift",
+        "judgment.product.invariant-conflict"
+      ]
+    },
+    "metrics_snapshot": {
+      "distinct_saturated_hues": 1,
+      "header_action_count": 0,
+      "whitespace_ratio": 0.844,
+      "density": 0.164,
+      "horizontal_overflow_px": 0,
+      "color_entropy": 3.933
+    },
+    "judgment_note": "95% of UX judgment is objective and deterministic once salience, lattice, type, friction, topology, Gestalt grouping, spatial balance, OKLCH harmony, micro-typography, clutter, interaction safety, brand craft, eye-grabbing ergonomics, coupled failure modes, uncanny-feel geometry, and brand-design physics are conditioned on archetype and navigation depth. The remaining 5% is isolated as product_decisions for leads, including unlocked Product/Brand Vector choices. Team constitution stays in eyeline.config.yaml; optional locks live in eyeline.config.json."
+  },
+  "findings": [],
+  "objective_findings": [],
+  "product_decisions": [
+    {
+      "id": "pd-brand-hue",
+      "kind": "brand_hue",
+      "title": "Brand hue vs semantic status channels",
+      "metric": {
+        "name": "brand_hue",
+        "value": 266.4583,
+        "unit": "deg"
+      },
+      "evidence": "Measured primary brand hue 266.4583°. Keep it off success-green and danger-red channels, and keep white-text contrast ≥ 4.5:1.",
+      "options": [
+        {
+          "id": "hue-keep",
+          "label": "Lock the measured brand hue as the single interactive voice.",
+          "tradeoff": "Brand recognition stays high; semantic colors must stay distinct."
+        },
+        {
+          "id": "hue-shift",
+          "label": "Shift the brand hue away from status channels.",
+          "tradeoff": "Status meaning stays clear; the brand mark may change."
+        }
+      ],
+      "stakeholder": "product_lead",
+      "lock_snippet": "{\"brandHue\": 266.4583, \"locked\": [\"brandHue\"]}",
+      "locked": false
+    }
+  ],
+  "judgment": {
+    "thesis": "95% of UX judgment is objective and deterministic once salience, lattice, type, friction, topology, Gestalt grouping, spatial balance, OKLCH harmony, micro-typography, clutter, interaction safety, brand-craft fingerprints, corner-anchor scanability, coupled interactions, uncanny-feel geometry, and brand-design physics are conditioned on screen archetype and navigation depth. The remaining 5% is isolated as product_decisions for leads, including unlocked Product/Brand Vector choices.",
+    "archetype": "app_dashboard",
+    "nav_depth": 0,
+    "salience": {
+      "entropy_norm": 0.9684,
+      "dominance_margin": 2.1723,
+      "competing_tie": false,
+      "tied_actions": []
+    },
+    "lattice": {
+      "grid_px": 4,
+      "residual_l1": 0.3625,
+      "residual_norm": 0.1812,
+      "rail_count": 8,
+      "fragmentation": 0.25
+    },
+    "typography": {
+      "inversions": 0,
+      "style_entropy_norm": 0.8614,
+      "inversion_pairs": []
+    },
+    "friction": {
+      "max_hick_bits": 2.8074,
+      "fitts_index": 1.9288,
+      "chrome_to_content": 0.0238,
+      "form_field_count": 4
+    },
+    "topology": {
+      "graphPresent": false,
+      "nodeCount": 0,
+      "edgeCount": 0,
+      "sinkCount": 0,
+      "deadEndCount": 0,
+      "diameter": 0,
+      "primaryActionDepth": null,
+      "currentDepth": 0
+    },
+    "judgment_ms": 11
+  },
+  "metrics": {
+    "url": "http://127.0.0.1:4175/",
+    "title": "Relay · Incidents",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "documentSize": {
+      "width": 390,
+      "height": 2515
+    },
+    "horizontalOverflowPx": 0,
+    "whitespaceRatio": 0.844,
+    "density": 0.164,
+    "visibleNodeCount": 30,
+    "interactiveCount": 11,
+    "headerActionCount": 0,
+    "distinctSaturatedHues": 1,
+    "saturatedHueBuckets": [
+      7
+    ],
+    "colorEntropy": 3.933,
+    "uniqueColorCount": 366,
+    "axeViolationCount": 0,
+    "extractMs": 21,
+    "domNodeCount": 118,
+    "shadowRootCount": 0
+  },
+  "archetype": "app_dashboard",
+  "marks": [
+    {
+      "mark_id": 1,
+      "selector": "#root > div > aside > nav > a:nth-of-type(1)",
+      "name": "Incidents",
+      "attention_tier": "medium",
+      "bbox": {
+        "x": 12,
+        "y": 40,
+        "width": 90.2,
+        "height": 44
+      }
+    },
+    {
+      "mark_id": 2,
+      "selector": "#root > div > aside > nav > a:nth-of-type(2)",
+      "name": "On call",
+      "attention_tier": "low",
+      "bbox": {
+        "x": 106.2,
+        "y": 40,
+        "width": 68.3,
+        "height": 44
+      }
+    },
+    {
+      "mark_id": 3,
+      "selector": "#root > div > aside > nav > a:nth-of-type(3)",
+      "name": "New incident",
+      "attention_tier": "low",
+      "bbox": {
+        "x": 178.4,
+        "y": 40,
+        "width": 111.8,
+        "height": 44
+      }
+    },
+    {
+      "mark_id": 4,
+      "selector": "#root > div > div > div > div > button:nth-of-type(1)",
+      "name": "New incident",
+      "attention_tier": "high",
+      "bbox": {
+        "x": 16,
+        "y": 101,
+        "width": 133,
+        "height": 44
+      }
+    },
+    {
+      "mark_id": 5,
+      "selector": "#root > div > div > div > div > button:nth-of-type(2)",
+      "name": "Light theme",
+      "attention_tier": "low",
+      "bbox": {
+        "x": 157,
+        "y": 101,
+        "width": 119.2,
+        "height": 44
+      }
+    },
+    {
+      "mark_id": 6,
+      "selector": "#main > div > h1",
+      "name": "Incidents",
+      "attention_tier": "medium",
+      "bbox": {
+        "x": 16,
+        "y": 170,
+        "width": 358,
+        "height": 35
+      }
+    },
+    {
+      "mark_id": 7,
+      "selector": "#incident-search",
+      "name": "input",
+      "attention_tier": "low",
+      "bbox": {
+        "x": 16,
+        "y": 299,
+        "width": 173,
+        "height": 44
+      }
+    },
+    {
+      "mark_id": 8,
+      "selector": "#filter-status",
+      "name": "All statusesTriggeredAcknowledgedMitigatedResolved",
+      "attention_tier": "medium",
+      "bbox": {
+        "x": 201,
+        "y": 299,
+        "width": 173,
+        "height": 44
+      }
+    },
+    {
+      "mark_id": 9,
+      "selector": "#filter-severity",
+      "name": "All severitiesSEV-1SEV-2SEV-3SEV-4",
+      "attention_tier": "medium",
+      "bbox": {
+        "x": 16,
+        "y": 384,
+        "width": 173,
+        "height": 44
+      }
+    },
+    {
+      "mark_id": 10,
+      "selector": "#filter-service",
+      "name": "All servicespayments-apisearch-indexerauth-gateway",
+      "attention_tier": "medium",
+      "bbox": {
+        "x": 201,
+        "y": 384,
+        "width": 173,
+        "height": 44
+      }
+    },
+    {
+      "mark_id": 11,
+      "selector": "#main > button",
+      "name": "Reset filters",
+      "attention_tier": "low",
+      "bbox": {
+        "x": 16,
+        "y": 512,
+        "width": 116.9,
+        "height": 44
+      }
+    },
+    {
+      "mark_id": 12,
+      "selector": "#main > ul > li:nth-of-type(1) > article > a",
+      "name": "Card capture timeouts on EU checkout",
+      "attention_tier": "low",
+      "bbox": {
+        "x": 32,
+        "y": 818.5,
+        "width": 133.2,
+        "height": 44
+      }
+    }
+  ],
+  "timings": {
+    "launchMs": 184,
+    "loadMs": 590,
+    "extractMs": 21,
+    "layer1Ms": 23,
+    "layer2Ms": 1,
+    "annotateMs": 48,
+    "vlmMs": 0,
+    "interactiveMs": 58,
+    "judgmentMs": 11,
+    "totalMs": 2754
+  },
+  "artifacts": {
+    "outDir": "/workspace/benchmarks/abc_v12/arm_c/eyeline_runs/final/home-mobile-interactive",
+    "screenshotPath": "/workspace/benchmarks/abc_v12/arm_c/eyeline_runs/final/home-mobile-interactive/screenshot.png",
+    "somPath": "/workspace/benchmarks/abc_v12/arm_c/eyeline_runs/final/home-mobile-interactive/som.png",
+    "annotatedPath": "/workspace/benchmarks/abc_v12/arm_c/eyeline_runs/final/home-mobile-interactive/annotated.png",
+    "reportPath": "/workspace/benchmarks/abc_v12/arm_c/eyeline_runs/final/home-mobile-interactive/report.json"
+  }
+}
