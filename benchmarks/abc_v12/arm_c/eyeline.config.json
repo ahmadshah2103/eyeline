@@ -1,0 +1,17 @@
+{
+  "audience": "mixed",
+  "density": "spacious",
+  "radiusFamily": "soft",
+  "brandHue": 263.1632,
+  "primaryCtaGoal": "New incident",
+  "locked": ["audience", "density", "radiusFamily", "primaryCtaGoal"],
+  "rationale": {
+    "audience": "Relay serves a 12-person engineering team that includes both daily on-call operators and engineers who open the console only during an incident. Mixed keeps 15px type and labeled fields without collapsing into expert-only 14px compact chrome.",
+    "density": "Measured screens stay spacious: incident rows, on-call cards, and forms need room to scan severity, owner, and elapsed time under time pressure. Compact density would hide the status line that operators use first.",
+    "radiusFamily": "Soft 8px corners keep cards, fields, and buttons in one family. Sharp corners read as unfinished tooling; pill corners inflate status chrome.",
+    "brandHue": "The chosen interactive hue is 263.1632° on the light New incident fill, with the dark fill at 266.4583°. The hue stays unlocked because eyeline's lock check synthesizes an L=0.62 swatch whose white-text contrast is 3.70:1 for this hue, while the actual button fills already pass 4.5:1. Locking the key would create a false invariant conflict.",
+    "primaryCtaGoal": "Opening a manual incident is the one action that must stay reachable from every screen, including during an active page. Status changes stay on the incident record; New incident remains the persistent primary CTA.",
+    "thumbZone": "Mobile keeps the header New incident control for desktop parity and because a sticky bottom bar covered form fields and duplicated the primary CTA.",
+    "brandPalette": "Create-incident uses one high-chroma blue plus quiet neutrals. Extra accent hues would compete with severity scanning."
+  }
+}

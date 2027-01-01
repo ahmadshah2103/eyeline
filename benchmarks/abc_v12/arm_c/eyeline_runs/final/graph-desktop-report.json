@@ -1,0 +1,1266 @@
+{
+  "target": "http://127.0.0.1:4175/",
+  "graphPath": "/workspace/benchmarks/abc_v12/arm_c/eyeline_runs/final/graph-desktop.json",
+  "graph": {
+    "version": 1,
+    "entry": "http://127.0.0.1:4175/#nav:incidents|h1:incidents",
+    "updatedAt": "2027-01-01T21:33:55.205Z",
+    "nodes": {
+      "http://127.0.0.1:4175/#nav:incidents|h1:incidents": {
+        "id": "http://127.0.0.1:4175/#nav:incidents|h1:incidents",
+        "url": "http://127.0.0.1:4175/",
+        "trigger": null,
+        "depth": 0,
+        "title": "Relay · Incidents",
+        "h1": "Incidents",
+        "dialogTitle": null,
+        "selectedTab": null,
+        "activeNav": "Incidents",
+        "landmarks": [
+          {
+            "role": "aside",
+            "label": "RelayIncidentsOn callNew incident"
+          },
+          {
+            "role": "nav",
+            "label": "Primary"
+          },
+          {
+            "role": "main",
+            "label": "IncidentsActive and recent production incidents "
+          }
+        ],
+        "primaryActions": [
+          {
+            "label": "Skip to content",
+            "selector": "html > body > div > a",
+            "role": "link"
+          },
+          {
+            "label": "Incidents",
+            "selector": "body > div > div > aside > nav > a:nth-of-type(1)",
+            "role": "link"
+          },
+          {
+            "label": "On call",
+            "selector": "body > div > div > aside > nav > a:nth-of-type(2)",
+            "role": "link"
+          },
+          {
+            "label": "New incident",
+            "selector": "body > div > div > aside > nav > a:nth-of-type(3)",
+            "role": "link"
+          },
+          {
+            "label": "New incident",
+            "selector": "div > div > div > div > div > button:nth-of-type(1)",
+            "role": "button"
+          },
+          {
+            "label": "Dark theme",
+            "selector": "div > div > div > div > div > button:nth-of-type(2)",
+            "role": "button"
+          },
+          {
+            "label": "Reset filters",
+            "selector": "body > div > div > div > main > button",
+            "role": "button"
+          },
+          {
+            "label": "Card capture timeouts on EU checkout",
+            "selector": "div > main > ul > li:nth-of-type(1) > article > a",
+            "role": "link"
+          }
+        ],
+        "hierarchy": {
+          "h1Size": 28,
+          "h1Weight": 650,
+          "primaryCtaLabel": "Incidents",
+          "primaryCtaProminence": 24.375,
+          "navChromeWeight": 24.375,
+          "navChromeSize": 15
+        },
+        "returnPaths": {
+          "breadcrumb": false,
+          "backControl": false,
+          "activeNav": true
+        },
+        "visitedAt": "2027-01-01T21:32:37.582Z"
+      },
+      "http://127.0.0.1:4175/on-call#nav:on-call|h1:on-call": {
+        "id": "http://127.0.0.1:4175/on-call#nav:on-call|h1:on-call",
+        "url": "http://127.0.0.1:4175/on-call",
+        "trigger": "On call",
+        "depth": 1,
+        "title": "Relay · On call",
+        "h1": "On call",
+        "dialogTitle": null,
+        "selectedTab": null,
+        "activeNav": "On call",
+        "landmarks": [
+          {
+            "role": "aside",
+            "label": "RelayIncidentsOn callNew incident"
+          },
+          {
+            "role": "nav",
+            "label": "Primary"
+          },
+          {
+            "role": "main",
+            "label": "On callCurrent primary and secondary coverage fo"
+          }
+        ],
+        "primaryActions": [
+          {
+            "label": "Skip to content",
+            "selector": "html > body > div > a",
+            "role": "link"
+          },
+          {
+            "label": "Incidents",
+            "selector": "body > div > div > aside > nav > a:nth-of-type(1)",
+            "role": "link"
+          },
+          {
+            "label": "On call",
+            "selector": "body > div > div > aside > nav > a:nth-of-type(2)",
+            "role": "link"
+          },
+          {
+            "label": "New incident",
+            "selector": "body > div > div > aside > nav > a:nth-of-type(3)",
+            "role": "link"
+          },
+          {
+            "label": "New incident",
+            "selector": "div > div > div > div > div > button:nth-of-type(1)",
+            "role": "button"
+          },
+          {
+            "label": "Dark theme",
+            "selector": "div > div > div > div > div > button:nth-of-type(2)",
+            "role": "button"
+          },
+          {
+            "label": "Save override",
+            "selector": "div > div > main > section > form > button",
+            "role": "button"
+          }
+        ],
+        "hierarchy": {
+          "h1Size": 28,
+          "h1Weight": 650,
+          "primaryCtaLabel": "On call",
+          "primaryCtaProminence": 24.375,
+          "navChromeWeight": 24.375,
+          "navChromeSize": 15
+        },
+        "returnPaths": {
+          "breadcrumb": false,
+          "backControl": false,
+          "activeNav": true
+        },
+        "visitedAt": "2027-01-01T21:32:38.382Z"
+      },
+      "http://127.0.0.1:4175/incidents/new#nav:new-incident|h1:new-incident": {
+        "id": "http://127.0.0.1:4175/incidents/new#nav:new-incident|h1:new-incident",
+        "url": "http://127.0.0.1:4175/incidents/new",
+        "trigger": "New incident",
+        "depth": 1,
+        "title": "Relay · New incident",
+        "h1": "New incident",
+        "dialogTitle": null,
+        "selectedTab": null,
+        "activeNav": "New incident",
+        "landmarks": [
+          {
+            "role": "aside",
+            "label": "RelayIncidentsOn callNew incident"
+          },
+          {
+            "role": "nav",
+            "label": "Primary"
+          },
+          {
+            "role": "main",
+            "label": "Incidents/New incidentNew incidentOpen a manual "
+          },
+          {
+            "role": "nav",
+            "label": "Breadcrumb"
+          }
+        ],
+        "primaryActions": [
+          {
+            "label": "Skip to content",
+            "selector": "html > body > div > a",
+            "role": "link"
+          },
+          {
+            "label": "Incidents",
+            "selector": "body > div > div > aside > nav > a:nth-of-type(1)",
+            "role": "link"
+          },
+          {
+            "label": "On call",
+            "selector": "body > div > div > aside > nav > a:nth-of-type(2)",
+            "role": "link"
+          },
+          {
+            "label": "New incident",
+            "selector": "body > div > div > aside > nav > a:nth-of-type(3)",
+            "role": "link"
+          },
+          {
+            "label": "New incident",
+            "selector": "div > div > div > div > div > button:nth-of-type(1)",
+            "role": "button"
+          },
+          {
+            "label": "Dark theme",
+            "selector": "div > div > div > div > div > button:nth-of-type(2)",
+            "role": "button"
+          },
+          {
+            "label": "Incidents",
+            "selector": "div > div > div > main > nav > a",
+            "role": "link"
+          },
+          {
+            "label": "Create incident",
+            "selector": "div > div > div > main > form > button",
+            "role": "button"
+          }
+        ],
+        "hierarchy": {
+          "h1Size": 28,
+          "h1Weight": 650,
+          "primaryCtaLabel": "New incident",
+          "primaryCtaProminence": 24.375,
+          "navChromeWeight": 24.375,
+          "navChromeSize": 15
+        },
+        "returnPaths": {
+          "breadcrumb": true,
+          "backControl": false,
+          "activeNav": true
+        },
+        "visitedAt": "2027-01-01T21:32:38.893Z"
+      },
+      "http://127.0.0.1:4175/incidents/INC-1842#nav:incidents|h1:card-capture-timeouts-on-eu-checkout": {
+        "id": "http://127.0.0.1:4175/incidents/INC-1842#nav:incidents|h1:card-capture-timeouts-on-eu-checkout",
+        "url": "http://127.0.0.1:4175/incidents/INC-1842",
+        "trigger": "Card capture timeouts on EU checkout",
+        "depth": 1,
+        "title": "Relay · Card capture timeouts on EU checkout",
+        "h1": "Card capture timeouts on EU checkout",
+        "dialogTitle": null,
+        "selectedTab": null,
+        "activeNav": "Incidents",
+        "landmarks": [
+          {
+            "role": "aside",
+            "label": "RelayIncidentsOn callNew incident"
+          },
+          {
+            "role": "nav",
+            "label": "Primary"
+          },
+          {
+            "role": "main",
+            "label": "Incidents/INC-1842Card capture timeouts on EU ch"
+          },
+          {
+            "role": "nav",
+            "label": "Breadcrumb"
+          }
+        ],
+        "primaryActions": [
+          {
+            "label": "Skip to content",
+            "selector": "html > body > div > a",
+            "role": "link"
+          },
+          {
+            "label": "Incidents",
+            "selector": "body > div > div > aside > nav > a:nth-of-type(1)",
+            "role": "link"
+          },
+          {
+            "label": "On call",
+            "selector": "body > div > div > aside > nav > a:nth-of-type(2)",
+            "role": "link"
+          },
+          {
+            "label": "New incident",
+            "selector": "body > div > div > aside > nav > a:nth-of-type(3)",
+            "role": "link"
+          },
+          {
+            "label": "New incident",
+            "selector": "div > div > div > div > div > button:nth-of-type(1)",
+            "role": "button"
+          },
+          {
+            "label": "Dark theme",
+            "selector": "div > div > div > div > div > button:nth-of-type(2)",
+            "role": "button"
+          },
+          {
+            "label": "Incidents",
+            "selector": "div > div > div > main > nav > a",
+            "role": "link"
+          },
+          {
+            "label": "Post update",
+            "selector": "div > main > div:nth-of-type(3) > section:nth-of-type(1) > form > button",
+            "role": "button"
+          }
+        ],
+        "hierarchy": {
+          "h1Size": 28,
+          "h1Weight": 650,
+          "primaryCtaLabel": "Incidents",
+          "primaryCtaProminence": 24.375,
+          "navChromeWeight": 24.375,
+          "navChromeSize": 15
+        },
+        "returnPaths": {
+          "breadcrumb": true,
+          "backControl": false,
+          "activeNav": true
+        },
+        "visitedAt": "2027-01-01T21:32:43.930Z"
+      },
+      "http://127.0.0.1:4175/incidents/INC-1841#nav:incidents|h1:indexer-lag-above-12-minutes": {
+        "id": "http://127.0.0.1:4175/incidents/INC-1841#nav:incidents|h1:indexer-lag-above-12-minutes",
+        "url": "http://127.0.0.1:4175/incidents/INC-1841",
+        "trigger": "Indexer lag above 12 minutes",
+        "depth": 1,
+        "title": "Relay · Indexer lag above 12 minutes",
+        "h1": "Indexer lag above 12 minutes",
+        "dialogTitle": null,
+        "selectedTab": null,
+        "activeNav": "Incidents",
+        "landmarks": [
+          {
+            "role": "aside",
+            "label": "RelayIncidentsOn callNew incident"
+          },
+          {
+            "role": "nav",
+            "label": "Primary"
+          },
+          {
+            "role": "main",
+            "label": "Incidents/INC-1841Indexer lag above 12 minutesCa"
+          },
+          {
+            "role": "nav",
+            "label": "Breadcrumb"
+          }
+        ],
+        "primaryActions": [
+          {
+            "label": "Skip to content",
+            "selector": "html > body > div > a",
+            "role": "link"
+          },
+          {
+            "label": "Incidents",
+            "selector": "body > div > div > aside > nav > a:nth-of-type(1)",
+            "role": "link"
+          },
+          {
+            "label": "On call",
+            "selector": "body > div > div > aside > nav > a:nth-of-type(2)",
+            "role": "link"
+          },
+          {
+            "label": "New incident",
+            "selector": "body > div > div > aside > nav > a:nth-of-type(3)",
+            "role": "link"
+          },
+          {
+            "label": "New incident",
+            "selector": "div > div > div > div > div > button:nth-of-type(1)",
+            "role": "button"
+          },
+          {
+            "label": "Dark theme",
+            "selector": "div > div > div > div > div > button:nth-of-type(2)",
+            "role": "button"
+          },
+          {
+            "label": "Incidents",
+            "selector": "div > div > div > main > nav > a",
+            "role": "link"
+          },
+          {
+            "label": "Post update",
+            "selector": "div > main > div:nth-of-type(3) > section:nth-of-type(1) > form > button",
+            "role": "button"
+          }
+        ],
+        "hierarchy": {
+          "h1Size": 28,
+          "h1Weight": 650,
+          "primaryCtaLabel": "Incidents",
+          "primaryCtaProminence": 24.375,
+          "navChromeWeight": 24.375,
+          "navChromeSize": 15
+        },
+        "returnPaths": {
+          "breadcrumb": true,
+          "backControl": false,
+          "activeNav": true
+        },
+        "visitedAt": "2027-01-01T21:32:44.446Z"
+      },
+      "http://127.0.0.1:4175/incidents/INC-1838#nav:incidents|h1:token-refresh-5xx-spike": {
+        "id": "http://127.0.0.1:4175/incidents/INC-1838#nav:incidents|h1:token-refresh-5xx-spike",
+        "url": "http://127.0.0.1:4175/incidents/INC-1838",
+        "trigger": "Token refresh 5xx spike",
+        "depth": 1,
+        "title": "Relay · Token refresh 5xx spike",
+        "h1": "Token refresh 5xx spike",
+        "dialogTitle": null,
+        "selectedTab": null,
+        "activeNav": "Incidents",
+        "landmarks": [
+          {
+            "role": "aside",
+            "label": "RelayIncidentsOn callNew incident"
+          },
+          {
+            "role": "nav",
+            "label": "Primary"
+          },
+          {
+            "role": "main",
+            "label": "Incidents/INC-1838Token refresh 5xx spikeRefresh"
+          },
+          {
+            "role": "nav",
+            "label": "Breadcrumb"
+          }
+        ],
+        "primaryActions": [
+          {
+            "label": "Skip to content",
+            "selector": "html > body > div > a",
+            "role": "link"
+          },
+          {
+            "label": "Incidents",
+            "selector": "body > div > div > aside > nav > a:nth-of-type(1)",
+            "role": "link"
+          },
+          {
+            "label": "On call",
+            "selector": "body > div > div > aside > nav > a:nth-of-type(2)",
+            "role": "link"
+          },
+          {
+            "label": "New incident",
+            "selector": "body > div > div > aside > nav > a:nth-of-type(3)",
+            "role": "link"
+          },
+          {
+            "label": "New incident",
+            "selector": "div > div > div > div > div > button:nth-of-type(1)",
+            "role": "button"
+          },
+          {
+            "label": "Dark theme",
+            "selector": "div > div > div > div > div > button:nth-of-type(2)",
+            "role": "button"
+          },
+          {
+            "label": "Incidents",
+            "selector": "div > div > div > main > nav > a",
+            "role": "link"
+          },
+          {
+            "label": "Post update",
+            "selector": "div > main > div:nth-of-type(3) > section:nth-of-type(1) > form > button",
+            "role": "button"
+          }
+        ],
+        "hierarchy": {
+          "h1Size": 28,
+          "h1Weight": 650,
+          "primaryCtaLabel": "Incidents",
+          "primaryCtaProminence": 24.375,
+          "navChromeWeight": 24.375,
+          "navChromeSize": 15
+        },
+        "returnPaths": {
+          "breadcrumb": true,
+          "backControl": false,
+          "activeNav": true
+        },
+        "visitedAt": "2027-01-01T21:32:44.980Z"
+      },
+      "http://127.0.0.1:4175/incidents/INC-1834#nav:incidents|h1:search-suggest-cache-stampede": {
+        "id": "http://127.0.0.1:4175/incidents/INC-1834#nav:incidents|h1:search-suggest-cache-stampede",
+        "url": "http://127.0.0.1:4175/incidents/INC-1834",
+        "trigger": "Search suggest cache stampede",
+        "depth": 1,
+        "title": "Relay · Search suggest cache stampede",
+        "h1": "Search suggest cache stampede",
+        "dialogTitle": null,
+        "selectedTab": null,
+        "activeNav": "Incidents",
+        "landmarks": [
+          {
+            "role": "aside",
+            "label": "RelayIncidentsOn callNew incident"
+          },
+          {
+            "role": "nav",
+            "label": "Primary"
+          },
+          {
+            "role": "main",
+            "label": "Incidents/INC-1834Search suggest cache stampedeS"
+          },
+          {
+            "role": "nav",
+            "label": "Breadcrumb"
+          }
+        ],
+        "primaryActions": [
+          {
+            "label": "Skip to content",
+            "selector": "html > body > div > a",
+            "role": "link"
+          },
+          {
+            "label": "Incidents",
+            "selector": "body > div > div > aside > nav > a:nth-of-type(1)",
+            "role": "link"
+          },
+          {
+            "label": "On call",
+            "selector": "body > div > div > aside > nav > a:nth-of-type(2)",
+            "role": "link"
+          },
+          {
+            "label": "New incident",
+            "selector": "body > div > div > aside > nav > a:nth-of-type(3)",
+            "role": "link"
+          },
+          {
+            "label": "New incident",
+            "selector": "div > div > div > div > div > button:nth-of-type(1)",
+            "role": "button"
+          },
+          {
+            "label": "Dark theme",
+            "selector": "div > div > div > div > div > button:nth-of-type(2)",
+            "role": "button"
+          },
+          {
+            "label": "Incidents",
+            "selector": "div > div > div > main > nav > a",
+            "role": "link"
+          },
+          {
+            "label": "Post update",
+            "selector": "div > main > div:nth-of-type(3) > section:nth-of-type(1) > form > button",
+            "role": "button"
+          }
+        ],
+        "hierarchy": {
+          "h1Size": 28,
+          "h1Weight": 650,
+          "primaryCtaLabel": "Incidents",
+          "primaryCtaProminence": 24.375,
+          "navChromeWeight": 24.375,
+          "navChromeSize": 15
+        },
+        "returnPaths": {
+          "breadcrumb": true,
+          "backControl": false,
+          "activeNav": true
+        },
+        "visitedAt": "2027-01-01T21:32:45.495Z"
+      },
+      "http://127.0.0.1:4175/incidents/INC-1831#nav:incidents|h1:payout-file-arrived-late": {
+        "id": "http://127.0.0.1:4175/incidents/INC-1831#nav:incidents|h1:payout-file-arrived-late",
+        "url": "http://127.0.0.1:4175/incidents/INC-1831",
+        "trigger": "Payout file arrived late",
+        "depth": 1,
+        "title": "Relay · Payout file arrived late",
+        "h1": "Payout file arrived late",
+        "dialogTitle": null,
+        "selectedTab": null,
+        "activeNav": "Incidents",
+        "landmarks": [
+          {
+            "role": "aside",
+            "label": "RelayIncidentsOn callNew incident"
+          },
+          {
+            "role": "nav",
+            "label": "Primary"
+          },
+          {
+            "role": "main",
+            "label": "Incidents/INC-1831Payout file arrived lateThe mo"
+          },
+          {
+            "role": "nav",
+            "label": "Breadcrumb"
+          }
+        ],
+        "primaryActions": [
+          {
+            "label": "Skip to content",
+            "selector": "html > body > div > a",
+            "role": "link"
+          },
+          {
+            "label": "Incidents",
+            "selector": "body > div > div > aside > nav > a:nth-of-type(1)",
+            "role": "link"
+          },
+          {
+            "label": "On call",
+            "selector": "body > div > div > aside > nav > a:nth-of-type(2)",
+            "role": "link"
+          },
+          {
+            "label": "New incident",
+            "selector": "body > div > div > aside > nav > a:nth-of-type(3)",
+            "role": "link"
+          },
+          {
+            "label": "New incident",
+            "selector": "div > div > div > div > div > button:nth-of-type(1)",
+            "role": "button"
+          },
+          {
+            "label": "Dark theme",
+            "selector": "div > div > div > div > div > button:nth-of-type(2)",
+            "role": "button"
+          },
+          {
+            "label": "Incidents",
+            "selector": "div > div > div > main > nav > a",
+            "role": "link"
+          },
+          {
+            "label": "Post update",
+            "selector": "div > main > div:nth-of-type(3) > section:nth-of-type(1) > form > button",
+            "role": "button"
+          }
+        ],
+        "hierarchy": {
+          "h1Size": 28,
+          "h1Weight": 650,
+          "primaryCtaLabel": "Incidents",
+          "primaryCtaProminence": 24.375,
+          "navChromeWeight": 24.375,
+          "navChromeSize": 15
+        },
+        "returnPaths": {
+          "breadcrumb": true,
+          "backControl": false,
+          "activeNav": true
+        },
+        "visitedAt": "2027-01-01T21:32:46.011Z"
+      }
+    },
+    "edges": [
+      {
+        "id": "http://127.0.0.1:4175/#nav:incidents|h1:incidents->body > div > div > aside > nav > a:nth-of-type(2)",
+        "from": "http://127.0.0.1:4175/#nav:incidents|h1:incidents",
+        "to": "http://127.0.0.1:4175/on-call#nav:on-call|h1:on-call",
+        "trigger": {
+          "label": "On call",
+          "selector": "body > div > div > aside > nav > a:nth-of-type(2)",
+          "role": "link"
+        },
+        "latencyMs": 261,
+        "focusPreserved": true,
+        "returnPath": true,
+        "broken": false,
+        "error": null
+      },
+      {
+        "id": "http://127.0.0.1:4175/#nav:incidents|h1:incidents->body > div > div > aside > nav > a:nth-of-type(3)",
+        "from": "http://127.0.0.1:4175/#nav:incidents|h1:incidents",
+        "to": "http://127.0.0.1:4175/incidents/new#nav:new-incident|h1:new-incident",
+        "trigger": {
+          "label": "New incident",
+          "selector": "body > div > div > aside > nav > a:nth-of-type(3)",
+          "role": "link"
+        },
+        "latencyMs": 244,
+        "focusPreserved": true,
+        "returnPath": true,
+        "broken": false,
+        "error": null
+      },
+      {
+        "id": "http://127.0.0.1:4175/#nav:incidents|h1:incidents->div > main > ul > li:nth-of-type(1) > article > a",
+        "from": "http://127.0.0.1:4175/#nav:incidents|h1:incidents",
+        "to": "http://127.0.0.1:4175/incidents/INC-1842#nav:incidents|h1:card-capture-timeouts-on-eu-checkout",
+        "trigger": {
+          "label": "Card capture timeouts on EU checkout",
+          "selector": "div > main > ul > li:nth-of-type(1) > article > a",
+          "role": "link"
+        },
+        "latencyMs": 253,
+        "focusPreserved": true,
+        "returnPath": true,
+        "broken": false,
+        "error": null
+      },
+      {
+        "id": "http://127.0.0.1:4175/#nav:incidents|h1:incidents->div > main > ul > li:nth-of-type(2) > article > a",
+        "from": "http://127.0.0.1:4175/#nav:incidents|h1:incidents",
+        "to": "http://127.0.0.1:4175/incidents/INC-1841#nav:incidents|h1:indexer-lag-above-12-minutes",
+        "trigger": {
+          "label": "Indexer lag above 12 minutes",
+          "selector": "div > main > ul > li:nth-of-type(2) > article > a",
+          "role": "link"
+        },
+        "latencyMs": 240,
+        "focusPreserved": true,
+        "returnPath": true,
+        "broken": false,
+        "error": null
+      },
+      {
+        "id": "http://127.0.0.1:4175/#nav:incidents|h1:incidents->div > main > ul > li:nth-of-type(3) > article > a",
+        "from": "http://127.0.0.1:4175/#nav:incidents|h1:incidents",
+        "to": "http://127.0.0.1:4175/incidents/INC-1838#nav:incidents|h1:token-refresh-5xx-spike",
+        "trigger": {
+          "label": "Token refresh 5xx spike",
+          "selector": "div > main > ul > li:nth-of-type(3) > article > a",
+          "role": "link"
+        },
+        "latencyMs": 255,
+        "focusPreserved": true,
+        "returnPath": true,
+        "broken": false,
+        "error": null
+      },
+      {
+        "id": "http://127.0.0.1:4175/#nav:incidents|h1:incidents->div > main > ul > li:nth-of-type(4) > article > a",
+        "from": "http://127.0.0.1:4175/#nav:incidents|h1:incidents",
+        "to": "http://127.0.0.1:4175/incidents/INC-1834#nav:incidents|h1:search-suggest-cache-stampede",
+        "trigger": {
+          "label": "Search suggest cache stampede",
+          "selector": "div > main > ul > li:nth-of-type(4) > article > a",
+          "role": "link"
+        },
+        "latencyMs": 239,
+        "focusPreserved": true,
+        "returnPath": true,
+        "broken": false,
+        "error": null
+      },
+      {
+        "id": "http://127.0.0.1:4175/#nav:incidents|h1:incidents->div > main > ul > li:nth-of-type(5) > article > a",
+        "from": "http://127.0.0.1:4175/#nav:incidents|h1:incidents",
+        "to": "http://127.0.0.1:4175/incidents/INC-1831#nav:incidents|h1:payout-file-arrived-late",
+        "trigger": {
+          "label": "Payout file arrived late",
+          "selector": "div > main > ul > li:nth-of-type(5) > article > a",
+          "role": "link"
+        },
+        "latencyMs": 242,
+        "focusPreserved": true,
+        "returnPath": true,
+        "broken": false,
+        "error": null
+      },
+      {
+        "id": "http://127.0.0.1:4175/on-call#nav:on-call|h1:on-call->body > div > div > aside > nav > a:nth-of-type(1)",
+        "from": "http://127.0.0.1:4175/on-call#nav:on-call|h1:on-call",
+        "to": "http://127.0.0.1:4175/#nav:incidents|h1:incidents",
+        "trigger": {
+          "label": "Incidents",
+          "selector": "body > div > div > aside > nav > a:nth-of-type(1)",
+          "role": "link"
+        },
+        "latencyMs": 251,
+        "focusPreserved": true,
+        "returnPath": true,
+        "broken": false,
+        "error": null
+      },
+      {
+        "id": "http://127.0.0.1:4175/on-call#nav:on-call|h1:on-call->body > div > div > aside > nav > a:nth-of-type(3)",
+        "from": "http://127.0.0.1:4175/on-call#nav:on-call|h1:on-call",
+        "to": "http://127.0.0.1:4175/incidents/new#nav:new-incident|h1:new-incident",
+        "trigger": {
+          "label": "New incident",
+          "selector": "body > div > div > aside > nav > a:nth-of-type(3)",
+          "role": "link"
+        },
+        "latencyMs": 248,
+        "focusPreserved": true,
+        "returnPath": true,
+        "broken": false,
+        "error": null
+      },
+      {
+        "id": "http://127.0.0.1:4175/on-call#nav:on-call|h1:on-call->div > div > div > div > div > button:nth-of-type(1)",
+        "from": "http://127.0.0.1:4175/on-call#nav:on-call|h1:on-call",
+        "to": "http://127.0.0.1:4175/incidents/new#nav:new-incident|h1:new-incident",
+        "trigger": {
+          "label": "New incident",
+          "selector": "div > div > div > div > div > button:nth-of-type(1)",
+          "role": "button"
+        },
+        "latencyMs": 250,
+        "focusPreserved": true,
+        "returnPath": true,
+        "broken": false,
+        "error": null
+      },
+      {
+        "id": "http://127.0.0.1:4175/incidents/new#nav:new-incident|h1:new-incident->body > div > div > aside > nav > a:nth-of-type(1)",
+        "from": "http://127.0.0.1:4175/incidents/new#nav:new-incident|h1:new-incident",
+        "to": "http://127.0.0.1:4175/#nav:incidents|h1:incidents",
+        "trigger": {
+          "label": "Incidents",
+          "selector": "body > div > div > aside > nav > a:nth-of-type(1)",
+          "role": "link"
+        },
+        "latencyMs": 248,
+        "focusPreserved": true,
+        "returnPath": true,
+        "broken": false,
+        "error": null
+      },
+      {
+        "id": "http://127.0.0.1:4175/incidents/new#nav:new-incident|h1:new-incident->body > div > div > aside > nav > a:nth-of-type(2)",
+        "from": "http://127.0.0.1:4175/incidents/new#nav:new-incident|h1:new-incident",
+        "to": "http://127.0.0.1:4175/on-call#nav:on-call|h1:on-call",
+        "trigger": {
+          "label": "On call",
+          "selector": "body > div > div > aside > nav > a:nth-of-type(2)",
+          "role": "link"
+        },
+        "latencyMs": 247,
+        "focusPreserved": true,
+        "returnPath": true,
+        "broken": false,
+        "error": null
+      },
+      {
+        "id": "http://127.0.0.1:4175/incidents/new#nav:new-incident|h1:new-incident->div > div > div > main > nav > a",
+        "from": "http://127.0.0.1:4175/incidents/new#nav:new-incident|h1:new-incident",
+        "to": "http://127.0.0.1:4175/#nav:incidents|h1:incidents",
+        "trigger": {
+          "label": "Incidents",
+          "selector": "div > div > div > main > nav > a",
+          "role": "link"
+        },
+        "latencyMs": 249,
+        "focusPreserved": true,
+        "returnPath": true,
+        "broken": false,
+        "error": null
+      },
+      {
+        "id": "http://127.0.0.1:4175/incidents/INC-1842#nav:incidents|h1:card-capture-timeouts-on-eu-checkout->body > div > div > aside > nav > a:nth-of-type(1)",
+        "from": "http://127.0.0.1:4175/incidents/INC-1842#nav:incidents|h1:card-capture-timeouts-on-eu-checkout",
+        "to": "http://127.0.0.1:4175/#nav:incidents|h1:incidents",
+        "trigger": {
+          "label": "Incidents",
+          "selector": "body > div > div > aside > nav > a:nth-of-type(1)",
+          "role": "link"
+        },
+        "latencyMs": 249,
+        "focusPreserved": true,
+        "returnPath": true,
+        "broken": false,
+        "error": null
+      },
+      {
+        "id": "http://127.0.0.1:4175/incidents/INC-1842#nav:incidents|h1:card-capture-timeouts-on-eu-checkout->body > div > div > aside > nav > a:nth-of-type(2)",
+        "from": "http://127.0.0.1:4175/incidents/INC-1842#nav:incidents|h1:card-capture-timeouts-on-eu-checkout",
+        "to": "http://127.0.0.1:4175/on-call#nav:on-call|h1:on-call",
+        "trigger": {
+          "label": "On call",
+          "selector": "body > div > div > aside > nav > a:nth-of-type(2)",
+          "role": "link"
+        },
+        "latencyMs": 248,
+        "focusPreserved": true,
+        "returnPath": true,
+        "broken": false,
+        "error": null
+      },
+      {
+        "id": "http://127.0.0.1:4175/incidents/INC-1842#nav:incidents|h1:card-capture-timeouts-on-eu-checkout->body > div > div > aside > nav > a:nth-of-type(3)",
+        "from": "http://127.0.0.1:4175/incidents/INC-1842#nav:incidents|h1:card-capture-timeouts-on-eu-checkout",
+        "to": "http://127.0.0.1:4175/incidents/new#nav:new-incident|h1:new-incident",
+        "trigger": {
+          "label": "New incident",
+          "selector": "body > div > div > aside > nav > a:nth-of-type(3)",
+          "role": "link"
+        },
+        "latencyMs": 247,
+        "focusPreserved": true,
+        "returnPath": true,
+        "broken": false,
+        "error": null
+      },
+      {
+        "id": "http://127.0.0.1:4175/incidents/INC-1842#nav:incidents|h1:card-capture-timeouts-on-eu-checkout->div > div > div > main > nav > a",
+        "from": "http://127.0.0.1:4175/incidents/INC-1842#nav:incidents|h1:card-capture-timeouts-on-eu-checkout",
+        "to": "http://127.0.0.1:4175/#nav:incidents|h1:incidents",
+        "trigger": {
+          "label": "Incidents",
+          "selector": "div > div > div > main > nav > a",
+          "role": "link"
+        },
+        "latencyMs": 247,
+        "focusPreserved": true,
+        "returnPath": true,
+        "broken": false,
+        "error": null
+      },
+      {
+        "id": "http://127.0.0.1:4175/incidents/INC-1842#nav:incidents|h1:card-capture-timeouts-on-eu-checkout->div > div > div > div > div > button:nth-of-type(1)",
+        "from": "http://127.0.0.1:4175/incidents/INC-1842#nav:incidents|h1:card-capture-timeouts-on-eu-checkout",
+        "to": "http://127.0.0.1:4175/incidents/new#nav:new-incident|h1:new-incident",
+        "trigger": {
+          "label": "New incident",
+          "selector": "div > div > div > div > div > button:nth-of-type(1)",
+          "role": "button"
+        },
+        "latencyMs": 250,
+        "focusPreserved": true,
+        "returnPath": true,
+        "broken": false,
+        "error": null
+      },
+      {
+        "id": "http://127.0.0.1:4175/incidents/INC-1841#nav:incidents|h1:indexer-lag-above-12-minutes->body > div > div > aside > nav > a:nth-of-type(1)",
+        "from": "http://127.0.0.1:4175/incidents/INC-1841#nav:incidents|h1:indexer-lag-above-12-minutes",
+        "to": "http://127.0.0.1:4175/#nav:incidents|h1:incidents",
+        "trigger": {
+          "label": "Incidents",
+          "selector": "body > div > div > aside > nav > a:nth-of-type(1)",
+          "role": "link"
+        },
+        "latencyMs": 248,
+        "focusPreserved": true,
+        "returnPath": true,
+        "broken": false,
+        "error": null
+      },
+      {
+        "id": "http://127.0.0.1:4175/incidents/INC-1841#nav:incidents|h1:indexer-lag-above-12-minutes->body > div > div > aside > nav > a:nth-of-type(2)",
+        "from": "http://127.0.0.1:4175/incidents/INC-1841#nav:incidents|h1:indexer-lag-above-12-minutes",
+        "to": "http://127.0.0.1:4175/on-call#nav:on-call|h1:on-call",
+        "trigger": {
+          "label": "On call",
+          "selector": "body > div > div > aside > nav > a:nth-of-type(2)",
+          "role": "link"
+        },
+        "latencyMs": 247,
+        "focusPreserved": true,
+        "returnPath": true,
+        "broken": false,
+        "error": null
+      },
+      {
+        "id": "http://127.0.0.1:4175/incidents/INC-1841#nav:incidents|h1:indexer-lag-above-12-minutes->body > div > div > aside > nav > a:nth-of-type(3)",
+        "from": "http://127.0.0.1:4175/incidents/INC-1841#nav:incidents|h1:indexer-lag-above-12-minutes",
+        "to": "http://127.0.0.1:4175/incidents/new#nav:new-incident|h1:new-incident",
+        "trigger": {
+          "label": "New incident",
+          "selector": "body > div > div > aside > nav > a:nth-of-type(3)",
+          "role": "link"
+        },
+        "latencyMs": 246,
+        "focusPreserved": true,
+        "returnPath": true,
+        "broken": false,
+        "error": null
+      },
+      {
+        "id": "http://127.0.0.1:4175/incidents/INC-1841#nav:incidents|h1:indexer-lag-above-12-minutes->div > div > div > main > nav > a",
+        "from": "http://127.0.0.1:4175/incidents/INC-1841#nav:incidents|h1:indexer-lag-above-12-minutes",
+        "to": "http://127.0.0.1:4175/#nav:incidents|h1:incidents",
+        "trigger": {
+          "label": "Incidents",
+          "selector": "div > div > div > main > nav > a",
+          "role": "link"
+        },
+        "latencyMs": 248,
+        "focusPreserved": true,
+        "returnPath": true,
+        "broken": false,
+        "error": null
+      },
+      {
+        "id": "http://127.0.0.1:4175/incidents/INC-1841#nav:incidents|h1:indexer-lag-above-12-minutes->div > div > div > div > div > button:nth-of-type(1)",
+        "from": "http://127.0.0.1:4175/incidents/INC-1841#nav:incidents|h1:indexer-lag-above-12-minutes",
+        "to": "http://127.0.0.1:4175/incidents/new#nav:new-incident|h1:new-incident",
+        "trigger": {
+          "label": "New incident",
+          "selector": "div > div > div > div > div > button:nth-of-type(1)",
+          "role": "button"
+        },
+        "latencyMs": 248,
+        "focusPreserved": true,
+        "returnPath": true,
+        "broken": false,
+        "error": null
+      },
+      {
+        "id": "http://127.0.0.1:4175/incidents/INC-1838#nav:incidents|h1:token-refresh-5xx-spike->body > div > div > aside > nav > a:nth-of-type(1)",
+        "from": "http://127.0.0.1:4175/incidents/INC-1838#nav:incidents|h1:token-refresh-5xx-spike",
+        "to": "http://127.0.0.1:4175/#nav:incidents|h1:incidents",
+        "trigger": {
+          "label": "Incidents",
+          "selector": "body > div > div > aside > nav > a:nth-of-type(1)",
+          "role": "link"
+        },
+        "latencyMs": 248,
+        "focusPreserved": true,
+        "returnPath": true,
+        "broken": false,
+        "error": null
+      },
+      {
+        "id": "http://127.0.0.1:4175/incidents/INC-1838#nav:incidents|h1:token-refresh-5xx-spike->body > div > div > aside > nav > a:nth-of-type(2)",
+        "from": "http://127.0.0.1:4175/incidents/INC-1838#nav:incidents|h1:token-refresh-5xx-spike",
+        "to": "http://127.0.0.1:4175/on-call#nav:on-call|h1:on-call",
+        "trigger": {
+          "label": "On call",
+          "selector": "body > div > div > aside > nav > a:nth-of-type(2)",
+          "role": "link"
+        },
+        "latencyMs": 248,
+        "focusPreserved": true,
+        "returnPath": true,
+        "broken": false,
+        "error": null
+      },
+      {
+        "id": "http://127.0.0.1:4175/incidents/INC-1838#nav:incidents|h1:token-refresh-5xx-spike->body > div > div > aside > nav > a:nth-of-type(3)",
+        "from": "http://127.0.0.1:4175/incidents/INC-1838#nav:incidents|h1:token-refresh-5xx-spike",
+        "to": "http://127.0.0.1:4175/incidents/new#nav:new-incident|h1:new-incident",
+        "trigger": {
+          "label": "New incident",
+          "selector": "body > div > div > aside > nav > a:nth-of-type(3)",
+          "role": "link"
+        },
+        "latencyMs": 247,
+        "focusPreserved": true,
+        "returnPath": true,
+        "broken": false,
+        "error": null
+      },
+      {
+        "id": "http://127.0.0.1:4175/incidents/INC-1838#nav:incidents|h1:token-refresh-5xx-spike->div > div > div > main > nav > a",
+        "from": "http://127.0.0.1:4175/incidents/INC-1838#nav:incidents|h1:token-refresh-5xx-spike",
+        "to": "http://127.0.0.1:4175/#nav:incidents|h1:incidents",
+        "trigger": {
+          "label": "Incidents",
+          "selector": "div > div > div > main > nav > a",
+          "role": "link"
+        },
+        "latencyMs": 249,
+        "focusPreserved": true,
+        "returnPath": true,
+        "broken": false,
+        "error": null
+      },
+      {
+        "id": "http://127.0.0.1:4175/incidents/INC-1838#nav:incidents|h1:token-refresh-5xx-spike->div > div > div > div > div > button:nth-of-type(1)",
+        "from": "http://127.0.0.1:4175/incidents/INC-1838#nav:incidents|h1:token-refresh-5xx-spike",
+        "to": "http://127.0.0.1:4175/incidents/new#nav:new-incident|h1:new-incident",
+        "trigger": {
+          "label": "New incident",
+          "selector": "div > div > div > div > div > button:nth-of-type(1)",
+          "role": "button"
+        },
+        "latencyMs": 249,
+        "focusPreserved": true,
+        "returnPath": true,
+        "broken": false,
+        "error": null
+      },
+      {
+        "id": "http://127.0.0.1:4175/incidents/INC-1834#nav:incidents|h1:search-suggest-cache-stampede->body > div > div > aside > nav > a:nth-of-type(1)",
+        "from": "http://127.0.0.1:4175/incidents/INC-1834#nav:incidents|h1:search-suggest-cache-stampede",
+        "to": "http://127.0.0.1:4175/#nav:incidents|h1:incidents",
+        "trigger": {
+          "label": "Incidents",
+          "selector": "body > div > div > aside > nav > a:nth-of-type(1)",
+          "role": "link"
+        },
+        "latencyMs": 249,
+        "focusPreserved": true,
+        "returnPath": true,
+        "broken": false,
+        "error": null
+      },
+      {
+        "id": "http://127.0.0.1:4175/incidents/INC-1834#nav:incidents|h1:search-suggest-cache-stampede->body > div > div > aside > nav > a:nth-of-type(2)",
+        "from": "http://127.0.0.1:4175/incidents/INC-1834#nav:incidents|h1:search-suggest-cache-stampede",
+        "to": "http://127.0.0.1:4175/on-call#nav:on-call|h1:on-call",
+        "trigger": {
+          "label": "On call",
+          "selector": "body > div > div > aside > nav > a:nth-of-type(2)",
+          "role": "link"
+        },
+        "latencyMs": 232,
+        "focusPreserved": true,
+        "returnPath": true,
+        "broken": false,
+        "error": null
+      },
+      {
+        "id": "http://127.0.0.1:4175/incidents/INC-1834#nav:incidents|h1:search-suggest-cache-stampede->body > div > div > aside > nav > a:nth-of-type(3)",
+        "from": "http://127.0.0.1:4175/incidents/INC-1834#nav:incidents|h1:search-suggest-cache-stampede",
+        "to": "http://127.0.0.1:4175/incidents/new#nav:new-incident|h1:new-incident",
+        "trigger": {
+          "label": "New incident",
+          "selector": "body > div > div > aside > nav > a:nth-of-type(3)",
+          "role": "link"
+        },
+        "latencyMs": 234,
+        "focusPreserved": true,
+        "returnPath": true,
+        "broken": false,
+        "error": null
+      },
+      {
+        "id": "http://127.0.0.1:4175/incidents/INC-1834#nav:incidents|h1:search-suggest-cache-stampede->div > div > div > main > nav > a",
+        "from": "http://127.0.0.1:4175/incidents/INC-1834#nav:incidents|h1:search-suggest-cache-stampede",
+        "to": "http://127.0.0.1:4175/#nav:incidents|h1:incidents",
+        "trigger": {
+          "label": "Incidents",
+          "selector": "div > div > div > main > nav > a",
+          "role": "link"
+        },
+        "latencyMs": 231,
+        "focusPreserved": true,
+        "returnPath": true,
+        "broken": false,
+        "error": null
+      },
+      {
+        "id": "http://127.0.0.1:4175/incidents/INC-1834#nav:incidents|h1:search-suggest-cache-stampede->div > div > div > div > div > button:nth-of-type(1)",
+        "from": "http://127.0.0.1:4175/incidents/INC-1834#nav:incidents|h1:search-suggest-cache-stampede",
+        "to": "http://127.0.0.1:4175/incidents/new#nav:new-incident|h1:new-incident",
+        "trigger": {
+          "label": "New incident",
+          "selector": "div > div > div > div > div > button:nth-of-type(1)",
+          "role": "button"
+        },
+        "latencyMs": 247,
+        "focusPreserved": true,
+        "returnPath": true,
+        "broken": false,
+        "error": null
+      },
+      {
+        "id": "http://127.0.0.1:4175/incidents/INC-1831#nav:incidents|h1:payout-file-arrived-late->body > div > div > aside > nav > a:nth-of-type(1)",
+        "from": "http://127.0.0.1:4175/incidents/INC-1831#nav:incidents|h1:payout-file-arrived-late",
+        "to": "http://127.0.0.1:4175/#nav:incidents|h1:incidents",
+        "trigger": {
+          "label": "Incidents",
+          "selector": "body > div > div > aside > nav > a:nth-of-type(1)",
+          "role": "link"
+        },
+        "latencyMs": 250,
+        "focusPreserved": true,
+        "returnPath": true,
+        "broken": false,
+        "error": null
+      },
+      {
+        "id": "http://127.0.0.1:4175/incidents/INC-1831#nav:incidents|h1:payout-file-arrived-late->body > div > div > aside > nav > a:nth-of-type(2)",
+        "from": "http://127.0.0.1:4175/incidents/INC-1831#nav:incidents|h1:payout-file-arrived-late",
+        "to": "http://127.0.0.1:4175/on-call#nav:on-call|h1:on-call",
+        "trigger": {
+          "label": "On call",
+          "selector": "body > div > div > aside > nav > a:nth-of-type(2)",
+          "role": "link"
+        },
+        "latencyMs": 251,
+        "focusPreserved": true,
+        "returnPath": true,
+        "broken": false,
+        "error": null
+      },
+      {
+        "id": "http://127.0.0.1:4175/incidents/INC-1831#nav:incidents|h1:payout-file-arrived-late->body > div > div > aside > nav > a:nth-of-type(3)",
+        "from": "http://127.0.0.1:4175/incidents/INC-1831#nav:incidents|h1:payout-file-arrived-late",
+        "to": "http://127.0.0.1:4175/incidents/new#nav:new-incident|h1:new-incident",
+        "trigger": {
+          "label": "New incident",
+          "selector": "body > div > div > aside > nav > a:nth-of-type(3)",
+          "role": "link"
+        },
+        "latencyMs": 248,
+        "focusPreserved": true,
+        "returnPath": true,
+        "broken": false,
+        "error": null
+      },
+      {
+        "id": "http://127.0.0.1:4175/incidents/INC-1831#nav:incidents|h1:payout-file-arrived-late->div > div > div > main > nav > a",
+        "from": "http://127.0.0.1:4175/incidents/INC-1831#nav:incidents|h1:payout-file-arrived-late",
+        "to": "http://127.0.0.1:4175/#nav:incidents|h1:incidents",
+        "trigger": {
+          "label": "Incidents",
+          "selector": "div > div > div > main > nav > a",
+          "role": "link"
+        },
+        "latencyMs": 249,
+        "focusPreserved": true,
+        "returnPath": true,
+        "broken": false,
+        "error": null
+      },
+      {
+        "id": "http://127.0.0.1:4175/incidents/INC-1831#nav:incidents|h1:payout-file-arrived-late->div > div > div > div > div > button:nth-of-type(1)",
+        "from": "http://127.0.0.1:4175/incidents/INC-1831#nav:incidents|h1:payout-file-arrived-late",
+        "to": "http://127.0.0.1:4175/incidents/new#nav:new-incident|h1:new-incident",
+        "trigger": {
+          "label": "New incident",
+          "selector": "div > div > div > div > div > button:nth-of-type(1)",
+          "role": "button"
+        },
+        "latencyMs": 233,
+        "focusPreserved": true,
+        "returnPath": true,
+        "broken": false,
+        "error": null
+      }
+    ]
+  },
+  "findings": [],
+  "merged": false,
+  "nodeCount": 8,
+  "edgeCount": 38,
+  "topology": {
+    "graphPresent": true,
+    "nodeCount": 8,
+    "edgeCount": 38,
+    "sinkCount": 0,
+    "deadEndCount": 0,
+    "diameter": 2,
+    "primaryActionDepth": 0,
+    "currentDepth": 0
+  },
+  "objective_findings": [],
+  "product_decisions": []
+}
