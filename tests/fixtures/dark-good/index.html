@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Dark good</title>
+    <style>
+      :root { color-scheme: light dark; }
+      body { margin: 0; font-family: Inter, sans-serif; background: #ffffff; color: #111827; }
+      .card { margin: 24px; padding: 16px; width: 320px; background: #f8fafc; color: #111827; border: 1px solid #e5e7eb; }
+      input { display: block; margin-top: 12px; width: 240px; min-height: 36px; background: #ffffff; color: #111827; border: 1px solid #d1d5db; }
+      .logo { width: 48px; height: 48px; }
+      @media (prefers-color-scheme: dark) {
+        body { background: #0f1115; color: #f3f4f6; }
+        .card { background: #1b1f27; color: #f3f4f6; border-color: #2a3140; }
+        input { background: #11151c; color: #f3f4f6; border-color: #2a3140; }
+        .logo rect { fill: #f3f4f6; }
+      }
+    </style>
+  </head>
+  <body>
+    <svg class="logo" viewBox="0 0 48 48" aria-label="Product mark">
+      <rect width="48" height="48" fill="#111827"></rect>
+    </svg>
+    <div class="card">
+      Account settings
+      <input aria-label="Email" value="team@example.com" />
+    </div>
+  </body>
+</html>

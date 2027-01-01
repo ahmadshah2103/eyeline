@@ -1,0 +1,13 @@
+version: 1
+preset: linear-minimal
+personas:
+  - id: shopper
+    role: Returning customer completing checkout
+    expertise: novice
+    state: ready_to_pay
+    primary_goal: Place the order with a correct shipping address.
+workflows:
+  - id: checkout
+    primary_cta: Place order
+    max_competing_high_attention: 1
+    persona_id: shopper

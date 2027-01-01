@@ -1,0 +1,23 @@
+version: 1
+preset: linear-minimal
+personas:
+  - id: marketer
+    role: Campaign operator
+    expertise: intermediate
+    state: daily_triage
+    primary_goal: Launch the campaign without scanning a noisy header.
+workflows:
+  - id: campaign
+    primary_cta: Launch campaign
+    max_competing_high_attention: 1
+    persona_id: marketer
+budgets:
+  max_distinct_saturated_hues: 2
+  max_header_actions: 6
+  min_contrast: 4.5
+  max_density: 0.9
+  min_touch_target: 24
+  max_high_attention_elements: 1
+  min_font_size: 12
+  max_color_entropy: 4.6
+  density_tier: compact

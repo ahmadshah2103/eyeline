@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Screen reader chrome</title>
+    <style>
+      body { margin: 0; font-family: Inter, sans-serif; background: #ffffff; color: #1b1b1f; }
+      .sr-only, .visually-hidden {
+        position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+        overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+      }
+      .skip {
+        position: absolute; left: 0; top: 0; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0);
+      }
+      header { padding: 20px 24px; border-bottom: 1px solid #e5e7eb; }
+      main { padding: 24px; }
+      h1 { font-size: 28px; margin: 0 0 12px; }
+      .cta { min-height: 40px; padding: 0 16px; background: #3b5bdb; color: #fff; border: 0; border-radius: 8px; }
+      .ghost { opacity: 0; }
+      .offstage { position: absolute; left: -9999px; top: 0; }
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <h2 class="sr-only" data-testid="screen-reader-heading">Latest commit</h2>
+    <span class="visually-hidden">Toggle Design subsection</span>
+    <header>
+      <h1>Visible project settings</h1>
+    </header>
+    <main id="main">
+      <p>Only the visible heading and primary action should be scored.</p>
+      <button class="cta" type="button">Save changes</button>
+      <button class="ghost" type="button">Hidden menu action</button>
+      <div class="offstage">
+        <a href="#slide">Off-screen carousel slide</a>
+      </div>
+    </main>
+  </body>
+</html>

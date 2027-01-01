@@ -1,0 +1,12 @@
+node_modules/
+dist/
+coverage/
+.eyeline/
+eyeline-graph.json
+.ux-critic/
+*.log
+.DS_Store
+playwright-report/
+test-results/
+.env
+.env.*

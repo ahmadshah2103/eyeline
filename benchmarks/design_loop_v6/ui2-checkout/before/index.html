@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Harbor Goods · Checkout</title>
+    <style>
+      * { box-sizing: border-box; }
+      body {
+        margin: 0; font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+        background: #f4f1ea; color: #1c1915;
+      }
+      header {
+        display: flex; justify-content: space-between; align-items: center;
+        padding: 18px 28px; background: #fffdf8; border-bottom: 1px solid #e6dfd2;
+      }
+      header h1 { margin: 0; font-size: 18px; }
+      .layout { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 24px; padding: 28px; max-width: 1120px; margin: 0 auto; }
+      form, .summary { background: #fffdf8; border: 1px solid #e6dfd2; border-radius: 16px; padding: 20px; }
+      h2 { margin: 0 0 14px; font-size: 16px; }
+      label { display: block; font-size: 13px; margin: 12px 0 6px; }
+      input, select {
+        width: 100%; min-height: 42px; border: 1px solid #d9d0c1; border-radius: 10px; padding: 0 12px; font: inherit; background: #fff;
+      }
+      .split { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+      .promo { display: grid; grid-template-columns: 1fr auto; gap: 8px; margin-top: 12px; }
+      button { min-height: 42px; border-radius: 10px; font: inherit; cursor: pointer; }
+      .quiet { background: #fff; border: 1px solid #d9d0c1; padding: 0 14px; }
+      .primary { width: 100%; margin-top: 16px; background: #1f4d3a; color: #fff; border: 0; font-weight: 650; }
+      .line { display: flex; justify-content: space-between; margin: 8px 0; font-size: 14px; }
+      .muted { color: #8a8175; }
+      .sticky {
+        display: none; position: sticky; bottom: 0; background: #1f4d3a; color: #fff;
+        padding: 12px 16px; align-items: center; justify-content: space-between;
+      }
+      @media (max-width: 800px) {
+        .layout { grid-template-columns: 1fr; padding: 16px 16px 0; }
+        .summary { order: -1; }
+        .sticky { display: flex; }
+        .summary .primary { display: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Harbor Goods</h1>
+      <span class="muted">Checkout</span>
+    </header>
+    <div class="layout">
+      <form id="checkout-form">
+        <h2>Shipping</h2>
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" required placeholder="you@harbor.example" />
+        <div class="split">
+          <div>
+            <label for="first">First name</label>
+            <input id="first" name="first" required />
+          </div>
+          <div>
+            <label for="last">Last name</label>
+            <input id="last" name="last" required />
+          </div>
+        </div>
+        <label for="address">Address</label>
+        <input id="address" name="address" required />
+        <div class="split">
+          <div>
+            <label for="city">City</label>
+            <input id="city" name="city" required />
+          </div>
+          <div>
+            <label for="zip">ZIP</label>
+            <input id="zip" name="zip" required />
+          </div>
+        </div>
+        <label for="country">Country</label>
+        <select id="country" name="country" required>
+          <option value="">Select a country</option>
+          <option>United States</option>
+          <option>Canada</option>
+        </select>
+        <button class="primary" type="submit">Place order</button>
+      </form>
+      <aside class="summary">
+        <h2>Order summary</h2>
+        <div class="line"><span>Linen throw</span><span>$68.00</span></div>
+        <div class="line"><span>Ceramic pourer</span><span>$42.00</span></div>
+        <div class="line muted"><span>Shipping</span><span>$8.00</span></div>
+        <div class="promo">
+          <input id="promo" name="promo" placeholder="Promo code" />
+          <button class="quiet" type="button" id="apply-promo">Apply</button>
+        </div>
+        <p id="promo-msg" class="muted"></p>
+        <div class="line"><strong>Total</strong><strong>$118.00</strong></div>
+        <button class="primary" type="submit" form="checkout-form">Place order</button>
+      </aside>
+    </div>
+    <div class="sticky">
+      <span>$118.00 · 2 items</span>
+      <button class="quiet" type="submit" form="checkout-form">Place order</button>
+    </div>
+    <script>
+      document.getElementById("apply-promo")?.addEventListener("click", () => {
+        const code = document.getElementById("promo").value.trim();
+        document.getElementById("promo-msg").textContent = code === "HARBOR10" ? "10% applied." : "That code is not valid.";
+      });
+    </script>
+  </body>
+</html>

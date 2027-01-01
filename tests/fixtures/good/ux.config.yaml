@@ -1,0 +1,13 @@
+version: 1
+preset: linear-minimal
+personas:
+  - id: engineer
+    role: Product engineer
+    expertise: intermediate
+    state: daily_triage
+    primary_goal: File a new issue quickly from the issues list.
+workflows:
+  - id: issues
+    primary_cta: New issue
+    max_competing_high_attention: 1
+    persona_id: engineer

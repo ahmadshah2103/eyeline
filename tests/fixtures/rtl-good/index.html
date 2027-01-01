@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <title>RTL good</title>
+    <style>
+      body { margin: 0; font-family: "Noto Naskh Arabic", sans-serif; background: #fff; color: #111; text-align: start; }
+      h1, p, label { text-align: start; }
+      main { padding: 24px; max-width: 720px; }
+      input {
+        display: block; width: 280px; min-height: 40px; margin-top: 12px;
+        padding-inline-start: 12px; padding-inline-end: 12px; margin-inline-start: 0;
+      }
+      .clip {
+        max-width: 100%; overflow: visible; white-space: normal;
+        direction: rtl; padding: 8px 0;
+      }
+      .next { min-height: 40px; padding: 8px 12px; }
+      .next .icon { display: inline-block; transform: scaleX(-1); }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>تجويد القرآن وأحكام التلاوة الصحيحة</h1>
+      <p>هذه فقرة عربية تستخدم محاذاة منطقية ولا تفيض خارج الإطار.</p>
+      <label for="email">البريد الإلكتروني</label>
+      <input id="email" name="email" placeholder="name@example.com" />
+      <p class="clip" id="bidi-url">المصدر <bdi dir="ltr">https://example.com/article</bdi></p>
+      <button class="next" type="button" aria-label="Next arrow"><span class="icon">→</span> التالي</button>
+    </main>
+  </body>
+</html>

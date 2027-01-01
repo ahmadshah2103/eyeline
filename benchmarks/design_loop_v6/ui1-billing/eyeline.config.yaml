@@ -1,0 +1,13 @@
+version: 1
+preset: saas-dashboard
+personas:
+  - id: admin
+    role: Workspace admin managing seats and plan
+    expertise: intermediate
+    state: billing_review
+    primary_goal: Upgrade the workspace plan without losing seat context.
+workflows:
+  - id: upgrade
+    primary_cta: Upgrade plan
+    max_competing_high_attention: 2
+    persona_id: admin

@@ -1,0 +1,13 @@
+version: 1
+preset: linear-minimal
+personas:
+  - id: oncall
+    role: On-call engineer
+    expertise: expert
+    state: error_recovery
+    primary_goal: Read the incident summary and save the mitigation.
+workflows:
+  - id: incident
+    primary_cta: Save changes
+    max_competing_high_attention: 1
+    persona_id: oncall

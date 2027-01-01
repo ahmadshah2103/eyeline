@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Harbor Goods · Checkout</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f4f1ea;
+        --panel: #fffdf8;
+        --text: #1c1915;
+        --muted: #5c554b;
+        --line: #d9d0c1;
+        --accent: #1f4d3a;
+        --accent-text: #ffffff;
+        --danger: #8f2d2d;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #161410;
+          --panel: #211e19;
+          --text: #f6f1e8;
+          --muted: #d2c8b8;
+          --line: #3a342c;
+          --accent: #8fcdb0;
+          --accent-text: #102018;
+          --danger: #f0a8a8;
+        }
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0; font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+        background: var(--bg); color: var(--text);
+      }
+      header {
+        display: flex; justify-content: space-between; align-items: center;
+        padding: 18px 28px; background: var(--panel); border-bottom: 1px solid var(--line);
+      }
+      header h1 { margin: 0; font-size: 18px; }
+      .layout { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 24px; padding: 28px; max-width: 1120px; margin: 0 auto; }
+      form, .summary { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 20px; }
+      h2 { margin: 0 0 14px; font-size: 16px; }
+      label { display: block; font-size: 13px; margin: 12px 0 6px; }
+      input, select {
+        width: 100%; min-height: 44px; border: 1px solid var(--line); border-radius: 10px;
+        padding: 0 12px; font: inherit; background: var(--bg); color: var(--text);
+      }
+      .split { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+      .promo { display: grid; grid-template-columns: 1fr auto; gap: 8px; margin-top: 8px; }
+      button { min-height: 44px; border-radius: 10px; font: inherit; cursor: pointer; }
+      .quiet { background: var(--panel); border: 1px solid var(--line); color: var(--text); padding: 0 14px; }
+      .primary { width: 100%; margin-top: 16px; background: var(--accent); color: var(--accent-text); border: 0; font-weight: 650; }
+      .line { display: flex; justify-content: space-between; margin: 8px 0; font-size: 14px; }
+      .muted { color: var(--muted); }
+      .error { color: var(--danger); min-height: 1.2em; }
+      .sticky {
+        display: none; position: sticky; left: 0; right: 0; bottom: 0; background: var(--accent); color: var(--accent-text);
+        padding: 12px 16px; align-items: center; justify-content: space-between; gap: 12px; z-index: 4;
+      }
+      .sticky .quiet { background: var(--panel); color: var(--text); min-width: 132px; }
+      :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+      @media (max-width: 800px) {
+        .layout { grid-template-columns: 1fr; padding: 16px; }
+        .summary .primary { display: none; }
+        .sticky { display: flex; }
+        .split { grid-template-columns: 1fr; }
+      }
+      @media (max-width: 800px) and (min-height: 700px) {
+        .layout { padding-bottom: 120px; }
+        html { scroll-padding-bottom: 120px; }
+        .sticky { position: fixed; }
+      }
+      @media (max-width: 800px) and (max-height: 699px) {
+        .sticky { position: static; }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Harbor Goods</h1>
+      <span class="muted">Checkout</span>
+    </header>
+    <div class="layout">
+      <form id="checkout-form" novalidate>
+        <h2>Shipping</h2>
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" required placeholder="you@harbor.example" />
+        <div class="split">
+          <div>
+            <label for="first">First name</label>
+            <input id="first" name="first" required />
+          </div>
+          <div>
+            <label for="last">Last name</label>
+            <input id="last" name="last" required />
+          </div>
+        </div>
+        <label for="address">Address</label>
+        <input id="address" name="address" required />
+        <div class="split">
+          <div>
+            <label for="city">City</label>
+            <input id="city" name="city" required />
+          </div>
+          <div>
+            <label for="zip">ZIP</label>
+            <input id="zip" name="zip" required />
+          </div>
+        </div>
+        <label for="country">Country</label>
+        <select id="country" name="country" required>
+          <option value="">Select a country</option>
+          <option>United States</option>
+          <option>Canada</option>
+        </select>
+        <p id="form-error" class="error" role="alert" hidden></p>
+      </form>
+      <aside class="summary">
+        <h2>Order summary</h2>
+        <div class="line"><span>Linen throw</span><span>$68.00</span></div>
+        <div class="line"><span>Ceramic pourer</span><span>$42.00</span></div>
+        <div class="line muted"><span>Shipping</span><span>$8.00</span></div>
+        <label for="promo">Promo code</label>
+        <div class="promo">
+          <input id="promo" name="promo" />
+          <button class="quiet" type="button" id="apply-promo">Apply</button>
+        </div>
+        <p id="promo-msg" class="muted" role="status"></p>
+        <div class="line"><strong>Total</strong><strong>$118.00</strong></div>
+        <button class="primary desktop-cta" type="submit" form="checkout-form">Place order</button>
+      </aside>
+    </div>
+    <div class="sticky">
+      <span>$118.00 · 2 items</span>
+      <button class="quiet" type="submit" form="checkout-form">Place order</button>
+    </div>
+    <script>
+      const form = document.getElementById("checkout-form");
+      const formError = document.getElementById("form-error");
+      form?.addEventListener("submit", (event) => {
+        const fields = Array.from(form.querySelectorAll("input, select"));
+        let firstInvalid = null;
+        for (const field of fields) {
+          const invalid = !field.checkValidity();
+          field.setAttribute("aria-invalid", invalid ? "true" : "false");
+          if (invalid && !firstInvalid) firstInvalid = field;
+        }
+        if (firstInvalid) {
+          event.preventDefault();
+          formError.hidden = false;
+          formError.textContent = "Add the missing shipping details before placing the order.";
+          firstInvalid.focus();
+        }
+      });
+      document.getElementById("apply-promo")?.addEventListener("click", () => {
+        const promo = document.getElementById("promo");
+        const code = promo.value.trim();
+        const ok = code === "HARBOR10";
+        promo.setAttribute("aria-invalid", ok || code === "" ? "false" : "true");
+        document.getElementById("promo-msg").textContent = ok ? "10% applied." : "That code is not valid.";
+      });
+    </script>
+  </body>
+</html>

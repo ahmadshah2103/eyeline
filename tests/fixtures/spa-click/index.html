@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>SPA click fixture</title>
+    <style>
+      body { margin: 0; font: 16px/1.4 sans-serif; background: #fff; color: #111; }
+      button { min-height: 40px; padding: 8px 12px; }
+      #detail { display: none; padding: 24px; }
+      #detail.is-open { display: block; }
+      #home { padding: 24px; }
+    </style>
+  </head>
+  <body>
+    <main id="home">
+      <h1>Project list</h1>
+      <button type="button" id="open-detail">Open Filtered ANN</button>
+    </main>
+    <section id="detail" aria-label="Project detail">
+      <h1>Filtered ANN Search</h1>
+      <p>Cycle 7 telemetry</p>
+      <button type="button">Stop</button>
+    </section>
+    <script>
+      document.getElementById("open-detail").addEventListener("click", () => {
+        document.getElementById("home").style.display = "none";
+        document.getElementById("detail").classList.add("is-open");
+      });
+    </script>
+  </body>
+</html>

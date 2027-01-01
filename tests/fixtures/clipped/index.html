@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Clipped Low-Contrast Dashboard</title>
+    <style>
+      * { box-sizing: border-box; }
+      body { margin: 0; font-family: Arial, sans-serif; background: #d6d6d6; color: #b0b0b0; }
+      header { display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; background: #cfcfcf; }
+      header h1 { margin: 0; font-size: 16px; color: #b3b3b3; }
+      .icon-btn { width: 16px; height: 16px; border: 0; background: #c4c4c4; color: #b5b5b5; padding: 0; font-size: 9px; }
+      main { padding: 16px; width: 1480px; }
+      .panel { width: 220px; background: #d0d0d0; padding: 8px; margin-bottom: 12px; }
+      .clip {
+        width: 180px; height: 18px; overflow: hidden; white-space: nowrap; text-overflow: clip;
+        color: #b4b4b4; background: #cccccc; font-size: 13px;
+      }
+      .muted { color: #b8b8b8; font-size: 11px; }
+      .save { width: 18px; height: 18px; border: 0; background: #c2c2c2; color: #b1b1b1; font-size: 8px; }
+      table { width: 1400px; border-collapse: collapse; }
+      td { color: #b6b6b6; padding: 6px; background: #d2d2d2; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Ops dashboard</h1>
+      <div>
+        <button class="icon-btn" aria-label="Search">S</button>
+        <button class="icon-btn" aria-label="Filter">F</button>
+        <button class="save" id="save-changes">Save changes</button>
+      </div>
+    </header>
+    <main>
+      <section class="panel">
+        <div class="clip" id="clipped-title">Quarterly infrastructure saturation report for all regions</div>
+        <p class="muted">Last synced moments ago with incomplete contrast.</p>
+      </section>
+      <table>
+        <tr><td>Region</td><td>Load</td><td>Owner notes that overflow the viewport on purpose</td></tr>
+        <tr><td>us-east</td><td>91%</td><td>Investigate queue depth before the next deploy window</td></tr>
+      </table>
+    </main>
+  </body>
+</html>

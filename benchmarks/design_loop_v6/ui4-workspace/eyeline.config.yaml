@@ -1,0 +1,13 @@
+version: 1
+preset: linear-minimal
+personas:
+  - id: engineer
+    role: Engineer triaging workspace issues
+    expertise: expert
+    state: daily_triage
+    primary_goal: Open the command palette and inspect the current issue.
+workflows:
+  - id: triage
+    primary_cta: Command
+    max_competing_high_attention: 1
+    persona_id: engineer

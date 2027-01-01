@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lumen · Workspace</title>
+    <style>
+      * { box-sizing: border-box; }
+      body {
+        margin: 0; min-height: 100vh; display: grid; grid-template-columns: 220px 1fr 320px;
+        font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+        background: #0d0f12; color: #f4f5f7;
+      }
+      aside, .inspector { background: #12151a; border-color: #232833; }
+      aside { border-right: 1px solid #232833; padding: 16px 12px; }
+      .brand { margin: 0 8px 16px; font-size: 13px; font-weight: 650; }
+      nav a {
+        display: flex; align-items: center; min-height: 32px; padding: 0 8px; border-radius: 7px;
+        color: #b7bec9; text-decoration: none; font-size: 13px;
+      }
+      nav a[aria-current="page"] { background: #1c2129; color: #fff; }
+      header {
+        display: flex; justify-content: space-between; align-items: center; gap: 12px;
+        padding: 14px 18px; border-bottom: 1px solid #232833;
+      }
+      header h1 { margin: 0; font-size: 16px; }
+      .filters { display: flex; gap: 6px; }
+      .chip {
+        min-height: 28px; padding: 0 10px; border-radius: 999px; border: 1px solid #2c3340;
+        background: #171b22; color: #d5dbe3; font: inherit; font-size: 12px; cursor: pointer;
+      }
+      .chip[aria-pressed="true"] { background: #f4f5f7; color: #111318; }
+      main { padding: 16px 18px; }
+      .issue {
+        display: grid; grid-template-columns: 72px 1fr auto; gap: 10px; align-items: center;
+        min-height: 44px; border-bottom: 1px solid #232833; font-size: 13px;
+      }
+      .pill { padding: 2px 8px; border-radius: 999px; font-size: 11px; }
+      .todo { background: #2a3140; color: #9aa3b2; }
+      .doing { background: #3a2f14; color: #e2b657; }
+      .done { background: #163226; color: #7dcea0; }
+      .inspector { border-left: 1px solid #232833; padding: 16px; }
+      .inspector h2 { margin: 0 0 8px; font-size: 14px; }
+      .muted { color: #8b93a1; font-size: 13px; }
+      .cmd {
+        min-height: 32px; padding: 0 10px; border-radius: 8px; border: 1px solid #2c3340;
+        background: #171b22; color: #f4f5f7; font: inherit; cursor: pointer;
+      }
+      .palette {
+        display: none; position: fixed; inset: 12% 22%; background: #171b22; border: 1px solid #2c3340;
+        border-radius: 14px; padding: 14px; z-index: 5;
+      }
+      .palette.open { display: block; }
+      .palette input {
+        width: 100%; min-height: 40px; border: 0; border-bottom: 1px solid #2c3340;
+        background: transparent; color: #fff; font: inherit;
+      }
+      @media (max-width: 900px) {
+        body { grid-template-columns: 1fr; }
+        aside, .inspector { display: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <aside>
+      <p class="brand">Lumen</p>
+      <nav>
+        <a href="#inbox">Inbox</a>
+        <a href="#workspace" aria-current="page">Workspace</a>
+        <a href="#agents">Agents</a>
+      </nav>
+    </aside>
+    <div>
+      <header>
+        <h1>Launch workspace</h1>
+        <div class="filters">
+          <button class="chip" type="button" aria-pressed="true">All</button>
+          <button class="chip" type="button" aria-pressed="false">Mine</button>
+          <button class="chip" type="button" aria-pressed="false">Blocked</button>
+        </div>
+        <button class="cmd" type="button" id="open-command" aria-haspopup="dialog">Command ⌘K</button>
+      </header>
+      <main>
+        <div class="issue"><span class="muted">LM-18</span><span>Tighten inspector empty state</span><span class="pill doing">In progress</span></div>
+        <div class="issue"><span class="muted">LM-19</span><span>Ship command palette recents</span><span class="pill todo">Todo</span></div>
+        <div class="issue"><span class="muted">LM-20</span><span>Raise muted pill contrast</span><span class="pill done">Done</span></div>
+        <div class="issue"><span class="muted">LM-21</span><span>Document keyboard shortcuts</span><span class="pill todo">Todo</span></div>
+      </main>
+    </div>
+    <aside class="inspector">
+      <h2>Inspector</h2>
+      <p class="muted">LM-18 · Tighten inspector empty state</p>
+      <p>Owner: Mira Chen</p>
+      <p class="muted">Updated 14 minutes ago</p>
+    </aside>
+    <div class="palette" id="command-palette">
+      <input id="command-input" placeholder="Search issues, agents, docs" />
+      <p class="muted">Create issue · Assign agent · Open inspector</p>
+    </div>
+    <script>
+      const palette = document.getElementById("command-palette");
+      document.getElementById("open-command")?.addEventListener("click", () => palette.classList.add("open"));
+      window.addEventListener("keydown", (event) => {
+        if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+          event.preventDefault();
+          palette.classList.add("open");
+        }
+      });
+    </script>
+  </body>
+</html>
