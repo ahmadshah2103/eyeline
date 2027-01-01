@@ -618,7 +618,7 @@ function extractInPage(interestingCap: number): PageSnapshot {
     if (style.display === "none" || style.visibility === "hidden") continue;
     if (rect.bottom < 0 || rect.right < 0 || rect.top > vh || rect.left > vw) continue;
 
-    const text = (el.textContent || "").replace(/\s+/g, " ").trim();
+    const text = visibleTextOf(el);
     const directText = Array.from(el.childNodes)
       .filter((node) => node.nodeType === Node.TEXT_NODE)
       .map((node) => node.textContent || "")
@@ -864,6 +864,24 @@ function extractInPage(interestingCap: number): PageSnapshot {
     };
   }
 
+  function visibleTextOf(el: Element): string {
+    const parts: string[] = [];
+    const walk = (node: Node) => {
+      if (node.nodeType === Node.TEXT_NODE) {
+        parts.push(node.textContent || "");
+        return;
+      }
+      if (!(node instanceof Element)) return;
+      if (node.tagName === "BR") {
+        parts.push(" ");
+        return;
+      }
+      for (const child of Array.from(node.childNodes)) walk(child);
+    };
+    walk(el);
+    return parts.join("").replace(/\s+/g, " ").trim();
+  }
+
   function wordCountOf(text: string): number {
     return text ? text.split(/\s+/).filter(Boolean).length : 0;
   }
@@ -880,8 +898,9 @@ function extractInPage(interestingCap: number): PageSnapshot {
       const rects = Array.from(range.getClientRects()).filter((box) => box.width > 1 && box.height > 1);
       if (rects.length === 0) return empty;
       const lines: Array<{ top: number; left: number; right: number }> = [];
+      const lineSlack = Math.max(4, (Number.parseFloat(styleOf(el).lineHeight) || 16) * 0.35);
       for (const box of rects) {
-        const existing = lines.find((line) => Math.abs(line.top - box.top) <= 3);
+        const existing = lines.find((line) => Math.abs(line.top - box.top) <= lineSlack);
         if (existing) {
           existing.left = Math.min(existing.left, box.left);
           existing.right = Math.max(existing.right, box.right);
@@ -894,7 +913,7 @@ function extractInPage(interestingCap: number): PageSnapshot {
       const prev = lines.length >= 2 ? lines[lines.length - 2]! : last;
       const lastWidth = Math.max(0, last.right - last.left);
       const prevWidth = Math.max(0, prev.right - prev.left);
-      const words = (el.textContent || "").replace(/\s+/g, " ").trim().split(/\s+/).filter(Boolean);
+      const words = visibleTextOf(el).split(/\s+/).filter(Boolean);
       const lastLineWords = lines.length >= 2 && lastWidth <= prevWidth * 0.45 ? 1 : Math.max(1, Math.round((lastWidth / Math.max(prevWidth, 1)) * Math.max(1, words.length / lines.length)));
       return {
         lineCount: lines.length,
