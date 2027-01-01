@@ -89,3 +89,70 @@ describe("v10 mathematical judgment fixtures", () => {
     expect(blocking, blocking.map((finding) => `${finding.principle_id}: ${finding.evidence}`).join("\n")).toHaveLength(0);
   });
 });
+
+describe("v11 high-dimensional judgment fixtures", () => {
+  it("keeps the craft checkout free of v11 judgment noise", async () => {
+    const result = await reviewTarget({
+      target: path.join(root, "judgment-craft/index.html"),
+      outDir: path.resolve(".eyeline/test-judgment-v11-craft"),
+      deterministicOnly: true,
+    });
+    const judgmentIds = result.objective_findings.map((finding) => finding.principle_id).filter((id) => id.startsWith("judgment."));
+    expect(judgmentIds, judgmentIds.join(", ")).toEqual([]);
+    expect(result.judgment.brandCraft.slopScore).toBeLessThan(0.72);
+    expect(result.timings.extractMs).toBeLessThan(250);
+  });
+
+  it("flags an AI-slop fingerprint", async () => {
+    const result = await reviewTarget({
+      target: path.join(root, "judgment-ai-slop/index.html"),
+      outDir: path.resolve(".eyeline/test-judgment-slop"),
+      deterministicOnly: true,
+    });
+    expect(result.judgment.brandCraft.slopScore).toBeGreaterThan(0.4);
+    expect(
+      result.objective_findings.some((finding) => finding.principle_id === "judgment.brand.slop") ||
+        result.judgment.brandCraft.monotoneCards >= 3 ||
+        result.judgment.brandCraft.pillInflation > 1,
+    ).toBe(true);
+  });
+
+  it("flags centered floating card titles", async () => {
+    const result = await reviewTarget({
+      target: path.join(root, "judgment-centered-cards/index.html"),
+      outDir: path.resolve(".eyeline/test-judgment-centered"),
+      deterministicOnly: true,
+    });
+    expect(result.judgment.visualGrabbing.centeredCount).toBeGreaterThanOrEqual(2);
+    expect(result.objective_findings.some((finding) => finding.principle_id.startsWith("judgment.grab."))).toBe(true);
+  });
+
+  it("flags a destructive button adjacent to the primary CTA", async () => {
+    const result = await reviewTarget({
+      target: path.join(root, "judgment-destructive-adjacent/index.html"),
+      outDir: path.resolve(".eyeline/test-judgment-danger"),
+      deterministicOnly: true,
+    });
+    expect(result.judgment.interactionSafety.adjacentHazards).toBeGreaterThan(0);
+    expect(result.objective_findings.some((finding) => finding.principle_id === "judgment.safety.destructive-adjacent")).toBe(true);
+  });
+
+  it("flags detached form labels", async () => {
+    const result = await reviewTarget({
+      target: path.join(root, "judgment-gestalt-detached/index.html"),
+      outDir: path.resolve(".eyeline/test-judgment-gestalt"),
+      deterministicOnly: true,
+    });
+    expect(result.judgment.gestalt.detachedLabels).toBeGreaterThanOrEqual(1);
+  });
+
+  it("flags a missing focus-visible delta", async () => {
+    const result = await reviewTarget({
+      target: path.join(root, "judgment-focus-none/index.html"),
+      outDir: path.resolve(".eyeline/test-judgment-focus"),
+      deterministicOnly: true,
+    });
+    expect(result.judgment.interactionSafety.focusVisibleOk).toBe(false);
+    expect(result.objective_findings.some((finding) => finding.principle_id === "judgment.safety.focus-delta")).toBe(true);
+  });
+});

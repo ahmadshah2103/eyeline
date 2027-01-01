@@ -18,7 +18,14 @@ export type RegionPriority = "primary" | "secondary" | "chrome";
 export type ChangeKind = "css" | "token" | "hierarchy" | "content" | "layout" | "copy";
 export type PageArchetype = "landing" | "app_dashboard" | "dense_reference" | "article_docs" | "form_flow";
 
-export type ProductDecisionKind = "cta_priority" | "density_whitespace" | "disclosure_upfront" | "ia_depth";
+export type ProductDecisionKind =
+  | "cta_priority"
+  | "density_whitespace"
+  | "disclosure_upfront"
+  | "ia_depth"
+  | "brand_palette"
+  | "density_power_user"
+  | "thumb_zone";
 
 export interface ProductDecisionOption {
   id: string;
@@ -159,6 +166,31 @@ export interface ExtractedNode {
   hue: number | null;
   saturation: number;
   lightness: number;
+  parentSelector: string | null;
+  lineHeight: number;
+  marginTop: number;
+  marginBottom: number;
+  borderTopWidth: number;
+  outlineStyle: string;
+  outlineWidth: number;
+  borderRadius: number;
+  paddingTop: number;
+  paddingLeft: number;
+  paddingRight: number;
+  textAlign: string;
+  backgroundImage: string;
+  fontVariantNumeric: string;
+  clientWidth: number;
+  scrollWidth: number;
+  iconBox: BBox | null;
+}
+
+export interface FocusVisibleSnapshot {
+  stylesheetReadable: boolean;
+  explicitOutlineReset: boolean;
+  replacementRuleCount: number;
+  outlineNoneInteractive: number;
+  interactiveCount: number;
 }
 
 export interface ExtractedRegion {
@@ -183,6 +215,8 @@ export interface PageSnapshot {
   domNodeCount: number;
   shadowRootCount: number;
   archetypeHint: PageArchetype;
+  dir: "ltr" | "rtl";
+  focusVisible: FocusVisibleSnapshot;
 }
 
 export interface PageMetrics {
@@ -421,7 +455,7 @@ export interface ReviewOptions {
 }
 
 export const JUDGMENT_NOTE =
-  "95% of UX judgment is objective and deterministic once salience, lattice, type, friction, and topology are conditioned on archetype and navigation depth. The remaining 5% is isolated as product_decisions for leads. Team constitution stays in eyeline.config.yaml.";
+  "95% of UX judgment is objective and deterministic once salience, lattice, type, friction, topology, Gestalt grouping, spatial balance, OKLCH harmony, micro-typography, clutter, interaction safety, brand craft, eye-grabbing ergonomics, and coupled failure modes are conditioned on archetype and navigation depth. The remaining 5% is isolated as product_decisions for leads. Team constitution stays in eyeline.config.yaml.";
 
 export function toVisualSeverity(severity: Severity): VisualSeverity {
   if (severity === "critical") return "critical";

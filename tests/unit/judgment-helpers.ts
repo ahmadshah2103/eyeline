@@ -50,6 +50,23 @@ export function node(partial: Partial<ExtractedNode> & Pick<ExtractedNode, "sele
     hue: null,
     saturation: 0.1,
     lightness: 0.2,
+    parentSelector: null,
+    lineHeight: 19.2,
+    marginTop: 0,
+    marginBottom: 0,
+    borderTopWidth: 1,
+    outlineStyle: "none",
+    outlineWidth: 0,
+    borderRadius: 6,
+    paddingTop: 0,
+    paddingLeft: 0,
+    paddingRight: 0,
+    textAlign: "start",
+    backgroundImage: "none",
+    fontVariantNumeric: "normal",
+    clientWidth: partial.bbox?.width ?? 120,
+    scrollWidth: partial.bbox?.width ?? 120,
+    iconBox: null,
     ...partial,
   };
 }
@@ -69,6 +86,14 @@ export function snapshot(nodes: ExtractedNode[], extras: Partial<PageSnapshot> =
     domNodeCount: nodes.length,
     shadowRootCount: 0,
     archetypeHint: extras.archetypeHint ?? "landing",
+    dir: extras.dir ?? "ltr",
+    focusVisible: extras.focusVisible ?? {
+      stylesheetReadable: true,
+      explicitOutlineReset: false,
+      replacementRuleCount: 1,
+      outlineNoneInteractive: 0,
+      interactiveCount: 3,
+    },
   };
 }
 

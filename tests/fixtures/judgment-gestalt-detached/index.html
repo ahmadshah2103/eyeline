@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Detached labels</title>
+    <style>
+      body { margin: 0; font-family: Inter, sans-serif; padding: 32px; background: #fff; color: #111; }
+      label { display: block; margin: 0; }
+      .hint { margin: 2px 0 0; color: #64748b; }
+      input { display: block; width: 280px; height: 40px; margin: 48px 0 8px; }
+    </style>
+  </head>
+  <body>
+    <h1>Profile</h1>
+    <label for="name">Full name</label>
+    <p class="hint">Shown on invoices</p>
+    <input id="name" />
+    <label for="email">Email</label>
+    <p class="hint">Used for receipts</p>
+    <input id="email" />
+    <label for="org">Organization</label>
+    <p class="hint">Legal entity</p>
+    <input id="org" />
+  </body>
+</html>

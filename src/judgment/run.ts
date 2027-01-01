@@ -1,13 +1,22 @@
 import { inferArchetype } from "../context/archetype.js";
 import type { NavGraph } from "../graph/types.js";
 import type { Finding, PageMetrics, PageSnapshot, Persona, UxConfig, Workflow } from "../types.js";
+import { computeBalance } from "./balance.js";
+import { computeBrandCraft } from "./brandCraft.js";
+import { computeClutter } from "./clutter.js";
+import { computeColorHarmony } from "./colorHarmony.js";
+import { computeCoupled } from "./coupled.js";
 import { computeFriction } from "./friction.js";
+import { computeGestalt } from "./gestalt.js";
+import { computeInteractionSafety } from "./interactionSafety.js";
 import { computeLattice } from "./lattice.js";
+import { computeMicroTypography } from "./microTypography.js";
 import { computeSalience } from "./salience.js";
 import { splitJudgment } from "./split.js";
 import { thresholdsFor } from "./thresholds.js";
 import { computeTopology } from "./topology.js";
 import { computeTypography } from "./typography.js";
+import { computeVisualGrabbing } from "./visualGrabbing.js";
 import { JUDGMENT_THESIS, type JudgmentReport } from "./types.js";
 
 export async function runJudgment(input: {
@@ -34,12 +43,43 @@ export async function runJudgment(input: {
   const navDepth = input.navDepth ?? topology.currentDepth;
   const thresholds = thresholdsFor(archetype, navDepth);
 
-  const [salience, lattice, typography, friction] = await Promise.all([
+  const [
+    salience,
+    lattice,
+    typography,
+    friction,
+    gestalt,
+    balance,
+    colorHarmony,
+    microTypography,
+    clutter,
+    interactionSafety,
+    brandCraft,
+    visualGrabbing,
+  ] = await Promise.all([
     Promise.resolve().then(() => computeSalience(input.snapshot, archetype, thresholds)),
     Promise.resolve().then(() => computeLattice(input.snapshot, archetype)),
     Promise.resolve().then(() => computeTypography(input.snapshot)),
     Promise.resolve().then(() => computeFriction(input.snapshot)),
+    Promise.resolve().then(() => computeGestalt(input.snapshot)),
+    Promise.resolve().then(() => computeBalance(input.snapshot, archetype)),
+    Promise.resolve().then(() => computeColorHarmony(input.snapshot)),
+    Promise.resolve().then(() => computeMicroTypography(input.snapshot, archetype)),
+    Promise.resolve().then(() => computeClutter(input.snapshot)),
+    Promise.resolve().then(() => computeInteractionSafety(input.snapshot, thresholds.destructiveGap)),
+    Promise.resolve().then(() => computeBrandCraft(input.snapshot)),
+    Promise.resolve().then(() => computeVisualGrabbing(input.snapshot)),
   ]);
+
+  const coupled = computeCoupled({
+    salience,
+    typography,
+    friction,
+    gestalt,
+    clutter,
+    interactionSafety,
+    thresholds,
+  });
 
   const split = splitJudgment({
     snapshot: input.snapshot,
@@ -56,6 +96,15 @@ export async function runJudgment(input: {
     typography,
     friction,
     topology,
+    gestalt,
+    balance,
+    colorHarmony,
+    microTypography,
+    clutter,
+    interactionSafety,
+    brandCraft,
+    visualGrabbing,
+    coupled,
     existingFindings: input.existingFindings,
   });
 
@@ -69,6 +118,15 @@ export async function runJudgment(input: {
     typography,
     friction,
     topology,
+    gestalt,
+    balance,
+    colorHarmony,
+    microTypography,
+    clutter,
+    interactionSafety,
+    brandCraft,
+    visualGrabbing,
+    coupled,
     objective_findings: split.objective_findings,
     product_decisions: split.product_decisions,
     judgmentMs: Date.now() - started,

@@ -243,7 +243,15 @@ function extractInPage(interestingCap: number): PageSnapshot {
     return false;
   };
 
+  const pathCache = new WeakMap<Element, string>();
   const cssPath = (el: Element): string => {
+    const cachedPath = pathCache.get(el);
+    if (cachedPath) return cachedPath;
+    const path = cssPathUncached(el);
+    pathCache.set(el, path);
+    return path;
+  };
+  const cssPathUncached = (el: Element): string => {
     if (el.id) return `#${CSS.escape(el.id)}`;
     const testId = el.getAttribute("data-testid");
     if (testId) return `[data-testid="${testId.replace(/"/g, '\\"')}"]`;
@@ -617,12 +625,16 @@ function extractInPage(interestingCap: number): PageSnapshot {
       .trim();
     const interactive = isInteractive(el);
     const heading = /^H[1-6]$/.test(el.tagName);
+    const borderedContainer =
+      ((Number.parseFloat(style.borderTopWidth) || 0) >= 0.5 && style.borderTopStyle !== "none") ||
+      (style.boxShadow && style.boxShadow !== "none");
     const interesting =
       interactive ||
       heading ||
       el.tagName === "IMG" ||
       Boolean(directText) ||
-      ["HEADER", "NAV", "MAIN", "ASIDE", "FOOTER", "SECTION"].includes(el.tagName);
+      ["HEADER", "NAV", "MAIN", "ASIDE", "FOOTER", "SECTION", "ARTICLE", "FIGURE"].includes(el.tagName) ||
+      (Boolean(borderedContainer) && rect.width >= 96 && rect.height >= 40);
     if (!interesting) continue;
     if (visuallyHidden(el, style, rect)) continue;
     if (clippedByOverflowAncestor(el, rect)) continue;
@@ -717,6 +729,23 @@ function extractInPage(interestingCap: number): PageSnapshot {
       hue: hsl.s < 0.08 ? null : Number(hsl.h.toFixed(1)),
       saturation: Number(hsl.s.toFixed(3)),
       lightness: Number(hsl.l.toFixed(3)),
+      parentSelector: parentEl(el) ? cssPath(parentEl(el)!) : null,
+      lineHeight: parseLineHeight(style.lineHeight, fontSize),
+      marginTop: Number.parseFloat(style.marginTop) || 0,
+      marginBottom: Number.parseFloat(style.marginBottom) || 0,
+      borderTopWidth: Number.parseFloat(style.borderTopWidth) || 0,
+      outlineStyle: style.outlineStyle,
+      outlineWidth: Number.parseFloat(style.outlineWidth) || 0,
+      borderRadius: parseRadius(style.borderTopLeftRadius, rect),
+      paddingTop: Number.parseFloat(style.paddingTop) || 0,
+      paddingLeft: Number.parseFloat(style.paddingLeft) || 0,
+      paddingRight: Number.parseFloat(style.paddingRight) || 0,
+      textAlign: style.textAlign || "start",
+      backgroundImage: style.backgroundImage || "none",
+      fontVariantNumeric: style.fontVariantNumeric || "normal",
+      clientWidth: el.clientWidth || Math.round(rect.width),
+      scrollWidth: el.scrollWidth || Math.round(rect.width),
+      iconBox: el.tagName === "BUTTON" ? iconBoxOf(el) : null,
     });
   }
 
@@ -791,5 +820,103 @@ function extractInPage(interestingCap: number): PageSnapshot {
     domNodeCount: collected.domNodeCount,
     shadowRootCount: collected.shadowRootCount,
     archetypeHint,
+    dir: readingDirection(),
+    focusVisible: scanFocusVisible(collected.elements),
   };
+
+  function parseLineHeight(raw: string, size: number): number {
+    if (!raw || raw === "normal") return Number((size * 1.2).toFixed(2));
+    const value = Number.parseFloat(raw);
+    return Number.isFinite(value) ? value : Number((size * 1.2).toFixed(2));
+  }
+
+  function iconBoxOf(el: Element): ExtractedNode["iconBox"] {
+    const icon = el.querySelector("svg, img");
+    if (!icon) return null;
+    const box = rectOf(icon);
+    if (box.width < 8 || box.height < 8 || box.width > 48 || box.height > 48) return null;
+    return {
+      x: Number(box.x.toFixed(1)),
+      y: Number(box.y.toFixed(1)),
+      width: Number(box.width.toFixed(1)),
+      height: Number(box.height.toFixed(1)),
+    };
+  }
+
+  function parseRadius(raw: string, rect: DOMRect): number {
+    if (!raw) return 0;
+    if (raw.endsWith("%")) {
+      const pct = Number.parseFloat(raw);
+      return Number.isFinite(pct) ? (Math.min(rect.width, rect.height) * pct) / 100 : 0;
+    }
+    return Number.parseFloat(raw) || 0;
+  }
+
+  function readingDirection(): "ltr" | "rtl" {
+    const htmlDir = (document.documentElement.getAttribute("dir") || "").toLowerCase();
+    if (htmlDir === "rtl") return "rtl";
+    const bodyDir = (document.body?.getAttribute("dir") || "").toLowerCase();
+    if (bodyDir === "rtl") return "rtl";
+    return styleOf(document.documentElement).direction === "rtl" ? "rtl" : "ltr";
+  }
+
+  function scanFocusVisible(elements: Element[]): PageSnapshot["focusVisible"] {
+    let readableSheets = 0;
+    let replacementRuleCount = 0;
+    let explicitOutlineReset = false;
+    const visit = (rules: CSSRuleList) => {
+      for (const rule of Array.from(rules)) {
+        if (rule instanceof CSSMediaRule || rule instanceof CSSSupportsRule) {
+          visit(rule.cssRules);
+          continue;
+        }
+        const styleRule = rule as CSSStyleRule;
+        const selector = styleRule.selectorText ?? "";
+        if (!selector || !styleRule.style) continue;
+        const cssText = styleRule.cssText.toLowerCase();
+        const resetsOutline = /outline(?:-style|-width)?\s*:\s*(none|0)/.test(cssText);
+        if (/:focus-visible|:focus\b/.test(selector)) {
+          const outlineStyle = (styleRule.style.outlineStyle || "").toLowerCase();
+          const outlineWidth = styleRule.style.outlineWidth || "";
+          const outline = (styleRule.style.outline || "").toLowerCase();
+          const shadow = (styleRule.style.boxShadow || "").toLowerCase();
+          const visibleOutline =
+            Boolean(outlineStyle && outlineStyle !== "none" && outlineWidth !== "0px") ||
+            Boolean(outline && outline !== "none" && !/\bnone\b/.test(outline));
+          const visibleShadow = Boolean(shadow && shadow !== "none");
+          const visibleBorder = Boolean(styleRule.style.borderTopWidth && styleRule.style.borderTopWidth !== "0px" && styleRule.style.borderTopStyle !== "none");
+          const visibleBackground = Boolean(styleRule.style.backgroundColor && styleRule.style.backgroundColor !== "transparent");
+          if (visibleOutline || visibleShadow || visibleBorder || visibleBackground) replacementRuleCount += 1;
+          if (resetsOutline && !visibleShadow) explicitOutlineReset = true;
+        } else if (resetsOutline && /(^|,|\s)(\*|a|button|input|select|textarea|summary|\[role)/.test(selector)) {
+          explicitOutlineReset = true;
+        }
+      }
+    };
+    try {
+      for (const sheet of Array.from(document.styleSheets)) {
+        try {
+          visit(sheet.cssRules);
+          readableSheets += 1;
+        } catch {
+          // Cross-origin sheets are ignored; local author CSS still counts.
+        }
+      }
+    } catch {
+      readableSheets = 0;
+    }
+    const interactive = elements.filter((el) => isInteractive(el)).slice(0, 80);
+    let outlineNoneInteractive = 0;
+    for (const el of interactive) {
+      const style = styleOf(el);
+      if (style.outlineStyle === "none" || (Number.parseFloat(style.outlineWidth) || 0) === 0) outlineNoneInteractive += 1;
+    }
+    return {
+      stylesheetReadable: readableSheets > 0,
+      explicitOutlineReset,
+      replacementRuleCount,
+      outlineNoneInteractive,
+      interactiveCount: interactive.length,
+    };
+  }
 }

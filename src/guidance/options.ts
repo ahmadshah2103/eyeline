@@ -176,6 +176,41 @@ function defaultImpact(principleId: string): string {
       return "the navigation graph is deeper than the archetype budget, so orientation costs extra hops.";
     case "judgment.topology.deep-primary":
       return "the primary action sits too many screens from entry.";
+    case "judgment.gestalt.separation":
+    case "judgment.gestalt.detached-label":
+      return "related items no longer group, so labels and cards take extra scanning.";
+    case "judgment.balance.lopsided":
+    case "judgment.balance.dead-void":
+      return "visual mass piles into one region and leaves a dead void the eye still has to search.";
+    case "judgment.color.semantic-collision":
+    case "judgment.color.accent-competition":
+      return "accent color stops meaning one thing, so destructive and primary actions collide.";
+    case "judgment.type.measure":
+    case "judgment.type.line-height":
+    case "judgment.type.heading-bind":
+      return "reading cadence breaks: lines run too long, too tight, or headings detach from their section.";
+    case "judgment.clutter.density":
+    case "judgment.clutter.nesting":
+      return "box edges multiply until the content sits inside visual noise.";
+    case "judgment.safety.destructive-adjacent":
+    case "judgment.safety.focus-delta":
+      return "a destructive neighbor or invisible focus ring makes the next action unsafe.";
+    case "judgment.brand.slop":
+      return "generic generated chrome — glow, pills, identical cards — hides the real hierarchy.";
+    case "judgment.grab.corner-anchor":
+    case "judgment.grab.scan-rail":
+    case "judgment.grab.saccade":
+    case "judgment.grab.parafoveal":
+    case "judgment.grab.figure-ground":
+    case "judgment.grab.icon-align":
+    case "judgment.grab.thumb-zone":
+    case "judgment.grab.ellipsis":
+      return "the eye has to hunt: text is unanchored, the scan path zig-zags, or a boundary dissolves.";
+    case "judgment.coupled.decision-paralysis":
+    case "judgment.coupled.visual-soup":
+    case "judgment.coupled.misclick-hazard":
+    case "judgment.coupled.hierarchy-collapse":
+      return "two weak signals amplify each other into a coupled failure the isolated metrics understate.";
     default:
       return "the current presentation makes the primary workflow harder than it needs to be.";
   }
@@ -866,6 +901,41 @@ export function resolutionOptionsFor(
           "hierarchy",
           "Surface the primary CTA on an earlier screen or add a direct entry point.",
           "Promoting one action can bury another journey.",
+        ),
+      ];
+    case "judgment.gestalt.separation":
+    case "judgment.gestalt.detached-label":
+    case "judgment.balance.lopsided":
+    case "judgment.balance.dead-void":
+    case "judgment.color.semantic-collision":
+    case "judgment.color.accent-competition":
+    case "judgment.type.measure":
+    case "judgment.type.line-height":
+    case "judgment.type.heading-bind":
+    case "judgment.clutter.density":
+    case "judgment.clutter.nesting":
+    case "judgment.safety.destructive-adjacent":
+    case "judgment.safety.focus-delta":
+    case "judgment.brand.slop":
+    case "judgment.grab.corner-anchor":
+    case "judgment.grab.scan-rail":
+    case "judgment.grab.saccade":
+    case "judgment.grab.parafoveal":
+    case "judgment.grab.figure-ground":
+    case "judgment.grab.icon-align":
+    case "judgment.grab.thumb-zone":
+    case "judgment.grab.ellipsis":
+    case "judgment.coupled.decision-paralysis":
+    case "judgment.coupled.visual-soup":
+    case "judgment.coupled.misclick-hazard":
+    case "judgment.coupled.hierarchy-collapse":
+      return [
+        option(
+          "v11-restore-invariant",
+          "Restore the cited mathematical invariant on the measured selector.",
+          "layout",
+          "Tighten grouping, restore a single accent, bind headings, or separate destructive actions using the evidence numbers.",
+          "A local geometric fix can change density or brand expression; re-check the 95/5 split after the edit.",
         ),
       ];
     default:

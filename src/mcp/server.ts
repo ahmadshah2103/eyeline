@@ -26,7 +26,7 @@ const reviewInput = z.object({
 });
 
 export function createEyelineServer(): McpServer {
-  const server = new McpServer({ name: "eyeline", version: "10.0.0" });
+  const server = new McpServer({ name: "eyeline", version: "11.0.0" });
 
   server.registerTool(
     "ux_context",
