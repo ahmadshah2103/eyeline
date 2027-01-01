@@ -1,3 +1,5 @@
+import type { JudgmentReport } from "./judgment/types.js";
+
 export type Severity = "critical" | "major" | "minor";
 export type VisualSeverity = "critical" | "warning" | "info";
 export type PresetName = "linear-minimal" | "adobe-spectrum" | "saas-dashboard";
@@ -15,6 +17,28 @@ export type RegionRole =
 export type RegionPriority = "primary" | "secondary" | "chrome";
 export type ChangeKind = "css" | "token" | "hierarchy" | "content" | "layout" | "copy";
 export type PageArchetype = "landing" | "app_dashboard" | "dense_reference" | "article_docs" | "form_flow";
+
+export type ProductDecisionKind = "cta_priority" | "density_whitespace" | "disclosure_upfront" | "ia_depth";
+
+export interface ProductDecisionOption {
+  id: string;
+  label: string;
+  tradeoff: string;
+}
+
+export interface ProductDecision {
+  id: string;
+  kind: ProductDecisionKind;
+  title: string;
+  metric: {
+    name: string;
+    value: number;
+    unit: string;
+  };
+  evidence: string;
+  options: ProductDecisionOption[];
+  stakeholder: "product_lead";
+}
 
 export interface BBox {
   x: number;
@@ -307,6 +331,7 @@ export interface TimingReport {
   annotateMs: number;
   vlmMs: number;
   interactiveMs: number;
+  judgmentMs: number;
   totalMs: number;
 }
 
@@ -333,6 +358,9 @@ export interface ReviewResult {
   attention: AttentionReport;
   marks: Mark[];
   findings: Finding[];
+  objective_findings: Finding[];
+  product_decisions: ProductDecision[];
+  judgment: JudgmentReport;
   context_brief: ContextBrief;
   droppedVlmFindings: number;
   artifacts: ReviewArtifacts;
@@ -388,10 +416,12 @@ export interface ReviewOptions {
   reducedMotion?: boolean;
   clicks?: string[];
   waitFor?: string;
+  graphPath?: string;
+  navDepth?: number;
 }
 
 export const JUDGMENT_NOTE =
-  "Deterministic checks catch objective signals and surface UX context. Final design judgment stays collaborative between the coding agent and the team's eyeline.config.yaml.";
+  "95% of UX judgment is objective and deterministic once salience, lattice, type, friction, and topology are conditioned on archetype and navigation depth. The remaining 5% is isolated as product_decisions for leads. Team constitution stays in eyeline.config.yaml.";
 
 export function toVisualSeverity(severity: Severity): VisualSeverity {
   if (severity === "critical") return "critical";

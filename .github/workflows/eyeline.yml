@@ -31,7 +31,9 @@ jobs:
           node --input-type=module -e '
             import { readFileSync } from "node:fs";
             const report = JSON.parse(readFileSync(".eyeline/pr/report.json", "utf8"));
-            const rows = report.findings.map((f) => `| ${f.severity} | ${f.mark_id ?? ""} | ${f.principle_id} | ${f.selector ?? ""} | ${(f.resolution_options?.[0]?.summary ?? f.concrete_fix).replaceAll("|", "/")} |`);
+            const objective = report.objective_findings ?? report.findings;
+            const rows = objective.map((f) => `| ${f.severity} | ${f.mark_id ?? ""} | ${f.principle_id} | ${f.selector ?? ""} | ${(f.resolution_options?.[0]?.summary ?? f.concrete_fix ?? "").replaceAll("|", "/")} |`);
+            const decisions = (report.product_decisions ?? []).map((d) => `| ${d.id} | ${d.kind} | ${d.metric?.name ?? ""}=${d.metric?.value ?? ""} | ${(d.title ?? "").replaceAll("|", "/")} |`);
             const md = [
               "## eyeline",
               "",
@@ -39,9 +41,17 @@ jobs:
               "",
               `Intent: ${report.context_brief.screen_intent}`,
               "",
+              "### objective_findings (95%)",
+              "",
               "| severity | mark | principle | selector | suggested option |",
               "|---|---|---|---|---|",
               ...rows,
+              "",
+              "### product_decisions (5%)",
+              "",
+              decisions.length
+                ? ["| id | kind | metric | title |", "|---|---|---|---|", ...decisions].join("\n")
+                : "No product decisions.",
               "",
               `Annotated screenshot: ${report.annotated_image_path}`,
             ].join("\n");

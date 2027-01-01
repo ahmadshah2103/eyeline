@@ -12,7 +12,7 @@ const program = new Command();
 program
   .name("eyeline")
   .description("Sightline & UX Sense Engine for coding agents: deterministic measurement, Set-of-Mark annotation, and tradeoff-aware fixes.")
-  .version("9.0.0");
+  .version("10.0.0");
 
 program
   .command("review")
@@ -50,7 +50,7 @@ program
     });
     if (opts.json) console.log(JSON.stringify(compactReview(result), null, 2));
     else console.log(formatReview(result));
-    process.exitCode = result.findings.some((finding) => finding.severity === "critical" || finding.severity === "major") ? 1 : 0;
+    process.exitCode = result.objective_findings.some((finding) => finding.severity === "critical" || finding.severity === "major") ? 1 : 0;
   });
 
 program
@@ -90,7 +90,7 @@ program
     });
     if (opts.json) console.log(JSON.stringify(compactReview(result), null, 2));
     else console.log(formatReview(result));
-    process.exitCode = result.findings.some((finding) => finding.severity === "critical" || finding.severity === "major") ? 1 : 0;
+    process.exitCode = result.objective_findings.some((finding) => finding.severity === "critical" || finding.severity === "major") ? 1 : 0;
   });
 
 program
@@ -127,6 +127,10 @@ program
             resolved: result.resolved,
             introduced: result.introduced,
             remaining: result.remaining,
+            before_objective_findings: result.before.objective_findings,
+            after_objective_findings: result.after.objective_findings,
+            before_product_decisions: result.before.product_decisions,
+            after_product_decisions: result.after.product_decisions,
             before_annotated_image_path: result.before.annotated_image_path,
             after_annotated_image_path: result.after.annotated_image_path,
             judgment_note: result.judgment_note,

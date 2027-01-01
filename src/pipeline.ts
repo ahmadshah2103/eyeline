@@ -19,6 +19,7 @@ import { loadConfig } from "./config/load.js";
 import { buildContextBrief, matchPersona, matchWorkflow } from "./context/brief.js";
 import { resolveTarget } from "./safety/target.js";
 import { attachGuidance } from "./guidance/options.js";
+import { judgmentFindingsOf, runJudgment } from "./judgment/index.js";
 import { JUDGMENT_NOTE, type ColorSchemeOption, type ContextResult, type Finding, type ReviewOptions, type ReviewResult } from "./types.js";
 import { runVlmCritic } from "./vlm/critic.js";
 import type { Page } from "playwright";
@@ -194,6 +195,21 @@ export async function reviewTarget(options: ReviewOptions): Promise<ReviewResult
     );
 
     let findings: Finding[] = [...layer1, ...layer2, ...interactiveFindings, ...extraFindings];
+
+    const judgment = await runJudgment({
+      snapshot,
+      metrics,
+      config: loaded.config,
+      persona,
+      workflow,
+      viewportName: viewport.name,
+      existingFindings: findings,
+      cwd,
+      ...(options.graphPath ? { graphPath: options.graphPath } : {}),
+      ...(options.navDepth !== undefined ? { navDepth: options.navDepth } : {}),
+    });
+    findings = [...findings, ...judgmentFindingsOf(judgment, findings)];
+
     const marks = assignMarks(snapshot, attentionRaw, findings);
     const bound = bindMarks(findings, marks, attentionRaw);
     findings = bound.findings;
@@ -250,6 +266,9 @@ export async function reviewTarget(options: ReviewOptions): Promise<ReviewResult
       attention: bound.attention,
       marks,
       findings,
+      objective_findings: findings,
+      product_decisions: judgment.product_decisions,
+      judgment: { ...judgment, objective_findings: findings },
       context_brief,
       droppedVlmFindings,
       artifacts: { outDir, ...artifacts, reportPath },
@@ -262,6 +281,7 @@ export async function reviewTarget(options: ReviewOptions): Promise<ReviewResult
         annotateMs,
         vlmMs,
         interactiveMs,
+        judgmentMs: judgment.judgmentMs,
         totalMs: Date.now() - totalStarted,
       },
       configPath: loaded.configPath,
@@ -325,6 +345,47 @@ export function compactReview(result: ReviewResult): Record<string, unknown> {
       resolution_options: finding.resolution_options,
       source: finding.source,
     })),
+    objective_findings: result.objective_findings.map((finding) => ({
+      id: finding.id,
+      mark_id: finding.mark_id,
+      selector: finding.selector,
+      principle_id: finding.principle_id,
+      severity: finding.severity,
+      evidence: finding.evidence,
+      concrete_fix: finding.concrete_fix,
+    })),
+    product_decisions: result.product_decisions,
+    judgment: {
+      thesis: result.judgment.thesis,
+      archetype: result.judgment.archetype,
+      nav_depth: result.judgment.navDepth,
+      salience: {
+        entropy_norm: result.judgment.salience.entropyNorm,
+        dominance_margin: result.judgment.salience.dominanceMargin,
+        competing_tie: result.judgment.salience.competingTie,
+        tied_actions: result.judgment.salience.tiedActions,
+      },
+      lattice: {
+        grid_px: result.judgment.lattice.gridPx,
+        residual_l1: result.judgment.lattice.residualL1,
+        residual_norm: result.judgment.lattice.residualNorm,
+        rail_count: result.judgment.lattice.railCount,
+        fragmentation: result.judgment.lattice.fragmentation,
+      },
+      typography: {
+        inversions: result.judgment.typography.inversions,
+        style_entropy_norm: result.judgment.typography.styleEntropyNorm,
+        inversion_pairs: result.judgment.typography.inversionPairs,
+      },
+      friction: {
+        max_hick_bits: result.judgment.friction.maxHickBits,
+        fitts_index: result.judgment.friction.fittsIndex,
+        chrome_to_content: result.judgment.friction.chromeToContent,
+        form_field_count: result.judgment.friction.formFieldCount,
+      },
+      topology: result.judgment.topology,
+      judgment_ms: result.judgment.judgmentMs,
+    },
     metrics: result.metrics,
     archetype: result.context_brief.archetype,
     marks: result.marks.map((mark) => ({
