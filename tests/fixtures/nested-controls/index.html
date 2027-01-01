@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Nested app banner controls</title>
+    <style>
+      body { margin: 0; font-family: Inter, sans-serif; background: #fff; color: #111; }
+      main { padding: 24px; }
+      .banner {
+        position: fixed; left: 0; right: 0; bottom: 0; height: 76px;
+        display: flex; align-items: center; gap: 12px; padding: 0 12px;
+        background: #f7f7f7; border-top: 1px solid #ddd;
+      }
+      .banner a {
+        display: flex; align-items: center; gap: 12px; flex: 1; min-height: 52px;
+        color: inherit; text-decoration: none; cursor: pointer;
+      }
+      .banner .title, .banner .subtitle { display: block; }
+      .banner .title { font-size: 14px; height: 20px; }
+      .banner .subtitle { font-size: 13px; height: 17px; }
+      .banner button { width: 44px; height: 44px; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Marketplace home</h1>
+      <p>Primary content stays tappable above the install banner.</p>
+    </main>
+    <div class="banner" id="widgets-placeholder">
+      <button type="button" aria-label="Dismiss">×</button>
+      <a>
+        <div class="title" tabindex="0">A faster, easier, eBay</div>
+        <div class="subtitle" tabindex="0">Get the app</div>
+      </a>
+    </div>
+  </body>
+</html>

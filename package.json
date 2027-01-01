@@ -1,0 +1,69 @@
+{
+  "name": "eyeline",
+  "version": "8.0.0",
+  "description": "Sightline & UX Sense Engine for coding agents. Deterministic DOM/attention analysis at 0 tokens, optional calibrated VLM critique, MCP, CLI, and GitHub Action.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "eyeline": "./dist/cli.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./mcp": {
+      "types": "./dist/mcp/server.d.ts",
+      "import": "./dist/mcp/server.js"
+    }
+  },
+  "files": [
+    "dist",
+    "presets",
+    "action.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && chmod +x dist/cli.js",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "eyeline": "node dist/cli.js",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "ux",
+    "mcp",
+    "playwright",
+    "accessibility",
+    "design-system",
+    "set-of-mark",
+    "vlm",
+    "eyeline"
+  ],
+  "dependencies": {
+    "@modelcontextprotocol/server": "^2.6.0",
+    "axe-core": "^4.11.1",
+    "commander": "^14.0.2",
+    "playwright": "^1.57.0",
+    "sharp": "^0.34.5",
+    "yaml": "^2.8.2",
+    "zod": "^4.2.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^24.10.4",
+    "eslint": "^10.17.0",
+    "tsx": "^4.23.18",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.50.0",
+    "vitest": "^3.2.4"
+  }
+}

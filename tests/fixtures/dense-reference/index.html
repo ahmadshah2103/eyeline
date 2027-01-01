@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Hacker reference</title>
+    <style>
+      body { margin: 0; font-family: Verdana, sans-serif; background: #f6f6ef; color: #000; }
+      header { background: #ff6600; padding: 6px 8px; }
+      header a { color: #000; font-size: 13px; margin-right: 8px; }
+      table { width: 100%; border-collapse: collapse; }
+      td { padding: 2px 4px; font-size: 13px; }
+      a { color: #000; }
+      .meta { color: #828282; font-size: 11px; }
+      .meta a { color: #828282; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <a href="#new">new</a>
+      <a href="#past">past</a>
+      <a href="#comments">comments</a>
+      <a href="#ask">ask</a>
+      <a href="#show">show</a>
+      <a href="#jobs">jobs</a>
+      <a href="#submit">submit</a>
+    </header>
+    <main>
+      <table>
+        <tbody id="rows"></tbody>
+      </table>
+    </main>
+    <script>
+      const rows = document.getElementById("rows");
+      for (let i = 1; i <= 36; i += 1) {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `<td>${i}.</td><td><a href="#item-${i}">Reference story ${i} about interface density</a> <span class="meta">(<a href="#site-${i}">example.com</a>)</span><div class="meta"><a href="#user-${i}">author</a> | <a href="#hide-${i}">hide</a> | <a href="#comments-${i}">12 comments</a></div></td>`;
+        rows.appendChild(tr);
+      }
+    </script>
+  </body>
+</html>

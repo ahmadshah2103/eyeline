@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Motion good</title>
+    <style>
+      body { margin: 0; font-family: Inter, sans-serif; background: #0f172a; color: #f8fafc; }
+      main { padding: 32px; }
+      .pulse {
+        width: 160px; height: 48px; background: #38bdf8; color: #0f172a;
+        animation: pulse 1.2s infinite;
+      }
+      @keyframes pulse {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.08); }
+        100% { transform: scale(1); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .pulse { animation: none; }
+      }
+      video { display: block; width: 320px; height: 180px; margin-top: 16px; background: #111; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Launch</h1>
+      <div class="pulse" id="hero-pulse">Still when asked</div>
+      <video id="hero-video" muted loop playsinline controls>
+        <source src="data:video/mp4;base64,AAAAHGZ0eXBpc29tAAAAAGlzb21pc28yYXZjMW1wNDE=" type="video/mp4" />
+      </video>
+    </main>
+    <script>
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        document.querySelector("video")?.pause();
+      }
+    </script>
+  </body>
+</html>

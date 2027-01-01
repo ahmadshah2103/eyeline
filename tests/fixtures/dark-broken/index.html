@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Dark broken</title>
+    <style>
+      body { margin: 0; font-family: Inter, sans-serif; background: #ffffff; color: #111111; }
+      @media (prefers-color-scheme: dark) {
+        body { background: #0f1115; color: #f3f4f6; }
+      }
+      .card {
+        margin: 24px; padding: 16px; width: 320px;
+        background: #ffffff; color: #f8fafc; border-radius: 8px;
+      }
+      input {
+        display: block; margin-top: 12px; width: 240px; min-height: 36px;
+        background: #ffffff; color: #f8fafc; border: 1px solid #e5e7eb;
+      }
+      .logo { width: 48px; height: 48px; background: #111111; }
+    </style>
+  </head>
+  <body>
+    <svg class="logo" viewBox="0 0 48 48" aria-label="Product mark">
+      <rect width="48" height="48" fill="#111111"></rect>
+    </svg>
+    <div class="card">
+      Account settings
+      <input aria-label="Email" value="team@example.com" />
+    </div>
+  </body>
+</html>

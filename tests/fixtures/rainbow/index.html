@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Rainbow Color Soup</title>
+    <style>
+      * { box-sizing: border-box; }
+      body { margin: 0; font-family: Arial, sans-serif; background: #fff7ed; color: #111; }
+      header {
+        display: flex; gap: 8px; align-items: center; padding: 10px;
+        background: linear-gradient(90deg, #ef4444, #f59e0b, #22c55e, #3b82f6, #a855f7);
+      }
+      header button {
+        border: 0; color: white; font-weight: 700; padding: 10px 12px; border-radius: 8px; min-height: 36px;
+      }
+      .h1 { background: #dc2626; } .h2 { background: #ea580c; } .h3 { background: #ca8a04; }
+      .h4 { background: #16a34a; } .h5 { background: #0d9488; } .h6 { background: #2563eb; }
+      .h7 { background: #7c3aed; } .h8 { background: #db2777; } .h9 { background: #e11d48; }
+      .h10 { background: #65a30d; } .h11 { background: #0891b2; } .h12 { background: #9333ea; }
+      main { padding: 24px; }
+      .banner { padding: 16px; margin-bottom: 16px; color: white; font-weight: 700; background: #f97316; }
+      .ctas { display: flex; gap: 16px; margin: 20px 0; }
+      .cta { border: 0; color: white; font-size: 20px; font-weight: 800; padding: 18px 22px; border-radius: 12px; min-height: 56px; }
+      .cta-a { background: #ef4444; } .cta-b { background: #2563eb; } .cta-c { background: #16a34a; }
+      .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+      .card { min-height: 110px; padding: 16px; color: white; font-weight: 700; border-radius: 12px; }
+      .c1 { background: #e11d48; } .c2 { background: #d97706; } .c3 { background: #65a30d; }
+      .c4 { background: #0f766e; } .c5 { background: #1d4ed8; } .c6 { background: #7e22ce; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <button class="h1">Inbox</button>
+      <button class="h2">Alerts</button>
+      <button class="h3">Search</button>
+      <button class="h4">Filter</button>
+      <button class="h5">Sort</button>
+      <button class="h6">Share</button>
+      <button class="h7">Export</button>
+      <button class="h8">Invite</button>
+      <button class="h9">Help</button>
+      <button class="h10">Theme</button>
+      <button class="h11">Labs</button>
+      <button class="h12">Admin</button>
+    </header>
+    <main>
+      <div class="banner">Limited-time rainbow promo — act on every channel now</div>
+      <h1>Campaign control</h1>
+      <p>Three equally loud primary actions compete with a saturated header.</p>
+      <div class="ctas">
+        <button class="cta cta-a">Launch campaign</button>
+        <button class="cta cta-b">Boost spend</button>
+        <button class="cta cta-c">Publish everywhere</button>
+      </div>
+      <div class="grid">
+        <div class="card c1">Acquisition</div>
+        <div class="card c2">Activation</div>
+        <div class="card c3">Retention</div>
+        <div class="card c4">Revenue</div>
+        <div class="card c5">Referral</div>
+        <div class="card c6">Ops</div>
+      </div>
+    </main>
+  </body>
+</html>

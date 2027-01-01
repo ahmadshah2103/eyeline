@@ -1,0 +1,17 @@
+# eyeline team constitution
+# Legacy ux.config.yaml is still loaded when this file is absent.
+
+version: 1
+preset: linear-minimal
+personas:
+  - id: operator
+    role: Product engineer shipping UI with a coding agent
+    expertise: intermediate
+    state: daily_triage
+    primary_goal: Complete the primary workflow on this screen without hunting through chrome.
+workflows:
+  - id: primary
+    route: /
+    primary_cta: Continue
+    max_competing_high_attention: 1
+    persona_id: operator

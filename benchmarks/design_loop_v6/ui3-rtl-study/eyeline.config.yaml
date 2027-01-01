@@ -1,0 +1,13 @@
+version: 1
+preset: linear-minimal
+personas:
+  - id: student
+    role: Arabic/Urdu reader studying a daily ayah
+    expertise: intermediate
+    state: recitation
+    primary_goal: Play the recitation and move to the next ayah.
+workflows:
+  - id: recite
+    primary_cta: Play recitation
+    max_competing_high_attention: 1
+    persona_id: student

@@ -1,0 +1,52 @@
+name: eyeline
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install and build
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+          npm run build
+      - name: Review fixture as a stand-in for the PR preview URL
+        env:
+          TARGET: ${{ vars.EYELINE_TARGET || vars.UX_CRITIC_TARGET || 'tests/fixtures/good/index.html' }}
+        run: |
+          node dist/cli.js review "$TARGET" --config tests/fixtures/good/ux.config.yaml --out .eyeline/pr --deterministic-only --json > .eyeline/pr.json || true
+      - name: Publish summary
+        run: |
+          node --input-type=module -e '
+            import { readFileSync } from "node:fs";
+            const report = JSON.parse(readFileSync(".eyeline/pr/report.json", "utf8"));
+            const rows = report.findings.map((f) => `| ${f.severity} | ${f.mark_id ?? ""} | ${f.principle_id} | ${f.selector ?? ""} | ${(f.resolution_options?.[0]?.summary ?? f.concrete_fix).replaceAll("|", "/")} |`);
+            const md = [
+              "## eyeline",
+              "",
+              report.judgment_note,
+              "",
+              `Intent: ${report.context_brief.screen_intent}`,
+              "",
+              "| severity | mark | principle | selector | suggested option |",
+              "|---|---|---|---|---|",
+              ...rows,
+              "",
+              `Annotated screenshot: ${report.annotated_image_path}`,
+            ].join("\n");
+            process.stdout.write(md);
+          ' >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: eyeline-annotated
+          path: .eyeline/pr

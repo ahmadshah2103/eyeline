@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Reflow good</title>
+    <style>
+      body { margin: 0; font-family: Inter, sans-serif; background: #fff; color: #111; }
+      header { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px; }
+      header a { min-height: 40px; padding: 0 12px; display: inline-flex; align-items: center; color: #111; }
+      main { max-width: 720px; padding: 24px; }
+      .primary { min-height: 40px; padding: 0 14px; background: #1d4ed8; color: #fff; border: 0; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <a href="#a">Product</a>
+      <a href="#b">Pricing</a>
+      <a href="#c">Docs</a>
+    </header>
+    <main>
+      <h1>Checkout</h1>
+      <p>This layout wraps and keeps the primary action visible.</p>
+      <button class="primary" type="button">Get started</button>
+    </main>
+  </body>
+</html>

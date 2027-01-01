@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Focus missing</title>
+    <style>
+      body { margin: 0; font-family: Inter, sans-serif; background: #fff; color: #111; padding: 24px; }
+      button, a { outline: none; border: 1px solid #d1d5db; background: #f9fafb; min-height: 36px; padding: 0 12px; margin-right: 8px; }
+      button:focus, a:focus, button:focus-visible, a:focus-visible { outline: none; box-shadow: none; }
+    </style>
+  </head>
+  <body>
+    <h1>Keyboard path</h1>
+    <a href="#one">Inbox</a>
+    <button type="button">Filter</button>
+    <button type="button">Assign</button>
+    <button type="button">Save view</button>
+  </body>
+</html>

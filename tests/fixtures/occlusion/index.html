@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Cookie banner occlusion</title>
+    <style>
+      body { margin: 0; font-family: Inter, sans-serif; background: #f7f8f8; color: #1b1b1f; }
+      header { padding: 20px 24px; }
+      h1 { margin: 0 0 12px; font-size: 32px; }
+      main { padding: 24px; }
+      .cta {
+        display: inline-flex; align-items: center; justify-content: center;
+        min-width: 160px; min-height: 48px; background: #3b5bdb; color: #fff;
+        border: 0; border-radius: 8px; font-weight: 650;
+      }
+      .cookie {
+        position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+        background: #111827; color: #f9fafb; padding: 20px 24px;
+        display: flex; justify-content: space-between; gap: 16px;
+      }
+      .cookie button { min-height: 40px; padding: 0 14px; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Create a workspace</h1>
+    </header>
+    <main>
+      <p>The primary action sits under a cookie banner on this short viewport.</p>
+      <button class="cta" type="button" style="position: fixed; left: 24px; bottom: 28px;">Create workspace</button>
+    </main>
+    <div class="cookie" id="cookie-consent" role="dialog" aria-label="Cookie consent">
+      <p>We use cookies to keep the product reliable.</p>
+      <button type="button">Accept</button>
+    </div>
+  </body>
+</html>

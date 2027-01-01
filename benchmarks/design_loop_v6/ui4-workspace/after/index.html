@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lumen · Workspace</title>
+    <style>
+      * { box-sizing: border-box; }
+      body {
+        margin: 0; min-height: 100vh; display: grid; grid-template-columns: 220px 1fr 320px;
+        font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+        background: #0d0f12; color: #f4f5f7;
+      }
+      aside, .inspector { background: #12151a; }
+      aside { border-right: 1px solid #232833; padding: 16px 12px; }
+      .brand { margin: 0 8px 16px; font-size: 13px; font-weight: 650; }
+      nav a {
+        display: flex; align-items: center; min-height: 44px; padding: 0 8px; border-radius: 7px;
+        color: #d5dbe3; text-decoration: none; font-size: 14px;
+      }
+      nav a[aria-current="page"] { background: #1c2129; color: #fff; }
+      header {
+        display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+        padding: 14px 18px; border-bottom: 1px solid #232833;
+      }
+      header h1 { margin: 0; font-size: 16px; }
+      .filters { display: flex; gap: 6px; flex-wrap: wrap; }
+      .chip, .quiet {
+        min-height: 44px; padding: 0 12px; border-radius: 8px; border: 1px solid #2c3340;
+        background: transparent; color: #d5dbe3; font: inherit; font-size: 13px; cursor: pointer;
+      }
+      .chip[aria-pressed="true"] { background: #1c2129; color: #fff; border-color: #3a4352; }
+      .cmd {
+        min-height: 48px; min-width: 168px; padding: 0 18px; border-radius: 8px; border: 1px solid #f4f5f7;
+        background: #f4f5f7; color: #111318; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer;
+      }
+      main { padding: 16px 18px; }
+      .issue {
+        display: grid; grid-template-columns: 72px 1fr auto; gap: 10px; align-items: center;
+        min-height: 48px; border-bottom: 1px solid #232833; font-size: 14px;
+      }
+      .pill { padding: 3px 8px; border-radius: 999px; font-size: 12px; }
+      .todo { background: #2a3140; color: #e6ebf2; }
+      .doing { background: #3a2f14; color: #f0d48a; }
+      .done { background: #163226; color: #b7ebc9; }
+      .inspector { border-left: 1px solid #232833; padding: 16px; }
+      .inspector h2 { margin: 0 0 8px; font-size: 14px; }
+      .muted { color: #c2c8d2; font-size: 13px; }
+      .mobile-tools { display: none; gap: 8px; }
+      .backdrop {
+        display: none; position: fixed; inset: 0; background: rgba(6, 8, 10, 0.62); z-index: 8;
+      }
+      .backdrop.open { display: block; }
+      .palette {
+        display: none; position: fixed; inset: 12% 22%; background: #171b22; border: 1px solid #2c3340;
+        border-radius: 14px; padding: 14px; z-index: 9;
+      }
+      .palette.open { display: block; }
+      .palette label { display: block; margin-bottom: 8px; font-size: 13px; }
+      .palette input {
+        width: 100%; min-height: 44px; border: 1px solid #2c3340; border-radius: 8px;
+        background: #0d0f12; color: #fff; font: inherit; padding: 0 12px;
+      }
+      :focus-visible { outline: 2px solid #8aa4ff; outline-offset: 2px; }
+      @media (max-width: 900px) {
+        body { grid-template-columns: 1fr; }
+        aside, .inspector { display: none; }
+        aside.open, .inspector.open {
+          display: block; position: fixed; inset: 0 18% 0 0; z-index: 7; overflow: auto;
+        }
+        .inspector.open { inset: 0 0 0 18%; border-left: 1px solid #232833; }
+        .mobile-tools { display: flex; }
+        .issue { grid-template-columns: 64px 1fr; }
+        .issue .pill { grid-column: 2; justify-self: start; }
+        .palette { inset: 10% 6%; }
+      }
+    </style>
+  </head>
+  <body>
+    <aside id="workspace-nav">
+      <p class="brand">Lumen</p>
+      <nav>
+        <a href="#inbox">Inbox</a>
+        <a href="#workspace" aria-current="page">Workspace</a>
+        <a href="#agents">Agents</a>
+      </nav>
+    </aside>
+    <div>
+      <header>
+        <h1>Launch workspace</h1>
+        <div class="mobile-tools">
+          <button class="quiet" type="button" id="open-nav" aria-controls="workspace-nav" aria-expanded="false">Menu</button>
+          <button class="quiet" type="button" id="open-inspector" aria-controls="issue-inspector" aria-expanded="false">Inspector</button>
+        </div>
+        <div class="filters">
+          <button class="chip" type="button" aria-pressed="true">All</button>
+          <button class="chip" type="button" aria-pressed="false">Mine</button>
+          <button class="chip" type="button" aria-pressed="false">Blocked</button>
+        </div>
+        <button class="cmd" type="button" id="open-command" aria-haspopup="dialog" aria-controls="command-palette">Command ⌘K</button>
+      </header>
+      <main>
+        <div class="issue"><span class="muted">LM-18</span><span>Tighten inspector empty state</span><span class="pill doing">In progress</span></div>
+        <div class="issue"><span class="muted">LM-19</span><span>Ship command palette recents</span><span class="pill todo">Todo</span></div>
+        <div class="issue"><span class="muted">LM-20</span><span>Raise muted pill contrast</span><span class="pill done">Done</span></div>
+        <div class="issue"><span class="muted">LM-21</span><span>Document keyboard shortcuts</span><span class="pill todo">Todo</span></div>
+      </main>
+    </div>
+    <aside class="inspector" id="issue-inspector" role="complementary">
+      <h2>Inspector</h2>
+      <p class="muted">LM-18 · Tighten inspector empty state</p>
+      <p>Owner: Mira Chen</p>
+      <p class="muted">Updated 14 minutes ago</p>
+    </aside>
+    <div class="backdrop" id="command-backdrop"></div>
+    <div class="palette" id="command-palette" role="dialog" aria-modal="true" aria-labelledby="command-title" hidden>
+      <h2 id="command-title">Command palette</h2>
+      <label for="command-input">Search issues, agents, docs</label>
+      <input id="command-input" />
+      <p class="muted">Create issue · Assign agent · Open inspector</p>
+    </div>
+    <script>
+      const palette = document.getElementById("command-palette");
+      const backdrop = document.getElementById("command-backdrop");
+      const trigger = document.getElementById("open-command");
+      const input = document.getElementById("command-input");
+      const nav = document.getElementById("workspace-nav");
+      const inspector = document.getElementById("issue-inspector");
+      const openNav = document.getElementById("open-nav");
+      const openInspector = document.getElementById("open-inspector");
+
+      function setPalette(open) {
+        palette.classList.toggle("open", open);
+        backdrop.classList.toggle("open", open);
+        palette.hidden = !open;
+        trigger.setAttribute("aria-expanded", open ? "true" : "false");
+        if (open) input.focus();
+        else trigger.focus();
+      }
+
+      trigger?.addEventListener("click", () => setPalette(true));
+      backdrop?.addEventListener("click", () => setPalette(false));
+      window.addEventListener("keydown", (event) => {
+        if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+          event.preventDefault();
+          setPalette(true);
+        }
+        if (event.key === "Escape") {
+          if (palette.classList.contains("open")) setPalette(false);
+          nav.classList.remove("open");
+          inspector.classList.remove("open");
+          openNav?.setAttribute("aria-expanded", "false");
+          openInspector?.setAttribute("aria-expanded", "false");
+        }
+        if (event.key === "Tab" && palette.classList.contains("open")) {
+          const focusable = [input];
+          const first = focusable[0];
+          if (event.shiftKey && document.activeElement === first) {
+            event.preventDefault();
+            first.focus();
+          } else if (!event.shiftKey && document.activeElement === first) {
+            event.preventDefault();
+            first.focus();
+          }
+        }
+      });
+      openNav?.addEventListener("click", () => {
+        const open = !nav.classList.contains("open");
+        nav.classList.toggle("open", open);
+        openNav.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+      openInspector?.addEventListener("click", () => {
+        const open = !inspector.classList.contains("open");
+        inspector.classList.toggle("open", open);
+        openInspector.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+    </script>
+  </body>
+</html>

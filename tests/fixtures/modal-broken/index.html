@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Broken modal</title>
+    <style>
+      body { margin: 0; font-family: Inter, sans-serif; background: #fff; color: #111; padding: 24px; }
+      button { min-height: 36px; padding: 0 12px; }
+      :focus-visible { outline: 2px solid #2563eb; }
+      #menu {
+        display: none; position: absolute; top: 72px; left: 24px; width: 220px;
+        background: #fff; border: 1px solid #d1d5db; padding: 12px;
+      }
+      #menu.open { display: block; }
+    </style>
+  </head>
+  <body>
+    <h1>Workspace</h1>
+    <button id="menu-trigger" type="button" aria-haspopup="dialog" aria-controls="menu">Open menu</button>
+    <p><a href="#behind">Background link</a></p>
+    <div id="menu" role="dialog" aria-label="Workspace menu">
+      <button type="button">Settings</button>
+      <button type="button">Invite</button>
+    </div>
+    <script>
+      const trigger = document.getElementById("menu-trigger");
+      const menu = document.getElementById("menu");
+      trigger.addEventListener("click", () => menu.classList.add("open"));
+    </script>
+  </body>
+</html>
