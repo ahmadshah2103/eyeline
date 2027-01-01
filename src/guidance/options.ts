@@ -152,6 +152,30 @@ function defaultImpact(principleId: string): string {
       return "autoplaying video ignores prefers-reduced-motion and keeps moving without consent.";
     case "layout.cls":
       return "late content shifts the page under the cursor, so the intended CTA moves after first paint.";
+    case "judgment.salience.flat-hierarchy":
+      return "two or more actions share the top of the salience field, so the next step is a coin flip.";
+    case "judgment.lattice.off-grid":
+      return "off-grid spacing reads as jitter and makes the layout feel unconsidered.";
+    case "judgment.lattice.rail-fragmentation":
+      return "too many left edges break the alignment rails the eye uses to scan sibling blocks.";
+    case "judgment.type.inversion":
+      return "a lower heading or body style outweighs a higher one, so the reading order is inverted.";
+    case "judgment.type.sprawl":
+      return "too many type styles raise scanning cost before the primary task is clear.";
+    case "judgment.friction.hick":
+      return "too many visible choices at once slow the decision the persona came to make.";
+    case "judgment.friction.fitts":
+      return "the primary target is small or far, so the transition costs extra pointing time.";
+    case "judgment.friction.chrome-ratio":
+      return "chrome occupies more pixels than the task surface, so content is harder to find.";
+    case "judgment.friction.form-fields":
+      return "too many fields on one step raise error rates and abandonment.";
+    case "judgment.topology.dead-end":
+      return "a screen with no way forward or back strands the user.";
+    case "judgment.topology.diameter":
+      return "the navigation graph is deeper than the archetype budget, so orientation costs extra hops.";
+    case "judgment.topology.deep-primary":
+      return "the primary action sits too many screens from entry.";
     default:
       return "the current presentation makes the primary workflow harder than it needs to be.";
   }
@@ -722,6 +746,126 @@ export function resolutionOptionsFor(
           "layout",
           "Render the banner in the initial HTML or overlay it without pushing the CTA.",
           "Overlays can occlude content if they are not given a reserved inset.",
+        ),
+      ];
+    case "judgment.salience.flat-hierarchy":
+      return [
+        option(
+          "salience-one-primary",
+          "Give one action the high-salience treatment and quiet the rest.",
+          "hierarchy",
+          "Keep one filled accent CTA; demote siblings to quiet/outline styles.",
+          "A single primary action can hide a second business goal that still matters.",
+        ),
+      ];
+    case "judgment.lattice.off-grid":
+      return [
+        option(
+          "lattice-snap-8",
+          "Snap spacing and alignment to the inferred 4/8 px lattice.",
+          "layout",
+          "Round padding, gap, and offsets to the nearest grid step.",
+          "Snapping can slightly change optical alignment of icons.",
+        ),
+      ];
+    case "judgment.lattice.rail-fragmentation":
+      return [
+        option(
+          "lattice-share-rails",
+          "Align sibling blocks to a shared left rail.",
+          "layout",
+          "Use one content inset for headings, fields, and cards in the same column.",
+          "A shared rail can make nested cards look less indented.",
+        ),
+      ];
+    case "judgment.type.inversion":
+      return [
+        option(
+          "type-restore-order",
+          "Restore monotonic type: H1 > H2 > H3 > body > meta.",
+          "hierarchy",
+          "Increase the higher semantic level or reduce the lower one until t = fontSize × fontWeight^0.35 × contrast is ordered.",
+          "A louder H1 uses vertical space the body wanted.",
+        ),
+      ];
+    case "judgment.type.sprawl":
+      return [
+        option(
+          "type-collapse-styles",
+          "Collapse decorative type styles onto the existing scale.",
+          "token",
+          "Reuse the H1/H2/body/meta tokens instead of one-off sizes and weights.",
+          "Fewer styles can make marketing pages feel quieter.",
+        ),
+      ];
+    case "judgment.friction.hick":
+      return [
+        option(
+          "hick-reduce-choices",
+          "Reduce visible choices in the overloaded action group.",
+          "hierarchy",
+          "Keep the primary path visible and disclose secondary actions.",
+          "Disclosure adds a step for infrequent actions.",
+        ),
+      ];
+    case "judgment.friction.fitts":
+      return [
+        option(
+          "fitts-enlarge-target",
+          "Enlarge the primary target or move it closer to the start of the scan.",
+          "layout",
+          "Increase min-width/min-height and place the CTA on the primary reading path.",
+          "A larger CTA consumes space around secondary actions.",
+        ),
+      ];
+    case "judgment.friction.chrome-ratio":
+      return [
+        option(
+          "chrome-shrink",
+          "Reduce persistent chrome so content owns more pixels.",
+          "layout",
+          "Shorten the header, collapse secondary toolbars, or move chrome into overflow.",
+          "Less chrome can hide orientation cues.",
+        ),
+      ];
+    case "judgment.friction.form-fields":
+      return [
+        option(
+          "form-split-steps",
+          "Split the form so each step stays within the field budget.",
+          "layout",
+          "Group related fields into sequential steps with a clear primary CTA.",
+          "More steps add navigation; fewer fields per step reduce errors.",
+        ),
+      ];
+    case "judgment.topology.dead-end":
+      return [
+        option(
+          "topology-add-return",
+          "Add a return path or a forward action on the dead-end screen.",
+          "hierarchy",
+          "Provide Back, breadcrumb, or the next primary action.",
+          "Extra chrome on a terminal screen can clutter a confirmation state.",
+        ),
+      ];
+    case "judgment.topology.diameter":
+      return [
+        option(
+          "topology-shorten-diameter",
+          "Shorten the longest navigation path.",
+          "hierarchy",
+          "Promote a deep destination or add a shortcut from entry.",
+          "Shortcuts can crowd the entry screen.",
+        ),
+      ];
+    case "judgment.topology.deep-primary":
+      return [
+        option(
+          "topology-promote-primary",
+          "Move the primary action closer to entry.",
+          "hierarchy",
+          "Surface the primary CTA on an earlier screen or add a direct entry point.",
+          "Promoting one action can bury another journey.",
         ),
       ];
     default:

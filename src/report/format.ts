@@ -1,4 +1,4 @@
-import type { CompareResult, ContextResult, Finding, ReviewResult } from "../types.js";
+import type { CompareResult, ContextResult, Finding, ProductDecision, ReviewResult } from "../types.js";
 
 export function formatReview(result: ReviewResult): string {
   const lines = [
@@ -6,9 +6,14 @@ export function formatReview(result: ReviewResult): string {
     `viewport ${result.viewport.name} ${result.viewport.width}x${result.viewport.height}  scheme ${result.colorScheme}${result.reflow ? "  reflow 200%" : ""}${result.rtl ? "  rtl" : ""}${result.reducedMotion ? "  reduced-motion" : ""}  preset ${result.preset}  archetype ${result.context_brief.archetype}  ${result.deterministicOnly ? "deterministic" : result.vlmUsed ? "vlm" : "deterministic"}`,
     `intent: ${result.context_brief.screen_intent}`,
     `goal: ${result.context_brief.user_goal}`,
-    `hues ${result.metrics.distinctSaturatedHues}  header ${result.metrics.headerActionCount}  overflow ${result.metrics.horizontalOverflowPx}px  dom ${result.metrics.domNodeCount}  extract ${result.timings.extractMs}ms  total ${result.timings.totalMs}ms`,
+    `hues ${result.metrics.distinctSaturatedHues}  header ${result.metrics.headerActionCount}  overflow ${result.metrics.horizontalOverflowPx}px  dom ${result.metrics.domNodeCount}  extract ${result.timings.extractMs}ms  judgment ${result.timings.judgmentMs}ms  total ${result.timings.totalMs}ms`,
+    `math  H_norm ${result.judgment.salience.entropyNorm}  dominance ${result.judgment.salience.dominanceMargin}  lattice ${result.judgment.lattice.gridPx}px residual ${result.judgment.lattice.residualNorm}  type inversions ${result.judgment.typography.inversions}  Hick ${result.judgment.friction.maxHickBits}b  chrome/content ${result.judgment.friction.chromeToContent}`,
     "",
-    formatFindings(result.findings),
+    "objective_findings (95%)",
+    formatFindings(result.objective_findings),
+    "",
+    "product_decisions (5%)",
+    formatProductDecisions(result.product_decisions),
     "",
     `annotated: ${result.annotated_image_path}`,
     result.judgment_note,
@@ -38,6 +43,7 @@ export function formatCompare(result: CompareResult): string {
     `winner: ${result.pairwise.winner} (${result.pairwise.source})`,
     result.pairwise.rationale,
     `resolved ${result.resolved.length}  introduced ${result.introduced.length}  remaining ${result.remaining.length}`,
+    `before product_decisions ${result.before.product_decisions.length}  after product_decisions ${result.after.product_decisions.length}`,
     `before: ${result.before.annotated_image_path}`,
     `after: ${result.after.annotated_image_path}`,
     result.judgment_note,
@@ -53,6 +59,16 @@ export function formatFindings(findings: Finding[]): string {
         .map((option) => `    - ${option.summary} Tradeoff: ${option.tradeoff}`)
         .join("\n");
       return `${finding.severity.toUpperCase()} ${mark}${finding.principle_id}\n  ${finding.evidence}\n  impact: ${finding.user_impact}\n  options:\n${options}`;
+    })
+    .join("\n\n");
+}
+
+export function formatProductDecisions(decisions: ProductDecision[]): string {
+  if (decisions.length === 0) return "No product decisions.";
+  return decisions
+    .map((decision) => {
+      const options = decision.options.map((option) => `    - ${option.label} Tradeoff: ${option.tradeoff}`).join("\n");
+      return `${decision.id}  ${decision.title}\n  metric: ${decision.metric.name}=${decision.metric.value}${decision.metric.unit}\n  ${decision.evidence}\n  options:\n${options}`;
     })
     .join("\n\n");
 }

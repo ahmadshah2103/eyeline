@@ -1,4 +1,5 @@
-import type { Finding, Severity } from "../types.js";
+import type { Finding, ProductDecision, Severity } from "../types.js";
+import type { TopologyInvariant } from "../judgment/types.js";
 
 export interface NavLandmark {
   role: string;
@@ -88,6 +89,9 @@ export interface NavGraphResult {
   merged: boolean;
   nodeCount: number;
   edgeCount: number;
+  topology: TopologyInvariant;
+  objective_findings: NavGraphFinding[];
+  product_decisions: ProductDecision[];
 }
 
 export interface NavGraphDiff {

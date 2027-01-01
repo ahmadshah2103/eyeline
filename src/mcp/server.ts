@@ -26,7 +26,7 @@ const reviewInput = z.object({
 });
 
 export function createEyelineServer(): McpServer {
-  const server = new McpServer({ name: "eyeline", version: "9.0.0" });
+  const server = new McpServer({ name: "eyeline", version: "10.0.0" });
 
   server.registerTool(
     "ux_context",
@@ -52,7 +52,7 @@ export function createEyelineServer(): McpServer {
     "ux_review",
     {
       description:
-        "Review a rendered UI. Returns context_brief plus findings with user_impact and tradeoff-aware resolution_options. Deterministic by default when no VLM key is set. Pass interactive=true to audit keyboard focus, forms, and modal/drawer flows. Pass color_scheme=dark|both, reflow=true, rtl=true, or reduced_motion=true for scheme, zoom, RTL/BiDi, and motion checks.",
+        "Review a rendered UI. Returns context_brief, objective_findings (the deterministic 95%), and product_decisions (the stakeholder 5%) with measured metrics and trade-offs. Deterministic by default when no VLM key is set. Pass interactive=true to audit keyboard focus, forms, and modal/drawer flows. Pass color_scheme=dark|both, reflow=true, rtl=true, or reduced_motion=true for scheme, zoom, RTL/BiDi, and motion checks.",
       inputSchema: reviewInput,
     },
     async (args) => {
@@ -113,6 +113,10 @@ export function createEyelineServer(): McpServer {
         resolved: result.resolved,
         introduced: result.introduced,
         remaining: result.remaining,
+        before_objective_findings: result.before.objective_findings,
+        after_objective_findings: result.after.objective_findings,
+        before_product_decisions: result.before.product_decisions,
+        after_product_decisions: result.after.product_decisions,
         before_annotated_image_path: result.before.annotated_image_path,
         after_annotated_image_path: result.after.annotated_image_path,
         judgment_note: result.judgment_note,
@@ -124,7 +128,7 @@ export function createEyelineServer(): McpServer {
     "ux_nav_graph",
     {
       description:
-        "Crawl an app or site into a durable navigation graph (eyeline-graph.json). Records screens, triggers, return paths, and hierarchy findings. Pass before_graph and after_graph to diff two saved graphs.",
+        "Crawl an app or site into a durable navigation graph (eyeline-graph.json). Records screens, triggers, return paths, hierarchy findings, graph topology (sinks, dead ends, diameter, primary-action depth), objective_findings, and product_decisions. Pass before_graph and after_graph to diff two saved graphs.",
       inputSchema: z.object({
         url: z.string().optional().describe("Entry URL or HTML file to crawl"),
         graph_path: z.string().optional(),
