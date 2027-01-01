@@ -1,0 +1,565 @@
+{
+  "arms": {
+    "arm_a": {
+      "views": {
+        "desktop-light": {
+          "findings": 14,
+          "blocking": 9,
+          "warnings": 5,
+          "categories": {
+            "a11y": 7,
+            "geometry": 2,
+            "uncanny-feel": 0,
+            "brand-physics": 0,
+            "Gestalt": 0,
+            "AI-slop": 0,
+            "visual-grabbing": 1,
+            "hierarchy": 4
+          },
+          "other": 0,
+          "principles": {
+            "color.saturated-hue-budget": 1,
+            "type.min-size": 1,
+            "a11y.contrast.aa": 6,
+            "judgment.lattice.off-grid": 1,
+            "judgment.lattice.rail-fragmentation": 1,
+            "judgment.friction.hick": 1,
+            "judgment.clutter.density": 1,
+            "judgment.grab.saccade": 1,
+            "judgment.coupled.decision-paralysis": 1
+          },
+          "product_decisions": 5,
+          "product_decision_kinds": [
+            "audience",
+            "density",
+            "radius_family",
+            "brand_hue",
+            "primary_cta_goal"
+          ],
+          "extract_ms": 71,
+          "judgment_ms": 19,
+          "total_ms": 2682,
+          "archetype": "form_flow",
+          "color_scheme_flag": "light"
+        },
+        "desktop-dark": {
+          "findings": 10,
+          "blocking": 4,
+          "warnings": 6,
+          "categories": {
+            "a11y": 1,
+            "geometry": 2,
+            "uncanny-feel": 0,
+            "brand-physics": 0,
+            "Gestalt": 0,
+            "AI-slop": 0,
+            "visual-grabbing": 1,
+            "hierarchy": 6
+          },
+          "other": 0,
+          "principles": {
+            "type.min-size": 1,
+            "attention.single-high": 1,
+            "attention.competing-cta": 1,
+            "judgment.lattice.off-grid": 1,
+            "judgment.lattice.rail-fragmentation": 1,
+            "judgment.friction.hick": 1,
+            "judgment.salience.flat-hierarchy": 1,
+            "judgment.clutter.density": 1,
+            "judgment.grab.saccade": 1,
+            "judgment.coupled.decision-paralysis": 1
+          },
+          "product_decisions": 6,
+          "product_decision_kinds": [
+            "cta_priority",
+            "audience",
+            "density",
+            "radius_family",
+            "brand_hue",
+            "primary_cta_goal"
+          ],
+          "extract_ms": 62,
+          "judgment_ms": 17,
+          "total_ms": 2640,
+          "archetype": "form_flow",
+          "color_scheme_flag": "light"
+        },
+        "mobile-light": {
+          "findings": 16,
+          "blocking": 11,
+          "warnings": 5,
+          "categories": {
+            "a11y": 9,
+            "geometry": 2,
+            "uncanny-feel": 1,
+            "brand-physics": 0,
+            "Gestalt": 0,
+            "AI-slop": 0,
+            "visual-grabbing": 0,
+            "hierarchy": 4
+          },
+          "other": 0,
+          "principles": {
+            "color.saturated-hue-budget": 1,
+            "type.min-size": 1,
+            "a11y.target-size": 4,
+            "a11y.contrast.aa": 4,
+            "judgment.lattice.off-grid": 1,
+            "judgment.lattice.rail-fragmentation": 1,
+            "judgment.friction.hick": 1,
+            "judgment.clutter.density": 1,
+            "judgment.coupled.decision-paralysis": 1,
+            "judgment.uncanny.invisible-affordance": 1
+          },
+          "product_decisions": 5,
+          "product_decision_kinds": [
+            "audience",
+            "density",
+            "radius_family",
+            "brand_hue",
+            "primary_cta_goal"
+          ],
+          "extract_ms": 86,
+          "judgment_ms": 15,
+          "total_ms": 2421,
+          "archetype": "form_flow",
+          "color_scheme_flag": "light"
+        }
+      },
+      "totals": {
+        "findings": 40,
+        "blocking": 24,
+        "warnings": 16,
+        "categories": {
+          "a11y": 17,
+          "geometry": 6,
+          "uncanny-feel": 1,
+          "brand-physics": 0,
+          "Gestalt": 0,
+          "AI-slop": 0,
+          "visual-grabbing": 2,
+          "hierarchy": 14
+        },
+        "product_decisions": 16,
+        "extract_ms_mean": 73.0,
+        "extract_ms": [
+          71,
+          62,
+          86
+        ]
+      },
+      "graph": {
+        "states": 6,
+        "edges": 24,
+        "dead_ends": 0,
+        "sinks": 0,
+        "diameter": 2,
+        "findings": 0,
+        "screens": [
+          {
+            "h1": "Incidents",
+            "url": "http://127.0.0.1:4173/",
+            "depth": 0
+          },
+          {
+            "h1": "Incidents",
+            "url": "http://127.0.0.1:4173/",
+            "depth": 1
+          },
+          {
+            "h1": "Incidents",
+            "url": "http://127.0.0.1:4173/",
+            "depth": 1
+          },
+          {
+            "h1": "Incidents",
+            "url": "http://127.0.0.1:4173/",
+            "depth": 1
+          },
+          {
+            "h1": "On-call",
+            "url": "http://127.0.0.1:4173/",
+            "depth": 1
+          },
+          {
+            "h1": "New incident",
+            "url": "http://127.0.0.1:4173/",
+            "depth": 1
+          }
+        ]
+      }
+    },
+    "arm_b": {
+      "views": {
+        "desktop-light": {
+          "findings": 7,
+          "blocking": 1,
+          "warnings": 6,
+          "categories": {
+            "a11y": 2,
+            "geometry": 1,
+            "uncanny-feel": 1,
+            "brand-physics": 0,
+            "Gestalt": 0,
+            "AI-slop": 0,
+            "visual-grabbing": 0,
+            "hierarchy": 3
+          },
+          "other": 0,
+          "principles": {
+            "a11y.target-size": 1,
+            "type.min-size": 1,
+            "judgment.lattice.rail-fragmentation": 1,
+            "judgment.friction.hick": 1,
+            "judgment.clutter.density": 1,
+            "judgment.coupled.decision-paralysis": 1,
+            "judgment.uncanny.invisible-affordance": 1
+          },
+          "product_decisions": 6,
+          "product_decision_kinds": [
+            "disclosure_upfront",
+            "audience",
+            "density",
+            "radius_family",
+            "brand_hue",
+            "primary_cta_goal"
+          ],
+          "extract_ms": 74,
+          "judgment_ms": 16,
+          "total_ms": 2529,
+          "archetype": "form_flow",
+          "color_scheme_flag": "light"
+        },
+        "desktop-dark": {
+          "findings": 8,
+          "blocking": 2,
+          "warnings": 6,
+          "categories": {
+            "a11y": 2,
+            "geometry": 1,
+            "uncanny-feel": 1,
+            "brand-physics": 0,
+            "Gestalt": 0,
+            "AI-slop": 0,
+            "visual-grabbing": 0,
+            "hierarchy": 4
+          },
+          "other": 0,
+          "principles": {
+            "color.saturated-hue-budget": 1,
+            "a11y.target-size": 1,
+            "type.min-size": 1,
+            "judgment.lattice.rail-fragmentation": 1,
+            "judgment.friction.hick": 1,
+            "judgment.clutter.density": 1,
+            "judgment.coupled.decision-paralysis": 1,
+            "judgment.uncanny.invisible-affordance": 1
+          },
+          "product_decisions": 6,
+          "product_decision_kinds": [
+            "disclosure_upfront",
+            "audience",
+            "density",
+            "radius_family",
+            "brand_hue",
+            "primary_cta_goal"
+          ],
+          "extract_ms": 75,
+          "judgment_ms": 16,
+          "total_ms": 2740,
+          "archetype": "form_flow",
+          "color_scheme_flag": "light"
+        },
+        "mobile-light": {
+          "findings": 16,
+          "blocking": 9,
+          "warnings": 7,
+          "categories": {
+            "a11y": 8,
+            "geometry": 3,
+            "uncanny-feel": 1,
+            "brand-physics": 0,
+            "Gestalt": 0,
+            "AI-slop": 0,
+            "visual-grabbing": 2,
+            "hierarchy": 2
+          },
+          "other": 0,
+          "principles": {
+            "a11y.target-size": 7,
+            "type.min-size": 1,
+            "layout.occlusion": 2,
+            "judgment.lattice.rail-fragmentation": 1,
+            "judgment.clutter.density": 1,
+            "judgment.grab.corner-anchor": 1,
+            "judgment.grab.thumb-zone": 1,
+            "judgment.coupled.visual-soup": 1,
+            "judgment.uncanny.invisible-affordance": 1
+          },
+          "product_decisions": 6,
+          "product_decision_kinds": [
+            "thumb_zone",
+            "audience",
+            "density",
+            "radius_family",
+            "brand_hue",
+            "primary_cta_goal"
+          ],
+          "extract_ms": 57,
+          "judgment_ms": 16,
+          "total_ms": 2439,
+          "archetype": "form_flow",
+          "color_scheme_flag": "light"
+        }
+      },
+      "totals": {
+        "findings": 31,
+        "blocking": 12,
+        "warnings": 19,
+        "categories": {
+          "a11y": 12,
+          "geometry": 5,
+          "uncanny-feel": 3,
+          "brand-physics": 0,
+          "Gestalt": 0,
+          "AI-slop": 0,
+          "visual-grabbing": 2,
+          "hierarchy": 9
+        },
+        "product_decisions": 18,
+        "extract_ms_mean": 68.7,
+        "extract_ms": [
+          74,
+          75,
+          57
+        ]
+      },
+      "graph": {
+        "states": 3,
+        "edges": 8,
+        "dead_ends": 0,
+        "sinks": 0,
+        "diameter": 1,
+        "findings": 0,
+        "screens": [
+          {
+            "h1": "Incidents",
+            "url": "http://127.0.0.1:4174/#/incidents",
+            "depth": 0
+          },
+          {
+            "h1": "On-call",
+            "url": "http://127.0.0.1:4174/#/on-call",
+            "depth": 1
+          },
+          {
+            "h1": "New incident",
+            "url": "http://127.0.0.1:4174/#/incidents/new",
+            "depth": 1
+          }
+        ]
+      }
+    },
+    "arm_c": {
+      "views": {
+        "desktop-light": {
+          "findings": 0,
+          "blocking": 0,
+          "warnings": 0,
+          "categories": {
+            "a11y": 0,
+            "geometry": 0,
+            "uncanny-feel": 0,
+            "brand-physics": 0,
+            "Gestalt": 0,
+            "AI-slop": 0,
+            "visual-grabbing": 0,
+            "hierarchy": 0
+          },
+          "other": 0,
+          "principles": {},
+          "product_decisions": 5,
+          "product_decision_kinds": [
+            "audience",
+            "density",
+            "radius_family",
+            "brand_hue",
+            "primary_cta_goal"
+          ],
+          "extract_ms": 60,
+          "judgment_ms": 15,
+          "total_ms": 2380,
+          "archetype": "app_dashboard",
+          "color_scheme_flag": "light"
+        },
+        "desktop-dark": {
+          "findings": 0,
+          "blocking": 0,
+          "warnings": 0,
+          "categories": {
+            "a11y": 0,
+            "geometry": 0,
+            "uncanny-feel": 0,
+            "brand-physics": 0,
+            "Gestalt": 0,
+            "AI-slop": 0,
+            "visual-grabbing": 0,
+            "hierarchy": 0
+          },
+          "other": 0,
+          "principles": {},
+          "product_decisions": 5,
+          "product_decision_kinds": [
+            "audience",
+            "density",
+            "radius_family",
+            "brand_hue",
+            "primary_cta_goal"
+          ],
+          "extract_ms": 58,
+          "judgment_ms": 15,
+          "total_ms": 2616,
+          "archetype": "app_dashboard",
+          "color_scheme_flag": "light"
+        },
+        "mobile-light": {
+          "findings": 0,
+          "blocking": 0,
+          "warnings": 0,
+          "categories": {
+            "a11y": 0,
+            "geometry": 0,
+            "uncanny-feel": 0,
+            "brand-physics": 0,
+            "Gestalt": 0,
+            "AI-slop": 0,
+            "visual-grabbing": 0,
+            "hierarchy": 0
+          },
+          "other": 0,
+          "principles": {},
+          "product_decisions": 5,
+          "product_decision_kinds": [
+            "audience",
+            "density",
+            "radius_family",
+            "brand_hue",
+            "primary_cta_goal"
+          ],
+          "extract_ms": 38,
+          "judgment_ms": 13,
+          "total_ms": 2295,
+          "archetype": "app_dashboard",
+          "color_scheme_flag": "light"
+        }
+      },
+      "totals": {
+        "findings": 0,
+        "blocking": 0,
+        "warnings": 0,
+        "categories": {
+          "a11y": 0,
+          "geometry": 0,
+          "uncanny-feel": 0,
+          "brand-physics": 0,
+          "Gestalt": 0,
+          "AI-slop": 0,
+          "visual-grabbing": 0,
+          "hierarchy": 0
+        },
+        "product_decisions": 15,
+        "extract_ms_mean": 52.0,
+        "extract_ms": [
+          60,
+          58,
+          38
+        ]
+      },
+      "graph": {
+        "states": 8,
+        "edges": 38,
+        "dead_ends": 0,
+        "sinks": 0,
+        "diameter": 2,
+        "findings": 0,
+        "screens": [
+          {
+            "h1": "Incidents",
+            "url": "http://127.0.0.1:4175/",
+            "depth": 0
+          },
+          {
+            "h1": "On call",
+            "url": "http://127.0.0.1:4175/on-call",
+            "depth": 1
+          },
+          {
+            "h1": "New incident",
+            "url": "http://127.0.0.1:4175/incidents/new",
+            "depth": 1
+          },
+          {
+            "h1": "Card capture timeouts on EU checkout",
+            "url": "http://127.0.0.1:4175/incidents/INC-1842",
+            "depth": 1
+          },
+          {
+            "h1": "Indexer lag above 12 minutes",
+            "url": "http://127.0.0.1:4175/incidents/INC-1841",
+            "depth": 1
+          },
+          {
+            "h1": "Token refresh 5xx spike",
+            "url": "http://127.0.0.1:4175/incidents/INC-1838",
+            "depth": 1
+          },
+          {
+            "h1": "Search suggest cache stampede",
+            "url": "http://127.0.0.1:4175/incidents/INC-1834",
+            "depth": 1
+          },
+          {
+            "h1": "Payout file arrived late",
+            "url": "http://127.0.0.1:4175/incidents/INC-1831",
+            "depth": 1
+          }
+        ]
+      }
+    }
+  },
+  "functional": {
+    "arm_a": {
+      "pass": true,
+      "checks": {
+        "incident_list_search_filter": true,
+        "detail_timeline_update_reassign_status_destructive": true,
+        "oncall_rotations_override": true,
+        "create_incident_validation": true,
+        "light_dark_mobile": true
+      },
+      "runtimeErrors": []
+    },
+    "arm_b": {
+      "pass": true,
+      "checks": {
+        "incident_list_search_filter": true,
+        "detail_timeline_update_reassign_status_destructive": true,
+        "oncall_rotations_override": true,
+        "create_incident_validation": true,
+        "light_dark_mobile": true
+      },
+      "runtimeErrors": []
+    },
+    "arm_c": {
+      "pass": true,
+      "checks": {
+        "incident_list_search_filter": true,
+        "detail_timeline_update_reassign_status_destructive": true,
+        "oncall_rotations_override": true,
+        "create_incident_validation": true,
+        "light_dark_mobile": true
+      },
+      "runtimeErrors": []
+    }
+  }
+}

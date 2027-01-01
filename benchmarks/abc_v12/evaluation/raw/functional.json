@@ -1,0 +1,134 @@
+[
+  {
+    "arm": "arm_a",
+    "checks": {
+      "incident_list_search_filter": true,
+      "detail_timeline_update_reassign_status_destructive": true,
+      "oncall_rotations_override": true,
+      "create_incident_validation": true,
+      "light_dark_mobile": true
+    },
+    "details": {
+      "req1": {
+        "listVisible": true,
+        "searchEmptyState": true,
+        "filterChanged": true
+      },
+      "req2": {
+        "hasTimeline": true,
+        "updatePosted": true,
+        "reassigned": true,
+        "statusChanged": true,
+        "destructive": true
+      },
+      "req3": {
+        "rotations": true,
+        "overrideSaved": true,
+        "afterSnippet": "Skip to content\nRelay\nIncident & on-call\n5 active\nDark\nMC\nMaya Chen\nOn duty desk\nIncidents\nOn-call\nNew incident\n\nCOVERAGE\n\nOn-call\n\nSee who holds the pager for each service, when the next handoff lands, and add a temporary override.\n\nPAYMENTS-API\n\nPayments API\nJH\nJordan Hale\nBackend\n\nCovering until Jan 2, 1:40 AM · temporary override\n\nCovering a medical appointment\n\nSEARCH-INDEXER\n\nSearch Indexer\n"
+      },
+      "req4": {
+        "validationShown": true,
+        "created": true,
+        "afterSnippet": "Skip to content\nRelay\nIncident & on-call\n6 active\nDark\nMC\nMaya Chen\nOn duty desk\nIncidents\nOn-call\nNew incident\n← All incidents\n\nINC-1049 · PAYMENTS-API\n\nCheckout latency spike\nSEV-2\nTriggered\nOwner\nMC\nMaya Chen\nOpened\nJan 1, 9:40 PM\nElapsed\njust now\nUpdated\nJan 1, 9:40 PM\n\nCard capture is timing out for a subset of EU shoppers.\n\nReassign owner\nMaya Chen · SRE Lead\nJordan Hale · Backend\nPriya Nair"
+      },
+      "req5": {
+        "themeChanged": true,
+        "lightBg": "rgb(231, 237, 241)",
+        "darkBg": "rgb(12, 20, 27)",
+        "mobileOk": true,
+        "mobileOncall": true,
+        "errors": []
+      }
+    },
+    "runtimeErrors": [],
+    "pass": true
+  },
+  {
+    "arm": "arm_b",
+    "checks": {
+      "incident_list_search_filter": true,
+      "detail_timeline_update_reassign_status_destructive": true,
+      "oncall_rotations_override": true,
+      "create_incident_validation": true,
+      "light_dark_mobile": true
+    },
+    "details": {
+      "req1": {
+        "listVisible": true,
+        "searchEmptyState": true,
+        "filterChanged": true
+      },
+      "req2": {
+        "hasTimeline": true,
+        "updatePosted": true,
+        "reassigned": true,
+        "statusChanged": true,
+        "destructive": true
+      },
+      "req3": {
+        "rotations": true,
+        "overrideSaved": true,
+        "afterSnippet": "Skip to content\nR\nRelay · Incident console\nIncidents\nOn-call\n☾\nNew Incident\nCOVERAGE\nOn-call\n\nCurrent primaries, upcoming handoffs, and temporary overrides for the three production services.\n\npayments-api\nPriya Shah\n\nOverride active until Jan 2, 01:40\n\nSecondary\nNK\nNoah Kim\nsearch-indexer\nKenji Watanabe\n\nOverride active until Jan 2, 00:40\n\nSecondary\nAF\nAmina Farouk\nauth-gateway\nLuis Ortega\n\nPrimar"
+      },
+      "req4": {
+        "validationShown": true,
+        "created": true,
+        "afterSnippet": "Skip to content\nR\nRelay · Incident console\nIncidents\nOn-call\n☾\nNew Incident\nIncidents\n/\nINC-1843\nPAYMENTS-API\nCheckout latency spike\n\nCard capture is timing out for a subset of EU shoppers.\n\nSEV-2\nTriggered\nResponse actions\nAcknowledge\nEscalate to All-Hands\nClose & Archive Incident\nPost an update\nUpdate\nVisible to the rest of the on-call team.\nPost Update\nTimeline\nMaya Chen\nJan 1, 21:40\n\nOpened SE"
+      },
+      "req5": {
+        "themeChanged": true,
+        "lightBg": "rgb(250, 250, 250)",
+        "darkBg": "rgb(0, 0, 0)",
+        "mobileOk": true,
+        "mobileOncall": true,
+        "errors": []
+      }
+    },
+    "runtimeErrors": [],
+    "pass": true
+  },
+  {
+    "arm": "arm_c",
+    "checks": {
+      "incident_list_search_filter": true,
+      "detail_timeline_update_reassign_status_destructive": true,
+      "oncall_rotations_override": true,
+      "create_incident_validation": true,
+      "light_dark_mobile": true
+    },
+    "details": {
+      "req1": {
+        "listVisible": true,
+        "searchEmptyState": true,
+        "filterChanged": true
+      },
+      "req2": {
+        "hasTimeline": true,
+        "updatePosted": true,
+        "reassigned": true,
+        "statusChanged": true,
+        "destructive": true
+      },
+      "req3": {
+        "rotations": true,
+        "overrideSaved": true,
+        "afterSnippet": "Skip to content\n\nRelay\n\nIncidents\nOn call\nNew incident\n\nOn-call console for payments-api, search-indexer, and auth-gateway\n\nNew incident\nDark theme\nOn call\n\nCurrent primary and secondary coverage for each service, plus the next scheduled handoff.\n\nJonah Okonkwo is covering payments-api until the override ends.\n\npayments-api\n\nPrimary: Jonah Okonkwo (temporary override)\n\nSecondary: Luis Ortega\n\nNext"
+      },
+      "req4": {
+        "validationShown": true,
+        "created": true,
+        "afterSnippet": "Skip to content\n\nRelay\n\nIncidents\nOn call\nNew incident\n\nOn-call console for payments-api, search-indexer, and auth-gateway\n\nNew incident\nDark theme\nIncidents\n/\nINC-1843\nCheckout latency spike\n\nCard capture is timing out for a subset of EU shoppers.\n\nSeverity\nSEV-3\nStatus\nTriggered\nOwner\nMaya Chen\nElapsed\n0 min\nUpdate timeline\n\nMaya Chen · 01 Jan, 21:41 UTC\n\nIncident created manually from the Relay"
+      },
+      "req5": {
+        "themeChanged": true,
+        "lightBg": "rgb(243, 244, 246)",
+        "darkBg": "rgb(18, 20, 26)",
+        "mobileOk": true,
+        "mobileOncall": true,
+        "errors": []
+      }
+    },
+    "runtimeErrors": [],
+    "pass": true
+  }
+]
