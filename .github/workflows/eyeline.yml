@@ -24,7 +24,8 @@ jobs:
         env:
           TARGET: ${{ vars.EYELINE_TARGET || vars.UX_CRITIC_TARGET || 'tests/fixtures/good/index.html' }}
         run: |
-          node dist/cli.js review "$TARGET" --config tests/fixtures/good/ux.config.yaml --out .eyeline/pr --deterministic-only --json > .eyeline/pr.json || true
+          mkdir -p .eyeline/pr
+          node dist/cli.js review "$TARGET" --config tests/fixtures/good/ux.config.yaml --out .eyeline/pr --deterministic-only --json > .eyeline/pr.json
       - name: Publish summary
         run: |
           node --input-type=module -e '
